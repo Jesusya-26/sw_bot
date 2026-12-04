@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>3D-модели персонажей · Shinobi Way</title>
+  <link rel="icon" type="image/svg+xml" href="/app/assets/shinobi-way-logo.svg">
+  <link rel="stylesheet" href="/app/assets/dossier.css">
+  <link rel="stylesheet" href="/app/assets/character-model-view.css">
+  <link rel="stylesheet" href="/app/assets/admin-models.css">
+  <link rel="stylesheet" href="/app/assets/app-file-picker.css">
+  <link rel="stylesheet" href="/app/assets/workspace-switch.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="/app/assets/workspace-switch.js"></script>
+  <script type="module" src="/app/assets/admin-models.js"></script>
+</head>
+<body class="model-admin">
+  <header class="app-header model-admin-header">
+    <img src="/app/assets/shinobi-way-logo.svg" width="72" height="44" alt="Shinobi Way">
+    <nav aria-label="Раздел панели">
+      <a href="/app/admin#characters" id="models-back">Персонажи</a>
+      <span id="models-crumb" aria-current="page">3D-модели</span>
+    </nav>
+    <nav class="workspace-switch" data-workspace-switch="admin" aria-label="Рабочие пространства" hidden></nav>
+  </header>
+  <main class="model-admin-main">
+    <h1>3D-модели персонажей</h1>
+    <p id="models-start" role="status">Загружаем персонажей…</p>
+    <div id="models-layout" class="models-layout" hidden>
+      <aside class="models-panel models-roster" aria-label="Список персонажей">
+        <label class="field" for="models-search">
+          <span>Поиск персонажа</span>
+          <input id="models-search" type="search" maxlength="100" placeholder="Имя персонажа">
+        </label>
+        <p id="models-list-status" role="status" hidden></p>
+        <ul id="models-characters"></ul>
+      </aside>
+      <section class="models-workspace" aria-label="Настройки модели">
+        <section class="models-panel models-settings">
+          <h2 id="model-owner" tabindex="-1">Выбери персонажа</h2>
+          <p id="model-status" role="status" hidden></p>
+          <div id="model-state" class="model-current" hidden>
+            <div>
+              <strong id="model-name"></strong>
+              <p id="model-visibility"></p>
+            </div>
+            <div class="models-actions">
+              <button type="button" id="preview-model" aria-expanded="false" aria-controls="admin-model-preview">
+                Предпросмотр
+              </button>
+              <button type="button" id="toggle-model"></button>
+            </div>
+          </div>
+          <form id="model-upload" hidden>
+            <label class="field" for="model-file">
+              <span>Файл модели</span>
+              <input id="model-file" type="file" accept=".glb,model/gltf-binary" required
+                aria-describedby="model-format">
+            </label>
+            <p id="model-format">GLB со встроенными текстурами.</p>
+            <button type="submit" class="primary" id="model-save">Загрузить модель</button>
+          </form>
+          <p id="model-message" role="status" hidden></p>
+        </section>
+        <div id="admin-model-preview" hidden></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

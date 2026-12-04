@@ -1,0 +1,72 @@
+.import-page {
+  --bg: #14151b;
+  --panel: #1b1d26;
+  --field: #15171e;
+  --surface: #272a35;
+  --border: #3a3d49;
+  --divider: #30323d;
+  --text: #f4f1f5;
+  --muted: #b9b8c5;
+  --accent: #ed8a93;
+  background: var(--bg);
+}
+.import-header { justify-content: flex-start; gap: 22px; border-top: 0; }
+.import-header .brand { width: 68px; }
+.import-breadcrumb { display: flex; flex-wrap: wrap; gap: 7px 12px; align-items: center; color: var(--muted); font-size: .85rem; }
+.import-breadcrumb a { color: var(--text); text-decoration: none; }
+.import-breadcrumb a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.import-main { padding-block: 32px 48px; }
+.import-main h1 { margin-bottom: 24px; }
+.import-main h1::before { display: none; }
+.import-main h2 { margin: 0; font-size: 1.1rem; font-weight: 650; }
+.import-workspace { display: grid; grid-template-columns: minmax(280px, .72fr) minmax(0, 1.6fr); gap: 20px; align-items: start; }
+.import-panel { min-width: 0; border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: var(--panel); }
+.import-source, .import-field { display: grid; gap: 16px; }
+.import-field { gap: 7px; font-size: .87rem; }
+.import-field textarea { min-height: 94px; }
+#import-text, .import-correction textarea { font-family: ui-monospace, monospace; line-height: 1.48; }
+.import-page button.import-primary { background: var(--accent); border-color: var(--accent); color: #251b21; font-weight: 650; }
+.import-page button.import-primary:hover:not(:disabled) { background: #f4a4ab; border-color: #f4a4ab; }
+.import-review { display: grid; gap: 16px; }
+.import-review-head { display: grid; gap: 5px; }
+.import-note, .import-empty, .import-status { margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.5; overflow-wrap: anywhere; }
+.import-empty { padding: 24px 14px; border: 1px dashed var(--border); border-radius: 8px; }
+.import-status { padding: 10px 12px; border-left: 2px solid var(--border); background: var(--field); }
+.import-status[data-tone="error"] { color: #ffc0c5; border-color: var(--accent); }
+.import-summary { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: .83rem; }
+.import-summary b { color: var(--text); font-variant-numeric: tabular-nums; }
+.import-rows { display: grid; align-items: start; }
+.import-rows:empty { display: none; }
+.import-row { min-width: 0; border-top: 1px solid var(--divider); }
+.import-row:last-child { border-bottom: 1px solid var(--divider); }
+.import-row summary { padding: 12px 3px; cursor: pointer; overflow-wrap: anywhere; }
+.import-row summary::marker { color: var(--muted); }
+.import-row-title { display: inline; font-size: .93rem; font-weight: 600; }
+.import-row-status { margin-left: 9px; color: var(--muted); font-size: .79rem; }
+.import-row[data-operation="invalid"] .import-row-status, .import-row[data-operation="conflict"] .import-row-status { color: #ffc0c5; }
+.import-row-body { display: grid; gap: 12px; padding: 2px 4px 14px; }
+.import-row-body > button { justify-self: start; }
+.import-row-issues { margin: 0; padding-left: 19px; color: #ffc0c5; font-size: .87rem; line-height: 1.45; }
+.import-diff { width: 100%; table-layout: fixed; border-spacing: 0; font-size: .83rem; }
+.import-diff th, .import-diff td { padding: 8px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--divider); overflow-wrap: anywhere; }
+.import-diff th:first-child { width: 30%; }
+.import-diff th { color: var(--muted); font-weight: 550; }
+.import-diff td { white-space: pre-wrap; }
+.import-diff td:last-child { background: var(--field); }
+.import-row-edit { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.import-correction summary { display: inline-block; color: var(--muted); text-decoration: underline; text-underline-offset: .2em; }
+.import-correction textarea { margin-bottom: 8px; }
+.import-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 850px) {
+  .import-header { gap: 13px; }
+  .import-main { padding: 22px 13px 36px; }
+  .import-main h1 { margin-bottom: 16px; }
+  .import-workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .import-panel { padding: 14px; }
+}
+@media (max-width: 480px) {
+  .import-source button, .import-actions button { width: 100%; }
+  .import-row-edit { grid-template-columns: minmax(0, 1fr); }
+  .import-row-edit button { justify-self: start; }
+  .import-diff th, .import-diff td { padding-inline: 5px; }
+}

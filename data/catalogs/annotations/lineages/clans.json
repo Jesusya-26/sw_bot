@@ -1,0 +1,1622 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 7,
+      "end": 19,
+      "heading": "Учиха",
+      "condition_paths": [
+        3,
+        6
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "uchiha",
+          "name": "Учиха",
+          "feature_paths": [
+            10
+          ],
+          "village_name": "Конохагакуре",
+          "condition_paths": [
+            3,
+            6,
+            13,
+            16,
+            17
+          ],
+          "related_elements": [
+            {
+              "code": "sharingan",
+              "conditions": [
+                "Доступен со старта"
+              ],
+              "effect_policy": "eligibility_only"
+            }
+          ],
+          "description_paths": [
+            11,
+            12
+          ]
+        },
+        {
+          "kind": "element",
+          "code": "sharingan",
+          "name": "Шаринган",
+          "feature_paths": [
+            15,
+            16,
+            17
+          ],
+          "element_kind": "kekkei_genkai",
+          "is_dojutsu": true,
+          "stages": [
+            {
+              "code": "tomoe_1",
+              "name": "1 томоэ",
+              "node_path": "15.0",
+              "condition_paths": [
+                13,
+                16,
+                17
+              ]
+            },
+            {
+              "code": "tomoe_2",
+              "name": "2 томоэ",
+              "node_path": "15.1",
+              "condition_paths": [
+                13,
+                16,
+                17
+              ]
+            },
+            {
+              "code": "tomoe_3",
+              "name": "3 томоэ",
+              "node_path": "15.2",
+              "condition_paths": [
+                13,
+                16,
+                17
+              ]
+            },
+            {
+              "code": "mangekyo",
+              "name": "Мангеке Шаринган",
+              "node_path": "15.3",
+              "condition_paths": [
+                13,
+                16,
+                17
+              ]
+            }
+          ],
+          "condition_paths": [
+            13,
+            16,
+            17
+          ],
+          "related_affiliations": [
+            "uchiha"
+          ],
+          "aliases": [
+            "Шаринган"
+          ],
+          "description_paths": [
+            11,
+            12
+          ],
+          "has_chakra_control": false
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 19,
+      "end": 29,
+      "heading": "Хьюга",
+      "condition_paths": [
+        3,
+        6
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "hyuga",
+          "name": "Хьюга",
+          "feature_paths": [
+            22
+          ],
+          "village_name": "Конохагакуре",
+          "condition_paths": [
+            3,
+            6,
+            27
+          ],
+          "related_elements": [
+            {
+              "code": "byakugan",
+              "conditions": [
+                "Доступен со старта"
+              ],
+              "effect_policy": "eligibility_only"
+            }
+          ],
+          "description_paths": [
+            23,
+            24
+          ]
+        },
+        {
+          "kind": "element",
+          "code": "byakugan",
+          "name": "Бьякуган",
+          "feature_paths": [
+            26,
+            27
+          ],
+          "element_kind": "kekkei_genkai",
+          "is_dojutsu": true,
+          "stages": [
+            {
+              "code": "rank_1",
+              "name": "1 ранг",
+              "node_path": "26.0",
+              "condition_paths": [
+                27
+              ]
+            },
+            {
+              "code": "rank_2",
+              "name": "2 ранг",
+              "node_path": "26.1",
+              "description": "+10 к восприятию. Обзор чакры в радиусе 25 м. Чакра на активацию — 6, на поддержание — 3.",
+              "condition_paths": [
+                27
+              ]
+            },
+            {
+              "code": "rank_3",
+              "name": "3 ранг",
+              "node_path": "26.1",
+              "description": "+15 к восприятию. Обзор чакры в радиусе 35 м. Чакра на активацию — 6, на поддержание — 3.",
+              "condition_paths": [
+                27
+              ]
+            },
+            {
+              "code": "rank_4",
+              "name": "4 ранг",
+              "node_path": "26.2",
+              "description": "+20 к восприятию. Обзор чакры в радиусе 45 м. Чакра на активацию — 6, на поддержание — 3.",
+              "condition_paths": [
+                27
+              ]
+            },
+            {
+              "code": "rank_5",
+              "name": "5 ранг",
+              "node_path": "26.2",
+              "description": "+25 к восприятию. Обзор чакры в радиусе 70 м. Чакра на активацию — 6, на поддержание — 3.",
+              "condition_paths": [
+                27
+              ]
+            },
+            {
+              "code": "rank_6",
+              "name": "6 ранг",
+              "node_path": "26.3",
+              "condition_paths": [
+                27
+              ]
+            }
+          ],
+          "condition_paths": [
+            27
+          ],
+          "related_affiliations": [
+            "hyuga"
+          ],
+          "aliases": [
+            "Бьякуган"
+          ],
+          "description_paths": [
+            23,
+            24
+          ],
+          "has_chakra_control": false
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 29,
+      "end": 39,
+      "heading": "Сенджу",
+      "condition_paths": [
+        3,
+        6
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "senju",
+          "name": "Сенджу",
+          "feature_paths": [
+            35
+          ],
+          "village_name": "Конохагакуре",
+          "related_elements": [
+            {
+              "code": "mokuton",
+              "conditions": [
+                "Кеккей Генкай Мокутон с ранга Чунин"
+              ],
+              "effect_policy": "eligibility_only"
+            }
+          ],
+          "description_paths": [
+            33,
+            34
+          ]
+        },
+        {
+          "kind": "element",
+          "code": "mokuton",
+          "name": "Мокутон",
+          "feature_paths": [
+            37
+          ],
+          "element_kind": "kekkei_genkai",
+          "condition_paths": [
+            3,
+            6,
+            "35.1"
+          ],
+          "related_affiliations": [
+            "senju"
+          ],
+          "description_paths": [
+            33,
+            34
+          ],
+          "has_chakra_control": true
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 39,
+      "end": 47,
+      "heading": "Сарутоби",
+      "condition_paths": [
+        3,
+        6
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "sarutobi",
+          "name": "Сарутоби",
+          "feature_paths": [
+            45
+          ],
+          "village_name": "Конохагакуре",
+          "description_paths": [
+            43,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 47,
+      "end": 57,
+      "heading": "Нара",
+      "condition_paths": [
+        3,
+        6
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "nara",
+          "name": "Нара",
+          "feature_paths": [
+            53,
+            55
+          ],
+          "village_name": "Конохагакуре",
+          "description_paths": [
+            51,
+            52
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 57,
+      "end": 67,
+      "heading": "Абураме",
+      "condition_paths": [
+        3,
+        6
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "aburame",
+          "name": "Абураме",
+          "feature_paths": [
+            63,
+            65
+          ],
+          "village_name": "Конохагакуре",
+          "description_paths": [
+            61,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 67,
+      "end": 77,
+      "heading": "Яманака",
+      "condition_paths": [
+        3,
+        6
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "yamanaka",
+          "name": "Яманака",
+          "feature_paths": [
+            73,
+            75
+          ],
+          "village_name": "Конохагакуре",
+          "description_paths": [
+            71,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 77,
+      "end": 87,
+      "heading": "Акимичи",
+      "condition_paths": [
+        3,
+        6
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "akimichi",
+          "name": "Акимичи",
+          "feature_paths": [
+            83,
+            85
+          ],
+          "village_name": "Конохагакуре",
+          "description_paths": [
+            81,
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 87,
+      "end": 97,
+      "heading": "Инузука",
+      "condition_paths": [
+        3,
+        6
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "inuzuka",
+          "name": "Инузука",
+          "feature_paths": [
+            93,
+            95
+          ],
+          "village_name": "Конохагакуре",
+          "description_paths": [
+            91,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 97,
+      "end": 105,
+      "heading": "Хатаке",
+      "condition_paths": [
+        3,
+        6
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "hatake",
+          "name": "Хатаке",
+          "feature_paths": [
+            103
+          ],
+          "village_name": "Конохагакуре",
+          "description_paths": [
+            101,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 108,
+      "end": 116,
+      "heading": "Узумаки",
+      "condition_paths": [
+        3,
+        107
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "uzumaki",
+          "name": "Узумаки",
+          "feature_paths": [
+            114
+          ],
+          "village_name": "Ивагакуре",
+          "description_paths": [
+            112,
+            113
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Kanonichnye-klany-08-31",
+      "start": 116,
+      "end": 126,
+      "heading": "Камизуру",
+      "condition_paths": [
+        3,
+        107
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "kamizuru",
+          "name": "Камизуру",
+          "feature_paths": [
+            122,
+            124
+          ],
+          "village_name": "Ивагакуре",
+          "description_paths": [
+            120,
+            121
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Nejtralnye-klany-09-05",
+      "start": 5,
+      "end": 15,
+      "heading": "Песчаные ниндзя",
+      "condition_paths": [
+        1
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "sand_ninja",
+          "name": "Песчаные ниндзя",
+          "feature_paths": [
+            11
+          ],
+          "related_elements": [
+            {
+              "code": "jiton_metal_sand",
+              "conditions": [
+                "Доступен на любом ранге вместо обычной стихии"
+              ],
+              "effect_policy": "eligibility_only"
+            }
+          ],
+          "description_paths": [
+            9,
+            10
+          ]
+        },
+        {
+          "kind": "element",
+          "code": "jiton_metal_sand",
+          "name": "Джитон (Металлический песок)",
+          "feature_paths": [
+            13
+          ],
+          "element_kind": "kekkei_genkai",
+          "base_code": "jiton",
+          "variant": "metal_sand",
+          "aliases": [
+            "Джитон",
+            "Магнетизм",
+            "Металлический песок"
+          ],
+          "related_affiliations": [
+            "sand_ninja"
+          ],
+          "condition_paths": [
+            "11.1"
+          ],
+          "description_paths": [
+            9,
+            10
+          ],
+          "has_chakra_control": true
+        }
+      ]
+    },
+    {
+      "article_path": "Nejtralnye-klany-09-05",
+      "start": 15,
+      "end": 23,
+      "heading": "Чикамацу",
+      "condition_paths": [
+        1,
+        "21.4"
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "chikamatsu",
+          "name": "Чикамацу",
+          "feature_paths": [
+            21
+          ],
+          "description_paths": [
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Nejtralnye-klany-09-05",
+      "start": 26,
+      "end": 38,
+      "heading": "Бесклановые",
+      "condition_paths": [
+        1,
+        35,
+        36
+      ],
+      "records": [
+        {
+          "kind": "affiliation",
+          "code": "clanless",
+          "name": "Бесклановые",
+          "feature_paths": [
+            {
+              "paths": [
+                31,
+                32,
+                33
+              ],
+              "name": "Стартовый бонус: случайный результат ИЛИ уникальный талант"
+            },
+            35,
+            36
+          ],
+          "affiliation_kind": "none",
+          "issues": [
+            {
+              "code": "exclusive_start_choice",
+              "message": "Случайные бонусы и уникальный талант являются альтернативами; случайный результат не переигрывается."
+            }
+          ],
+          "description_paths": [
+            29,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Nejtralnye-klany-09-05",
+      "start": 38,
+      "end": 48,
+      "heading": "Хозуки",
+      "condition_paths": [
+        1,
+        "46.2"
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "hozuki",
+          "name": "Хозуки",
+          "feature_paths": [
+            44,
+            46
+          ],
+          "description_paths": [
+            42,
+            43
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Nejtralnye-klany-09-05",
+      "start": 48,
+      "end": 58,
+      "heading": "Юки",
+      "condition_paths": [
+        1
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "yuki",
+          "name": "Юки",
+          "feature_paths": [
+            54
+          ],
+          "related_elements": [
+            {
+              "code": "hyoton",
+              "conditions": [
+                "Доступен на любом ранге вместо обычной стихии"
+              ],
+              "effect_policy": "eligibility_only"
+            }
+          ],
+          "description_paths": [
+            52,
+            53
+          ]
+        },
+        {
+          "kind": "element",
+          "code": "hyoton",
+          "name": "Хьетон (Лёд)",
+          "feature_paths": [
+            56
+          ],
+          "element_kind": "kekkei_genkai",
+          "aliases": [
+            "Хьетон",
+            "Хьётон",
+            "Лёд"
+          ],
+          "related_affiliations": [
+            "yuki"
+          ],
+          "condition_paths": [
+            "54.1"
+          ],
+          "description_paths": [
+            52,
+            53
+          ],
+          "has_chakra_control": true
+        }
+      ]
+    },
+    {
+      "article_path": "Nejtralnye-klany-09-05",
+      "start": 58,
+      "end": 66,
+      "heading": "Хошигаки",
+      "condition_paths": [
+        1
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "hoshigaki",
+          "name": "Хошигаки",
+          "feature_paths": [
+            64
+          ],
+          "description_paths": [
+            62,
+            63
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Nejtralnye-klany-09-05",
+      "start": 66,
+      "end": 77,
+      "heading": "Кагуя",
+      "condition_paths": [
+        1
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "kaguya",
+          "name": "Кагуя",
+          "feature_paths": [
+            72
+          ],
+          "related_elements": [
+            {
+              "code": "shikotsumyaku",
+              "conditions": [
+                "Доступен на любом ранге вместо обычной стихии"
+              ],
+              "effect_policy": "eligibility_only"
+            }
+          ],
+          "description_paths": [
+            70,
+            71
+          ]
+        },
+        {
+          "kind": "element",
+          "code": "shikotsumyaku",
+          "name": "Шикоцумьяку (Кости)",
+          "feature_paths": [
+            74,
+            75
+          ],
+          "element_kind": "kekkei_genkai",
+          "aliases": [
+            "Шикоцумьяку",
+            "Кости"
+          ],
+          "related_affiliations": [
+            "kaguya"
+          ],
+          "condition_paths": [
+            "72.2",
+            75
+          ],
+          "description_paths": [
+            70,
+            71
+          ],
+          "has_chakra_control": true
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 6,
+      "end": 17,
+      "heading": "Гисе",
+      "condition_paths": [
+        3,
+        4,
+        15
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "gise",
+          "name": "Гисе",
+          "feature_paths": [
+            12,
+            14
+          ],
+          "village_name": "Ивагакуре",
+          "description_paths": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 17,
+      "end": 28,
+      "heading": "Тенши",
+      "condition_paths": [
+        3,
+        4,
+        26
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "tenshi",
+          "name": "Тенши",
+          "feature_paths": [
+            23,
+            25
+          ],
+          "village_name": "Ивагакуре",
+          "description_paths": [
+            21,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 28,
+      "end": 42,
+      "heading": "Ацуса",
+      "condition_paths": [
+        3,
+        4,
+        37,
+        40
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "atsusa",
+          "name": "Ацуса",
+          "feature_paths": [
+            34,
+            39
+          ],
+          "village_name": "Ивагакуре",
+          "related_elements": [
+            {
+              "code": "shakuton",
+              "conditions": [
+                "Доступен на любом ранге вместо обычной стихии",
+                "Вы не можете выбрать сразу 2 формы. Чтобы взять вторую форму, необходимо повысить ранг (Чуунин или Джонин). Вторая форма также берется вместо обычной стихии."
+              ],
+              "effect_policy": "eligibility_only"
+            }
+          ],
+          "description_paths": [
+            32,
+            33
+          ]
+        },
+        {
+          "kind": "element",
+          "code": "shakuton",
+          "name": "Шакутон (Жар)",
+          "feature_paths": [
+            36,
+            37
+          ],
+          "element_kind": "kekkei_genkai",
+          "aliases": [
+            "Шакутон",
+            "Жар"
+          ],
+          "forms": [
+            "Контролируемые техники",
+            "Проведение чакры жара через оружие"
+          ],
+          "related_affiliations": [
+            "atsusa"
+          ],
+          "condition_paths": [
+            4,
+            37,
+            40
+          ],
+          "description_paths": [
+            32,
+            33
+          ],
+          "has_chakra_control": true
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 42,
+      "end": 53,
+      "heading": "Кемурияма",
+      "condition_paths": [
+        3,
+        4,
+        51
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "kemuriyama",
+          "name": "Кемурияма",
+          "feature_paths": [
+            48
+          ],
+          "village_name": "Ивагакуре",
+          "related_elements": [
+            {
+              "code": "bakuton",
+              "conditions": [
+                "Доступен на любом ранге вместо обычной стихии"
+              ],
+              "effect_policy": "eligibility_only"
+            }
+          ],
+          "description_paths": [
+            46,
+            47
+          ]
+        },
+        {
+          "kind": "element",
+          "code": "bakuton",
+          "name": "Бакутон (Взрывное Тайдзюцу)",
+          "feature_paths": [
+            50
+          ],
+          "element_kind": "kekkei_genkai",
+          "aliases": [
+            "Бакутон",
+            "Взрывное Тайдзюцу"
+          ],
+          "related_affiliations": [
+            "kemuriyama"
+          ],
+          "condition_paths": [
+            4,
+            "48.0",
+            51
+          ],
+          "description_paths": [
+            46,
+            47
+          ],
+          "has_chakra_control": true
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 53,
+      "end": 64,
+      "heading": "Кумотори",
+      "condition_paths": [
+        3,
+        4,
+        62
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "kumotori",
+          "name": "Кумотори",
+          "feature_paths": [
+            59,
+            "61.1"
+          ],
+          "village_name": "Конохагакуре",
+          "related_elements": [
+            {
+              "code": "kumogan",
+              "conditions": [
+                "Кумоган — наследственный додзюцу."
+              ],
+              "effect_policy": "eligibility_only"
+            }
+          ],
+          "description_paths": [
+            57,
+            58
+          ]
+        },
+        {
+          "kind": "element",
+          "code": "kumogan",
+          "name": "Кумоган",
+          "feature_paths": [
+            "61.0"
+          ],
+          "element_kind": "kekkei_genkai",
+          "variant": "dojutsu",
+          "aliases": [
+            "Кумоган (додзюцу)"
+          ],
+          "related_affiliations": [
+            "kumotori"
+          ],
+          "condition_paths": [
+            4,
+            62
+          ],
+          "is_dojutsu": true,
+          "description_paths": [
+            57,
+            58
+          ],
+          "has_chakra_control": false
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 64,
+      "end": 75,
+      "heading": "Ушинатта",
+      "condition_paths": [
+        4,
+        72,
+        73
+      ],
+      "records": [
+        {
+          "kind": "affiliation",
+          "code": "ushinatta",
+          "name": "Ушинатта",
+          "feature_paths": [
+            {
+              "path": "72",
+              "acquisition": "review_required"
+            }
+          ],
+          "affiliation_kind": "family",
+          "village_name": "Конохагакуре",
+          "issues": [
+            {
+              "code": "future_bonuses_not_active",
+              "message": "Семья ещё не получила статус клана. +1 Кендзюцу и доступ к особым техникам описаны только как будущие бонусы после признания."
+            }
+          ],
+          "description_paths": [
+            68,
+            70,
+            71
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 75,
+      "end": 86,
+      "heading": "Хемри",
+      "condition_paths": [
+        3,
+        4,
+        81,
+        84
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "hemri",
+          "name": "Хемри",
+          "feature_paths": [
+            80,
+            81,
+            83
+          ],
+          "village_name": "Сунагакуре",
+          "description_paths": [
+            78,
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 88,
+      "end": 103,
+      "heading": "Йотон (Лава, Резина, Известь)",
+      "condition_paths": [
+        4,
+        87,
+        99,
+        100,
+        101
+      ],
+      "records": [
+        {
+          "kind": "element",
+          "code": "yoton_lava",
+          "name": "Йотон (Лава)",
+          "feature_paths": [
+            90,
+            {
+              "paths": [
+                99,
+                100
+              ],
+              "name": "Выбор одной или двух форм Йотона"
+            },
+            101
+          ],
+          "element_kind": "kekkei_genkai",
+          "base_code": "yoton",
+          "forms": [
+            "Лава"
+          ],
+          "aliases": [
+            "Йотон Лава",
+            "Йотон (Лава)",
+            "Йотон"
+          ],
+          "issues": [
+            {
+              "code": "illustration_specific_bijuu_form",
+              "message": "Подпись к иллюстрации 92 ограничивает изображённую форму лавы джинчурики четырёххвостого; ограничение не распространяется автоматически на весь Йотон."
+            }
+          ],
+          "variant": "lava",
+          "description_paths": [
+            89
+          ],
+          "description_text": "Форма Йотона, позволяющая использовать техники лавы с продолжающимся после попадания уроном."
+        },
+        {
+          "kind": "element",
+          "code": "yoton_rubber",
+          "name": "Йотон (Резина)",
+          "feature_paths": [
+            93,
+            {
+              "paths": [
+                99,
+                100
+              ],
+              "name": "Выбор одной или двух форм Йотона"
+            },
+            101
+          ],
+          "element_kind": "kekkei_genkai",
+          "base_code": "yoton",
+          "forms": [
+            "Резина"
+          ],
+          "aliases": [
+            "Йотон Резина",
+            "Йотон (Резина)",
+            "Йотон"
+          ],
+          "issues": [
+            {
+              "code": "illustration_specific_bijuu_form",
+              "message": "Подпись к иллюстрации 92 ограничивает изображённую форму лавы джинчурики четырёххвостого; ограничение не распространяется автоматически на весь Йотон."
+            }
+          ],
+          "variant": "rubber",
+          "description_paths": [
+            89
+          ],
+          "description_text": "Форма Йотона, позволяющая создавать резиновую защиту и атаковать рикошетящими техниками."
+        },
+        {
+          "kind": "element",
+          "code": "yoton_lime",
+          "name": "Йотон (Известь)",
+          "feature_paths": [
+            96,
+            {
+              "paths": [
+                99,
+                100
+              ],
+              "name": "Выбор одной или двух форм Йотона"
+            },
+            101
+          ],
+          "element_kind": "kekkei_genkai",
+          "base_code": "yoton",
+          "forms": [
+            "Известь"
+          ],
+          "aliases": [
+            "Йотон Известь",
+            "Йотон (Известь)",
+            "Йотон"
+          ],
+          "issues": [
+            {
+              "code": "illustration_specific_bijuu_form",
+              "message": "Подпись к иллюстрации 92 ограничивает изображённую форму лавы джинчурики четырёххвостого; ограничение не распространяется автоматически на весь Йотон."
+            }
+          ],
+          "variant": "lime",
+          "description_paths": [
+            89
+          ],
+          "description_text": "Форма Йотона, позволяющая создавать ловушки и обездвиживать противника известью."
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 103,
+      "end": 112,
+      "heading": "Футтон (Кислота, Кипение)",
+      "condition_paths": [
+        4,
+        87,
+        109,
+        110
+      ],
+      "records": [
+        {
+          "kind": "element",
+          "code": "futton_acid",
+          "name": "Футтон (Кислота)",
+          "feature_paths": [
+            105,
+            {
+              "paths": [
+                109,
+                110
+              ],
+              "name": "Выбор одной или двух форм Футтона"
+            }
+          ],
+          "element_kind": "kekkei_genkai",
+          "forms": [
+            "Кислота"
+          ],
+          "aliases": [
+            "Футтон Кислота",
+            "Футтон (Кислота)",
+            "Футтон"
+          ],
+          "base_code": "futton",
+          "variant": "acid",
+          "description_paths": [
+            104
+          ],
+          "description_text": "Форма Футтона, позволяющая создавать кислотный туман, который наносит урон, повреждает снаряжение и ограничивает видимость."
+        },
+        {
+          "kind": "element",
+          "code": "futton_boil",
+          "name": "Футтон (Кипение)",
+          "feature_paths": [
+            107,
+            {
+              "paths": [
+                109,
+                110
+              ],
+              "name": "Выбор одной или двух форм Футтона"
+            }
+          ],
+          "element_kind": "kekkei_genkai",
+          "forms": [
+            "Кипение"
+          ],
+          "aliases": [
+            "Футтон Кипение",
+            "Футтон (Кипение)",
+            "Футтон"
+          ],
+          "base_code": "futton",
+          "variant": "boil",
+          "description_paths": [
+            104
+          ],
+          "description_text": "Форма Футтона, позволяющая усиливать боевые режимы и приёмы с помощью кипящего пара."
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 112,
+      "end": 118,
+      "heading": "Джитон (Магнетизм)",
+      "condition_paths": [
+        4,
+        87,
+        113,
+        116
+      ],
+      "records": [
+        {
+          "kind": "element",
+          "code": "jiton_weapon_magnetization",
+          "name": "Джитон (Намагничивание оружия)",
+          "feature_paths": [
+            114,
+            116
+          ],
+          "element_kind": "kekkei_genkai",
+          "base_code": "jiton",
+          "variant": "weapon_magnetization",
+          "aliases": [
+            "Джитон",
+            "Магнетизм",
+            "Намагничивание оружия"
+          ],
+          "description_paths": [
+            113
+          ],
+          "has_chakra_control": true,
+          "description_text": "Форма Джитона, позволяющая намагничивать оружие и управлять им на расстоянии."
+        }
+      ]
+    },
+    {
+      "article_path": "Nekanonnye-klany-09-05",
+      "start": 118,
+      "end": 124,
+      "heading": "Рантон (Шторм)",
+      "condition_paths": [
+        4,
+        87,
+        122
+      ],
+      "records": [
+        {
+          "kind": "element",
+          "code": "ranton",
+          "name": "Рантон (Шторм)",
+          "feature_paths": [
+            120,
+            122
+          ],
+          "element_kind": "kekkei_genkai",
+          "aliases": [
+            "Рантон",
+            "Шторм"
+          ],
+          "description_paths": [
+            119
+          ],
+          "has_chakra_control": true,
+          "description_text": "Улучшенный геном, ускоряющий техники типов «Множество снарядов» и «Поток» и позволяющий корректировать их траекторию."
+        }
+      ]
+    },
+    {
+      "article_path": "Urody-i-Ublyudki-klany-11-08",
+      "start": 7,
+      "end": 21,
+      "heading": "Клан Джуго",
+      "condition_paths": [
+        71,
+        72
+      ],
+      "records": [
+        {
+          "kind": "clan",
+          "code": "jugo",
+          "name": "Джуго",
+          "feature_paths": [
+            12
+          ],
+          "aliases": [
+            "Клан Джуго"
+          ],
+          "description_paths": [
+            10,
+            11
+          ],
+          "related_elements": [
+            {
+              "code": "juin",
+              "conditions": [
+                "Члены клана Джуго обладают возможностью со старта использовать природную чакру для своих клановых техник, отчего те намного превосходят стандартные"
+              ],
+              "effect_policy": "eligibility_only"
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "code": "juin",
+          "name": "Джуин",
+          "element_kind": "kekkei_genkai",
+          "has_chakra_control": true,
+          "aliases": [
+            "ККГ Джуго",
+            "Джуин (ККГ Джуго)"
+          ],
+          "related_affiliations": [
+            "jugo"
+          ],
+          "description_paths": [
+            10,
+            11
+          ],
+          "feature_paths": [
+            "12.1",
+            13,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Urody-i-Ublyudki-klany-11-08",
+      "start": 21,
+      "end": 30,
+      "heading": "Культ Джашина",
+      "condition_paths": [
+        "28.3",
+        "28.5",
+        "28.6",
+        "28.7",
+        71,
+        72
+      ],
+      "records": [
+        {
+          "kind": "affiliation",
+          "code": "jashin",
+          "name": "Культ Джашина",
+          "feature_paths": [
+            26,
+            28
+          ],
+          "affiliation_kind": "cult",
+          "aliases": [
+            "Джашинкьё",
+            "Джашин"
+          ],
+          "issues": [
+            {
+              "code": "cult_membership_not_full_blessing",
+              "message": "Вступление в культ само по себе даёт доступ к изучению техник; бонусы, благословение и истинное членство зависят от отдельных условий в статье."
+            }
+          ],
+          "description_paths": [
+            24,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Urody-i-Ublyudki-klany-11-08",
+      "start": 32,
+      "end": 41,
+      "heading": "Стиль боя Кулак Раканкен (Тайдзюцу Джиробо)",
+      "condition_paths": [
+        31,
+        "39.4",
+        "39.5",
+        71,
+        72
+      ],
+      "records": [
+        {
+          "kind": "standalone_feature",
+          "code": "rakan_fist",
+          "name": "Стиль боя Кулак Раканкен (Тайдзюцу Джиробо)",
+          "feature_paths": [
+            37,
+            39
+          ],
+          "role_limit": 1,
+          "description_paths": [
+            35,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Urody-i-Ublyudki-klany-11-08",
+      "start": 41,
+      "end": 52,
+      "heading": "ККГ Сакона и Укона (Объединение тел)",
+      "condition_paths": [
+        "50.3",
+        "50.4",
+        71,
+        72
+      ],
+      "records": [
+        {
+          "kind": "element",
+          "code": "sakon_ukon",
+          "name": "ККГ Сакона и Укона (Объединение тел)",
+          "feature_paths": [
+            46,
+            47,
+            48,
+            50
+          ],
+          "element_kind": "kekkei_genkai",
+          "aliases": [
+            "Сакон и Укон",
+            "Объединение тел"
+          ],
+          "variant": "body_fusion",
+          "role_limit": 2,
+          "issues": [
+            {
+              "code": "role_limit_specific_exception",
+              "message": "Общий текст раздела Роли говорит об одном игроке, но специальное условие ККГ Сакона и Укона прямо устанавливает 2 человека и парную анкету; применяется специальное условие."
+            }
+          ],
+          "description_paths": [
+            44,
+            45
+          ],
+          "has_chakra_control": false
+        }
+      ]
+    },
+    {
+      "article_path": "Urody-i-Ublyudki-klany-11-08",
+      "start": 52,
+      "end": 61,
+      "heading": "Демоническая флейта и великаны Доки (Способности Таюи)",
+      "condition_paths": [
+        31,
+        "59.5",
+        "59.6",
+        71,
+        72
+      ],
+      "records": [
+        {
+          "kind": "standalone_feature",
+          "code": "tayuya_doki",
+          "name": "Демоническая флейта и великаны Доки (Способности Таюи)",
+          "feature_paths": [
+            57,
+            59
+          ],
+          "role_limit": 1,
+          "description_paths": [
+            55,
+            56
+          ]
+        }
+      ]
+    },
+    {
+      "article_path": "Urody-i-Ublyudki-klany-11-08",
+      "start": 61,
+      "end": 70,
+      "heading": "Шестирукий паук (Способности Кидомару)",
+      "condition_paths": [
+        31,
+        "68.5",
+        "68.6",
+        71,
+        72
+      ],
+      "records": [
+        {
+          "kind": "standalone_feature",
+          "code": "kidomaru_spider",
+          "name": "Шестирукий паук (Способности Кидомару)",
+          "feature_paths": [
+            66,
+            68
+          ],
+          "role_limit": 1,
+          "description_paths": [
+            64,
+            65
+          ]
+        }
+      ]
+    }
+  ],
+  "ambiguous": []
+}

@@ -1,0 +1,27 @@
+.app-confirmation {
+  width: min(28rem, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(16px, 5vw, 24px);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.app-confirmation::backdrop { background: #101117bf; }
+.app-confirmation form { display: grid; gap: 12px; min-width: 0; }
+.app-confirmation h2 { margin: 0; color: var(--text); font-size: 1.15rem; line-height: 1.3; }
+.app-confirmation p { margin: 0; color: var(--muted); line-height: 1.5; }
+.app-confirmation h2, .app-confirmation p, .app-confirmation button { overflow-wrap: anywhere; }
+.app-confirmation-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.app-confirmation-actions button { min-height: 44px; max-width: 100%; }
+.app-confirmation-actions button[value="confirm"] { color: #fff; background: var(--action); border-color: var(--action); }
+.app-confirmation-actions button[value="confirm"]:hover { background: var(--action-hover); border-color: var(--action-hover); }
+
+@media (max-width: 460px) {
+  .app-confirmation-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .app-confirmation-actions button { width: 100%; }
+}

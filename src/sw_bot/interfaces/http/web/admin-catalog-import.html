@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Пакетный импорт · Shinobi Way</title>
+  <link rel="icon" type="image/svg+xml" href="/app/assets/shinobi-way-logo.svg">
+  <link rel="stylesheet" href="/app/assets/dossier.css">
+  <link rel="stylesheet" href="/app/assets/admin-catalog-import.css">
+  <link rel="stylesheet" href="/app/assets/app-confirmation.css">
+  <link rel="stylesheet" href="/app/assets/app-file-picker.css">
+  <link rel="stylesheet" href="/app/assets/workspace-switch.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="/app/assets/workspace-switch.js"></script>
+  <script type="module" src="/app/assets/admin-catalog-import.js"></script>
+</head>
+<body class="import-page">
+  <header class="app-header import-header">
+    <img class="brand" src="/app/assets/shinobi-way-logo.svg" alt="Shinobi Way" width="1872" height="1121">
+    <nav class="import-breadcrumb" aria-label="Навигационная цепочка">
+      <a href="/app/admin">Управление</a>
+      <span aria-hidden="true">/</span>
+      <a href="/app/admin/catalog">Справочники</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Импорт</span>
+    </nav>
+    <nav class="workspace-switch" data-workspace-switch="admin" aria-label="Рабочие пространства" hidden></nav>
+  </header>
+  <main class="import-main">
+    <h1>Пакетный импорт</h1>
+    <p id="import-start" class="import-panel" role="status">Открываем импорт…</p>
+    <div id="import-workspace" class="import-workspace" hidden>
+      <form id="import-form" class="import-panel import-source">
+        <h2>Источник</h2>
+        <label class="import-field" for="import-kind">
+          <span>Справочник</span>
+          <select id="import-kind">
+            <option value="item">Предметы</option>
+            <option value="combat">Боевые техники</option>
+            <option value="social">Социальные техники</option>
+            <option value="clan">Кланы</option>
+            <option value="element">Стихии и способности</option>
+          </select>
+        </label>
+        <label class="import-field" for="import-file">
+          <span>Файл JSON или CSV</span>
+          <input id="import-file" type="file" accept=".json,.csv,application/json,text/csv">
+        </label>
+        <label class="import-field" for="import-text">
+          <span>Содержимое файла или вставленный текст</span>
+          <textarea id="import-text" spellcheck="false" rows="9" aria-describedby="import-source-note"></textarea>
+        </label>
+        <p id="import-source-note" class="import-note">До 500 записей и 2 МБ в UTF-8. Вставьте массив JSON или CSV с заголовками.</p>
+        <p id="import-source-status" class="import-status" role="status" hidden></p>
+        <button type="submit" id="import-preview" class="import-primary">Проверить записи</button>
+      </form>
+      <section class="import-panel import-review" aria-labelledby="import-title">
+        <header class="import-review-head">
+          <h2 id="import-title" tabindex="-1">Предпросмотр изменений</h2>
+          <p id="import-batch-name" class="import-note" hidden></p>
+        </header>
+        <p id="import-empty" class="import-empty">Выберите справочник и проверьте записи. Здесь появятся совпадения, изменения полей и ошибки по строкам.</p>
+        <p id="import-review-status" class="import-status" role="status" hidden></p>
+        <div id="import-summary" class="import-summary" aria-label="Итоги предпросмотра" hidden></div>
+        <div id="import-rows" class="import-rows"></div>
+        <footer id="import-actions" class="import-actions" hidden>
+          <button type="button" id="import-refresh" hidden>Открыть актуальный предпросмотр</button>
+          <button type="button" id="import-apply" class="import-primary" disabled>Применить изменения</button>
+        </footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

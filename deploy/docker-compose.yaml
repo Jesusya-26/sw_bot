@@ -1,0 +1,336 @@
+name: sw-bot
+
+x-logging: &logging
+  driver: local
+  options:
+    max-size: "20m"
+    max-file: "5"
+    compress: "true"
+
+x-app-image: &app-image
+  image: ${SW_APP_IMAGE:-shinobi-way/app:local}
+  pull_policy: never
+  init: true
+  logging: *logging
+
+x-database-env: &database-env
+  DB_USER: ${POSTGRES_USER:-postgres}
+  DB_NAME: ${POSTGRES_DB:-sw_db}
+  DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+x-app-env: &app-env
+  <<: *database-env
+  TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN}
+  WORLD_MAP_ENABLED: ${WORLD_MAP_ENABLED:-1}
+  MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:?Set MINIO_ACCESS_KEY}
+  MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY}
+
+x-app-dependencies: &app-dependencies
+  migrator:
+    condition: service_completed_successfully
+  minio-init:
+    condition: service_completed_successfully
+  app-logs-init:
+    condition: service_completed_successfully
+
+services:
+  database-init:
+    image: postgres:17
+    volumes: &postgres-data
+      - ./data/postgres:/var/lib/postgresql/data
+    entrypoint: ["chown", "postgres:postgres", "/var/lib/postgresql/data"]
+    logging: *logging
+
+  database:
+    image: postgres:17
+    restart: unless-stopped
+    depends_on:
+      database-init: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-sw_db}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: *postgres-data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    user: postgres
+    logging: *logging
+
+  postgres-monitor-init:
+    image: postgres:17
+    environment:
+      PGHOST: database
+      PGUSER: ${POSTGRES_USER:-postgres}
+      PGDATABASE: ${POSTGRES_DB:-sw_db}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      PG_MONITOR_PASSWORD: ${POSTGRES_EXPORTER_PASSWORD:?Set POSTGRES_EXPORTER_PASSWORD}
+    volumes:
+      - ./configs/postgres-monitor.sql:/etc/postgres-monitor.sql:ro
+    command: ["psql", "-X", "-v", "ON_ERROR_STOP=1", "-f", "/etc/postgres-monitor.sql"]
+    depends_on:
+      database: {condition: service_healthy}
+    logging: *logging
+
+  postgres-exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.18.1
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_URI: database:5432/${POSTGRES_DB:-sw_db}?sslmode=disable
+      DATA_SOURCE_USER: sw_metrics
+      DATA_SOURCE_PASS: ${POSTGRES_EXPORTER_PASSWORD:?Set POSTGRES_EXPORTER_PASSWORD}
+    depends_on:
+      postgres-monitor-init: {condition: service_completed_successfully}
+    networks: [default, telemetry]
+    logging: *logging
+
+  migrator:
+    <<: *app-image
+    environment:
+      <<: *database-env
+      CONFIG_PATH: /app/config.yaml
+    volumes:
+      - ./configs/api.yaml:/app/config.yaml:ro
+    depends_on:
+      database: {condition: service_healthy}
+    command: ["alembic", "-c", "/app/alembic.ini", "upgrade", "head"]
+
+  app-logs-init:
+    image: alpine:3.23
+    network_mode: none
+    volumes:
+      - ./logs:/app/logs
+    entrypoint: ["/bin/sh", "-ec", "chown 1500:1500 /app/logs && chmod 0750 /app/logs"]
+    logging: *logging
+
+  api:
+    <<: *app-image
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - "${API_BIND:-127.0.0.1}:${EXPORT_API_PORT:-8080}:8080"
+    environment:
+      <<: *app-env
+      CONFIG_PATH: /app/config.yaml
+      WORLD_MAP_3D_ENABLED: ${WORLD_MAP_3D_ENABLED:-1}
+    volumes:
+      - ./configs/api.yaml:/app/config.yaml:ro
+      - ./logs:/app/logs
+    depends_on: *app-dependencies
+    networks: [default, telemetry]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/health_check/ping', timeout=4).close()"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+
+  bot:
+    <<: *app-image
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      <<: *app-env
+      CONFIG_PATH: /app/config.bot.yaml
+      DOSSIER_EDITOR_URL: ${DOSSIER_EDITOR_URL:-}
+    volumes:
+      - ./configs/bot.yaml:/app/config.bot.yaml:ro
+      - ./logs:/app/logs
+    depends_on: *app-dependencies
+    networks: [default, telemetry]
+    command: ["sw-bot", "launch"]
+
+  minio:
+    build:
+      context: ./minio
+      target: server
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+      MINIO_REGION_NAME: us-east-1
+      MINIO_PROMETHEUS_AUTH_TYPE: public
+    volumes:
+      - minio-data:/data
+    networks: [default, telemetry]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/minio/health/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    logging: *logging
+
+  minio-init:
+    build:
+      context: ./minio
+      target: provisioner
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:?Set MINIO_ACCESS_KEY}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY}
+    depends_on:
+      minio: {condition: service_healthy}
+    logging: *logging
+
+  node-exporter:
+    image: prom/node-exporter:v1.10.2
+    restart: unless-stopped
+    pid: host
+    command:
+      - --path.rootfs=/host
+      - --no-collector.netdev
+      - --no-collector.netstat
+      - --no-collector.sockstat
+      - "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/credentials|var/lib/docker/.+)(/|$)"
+    volumes:
+      - /:/host:ro
+    networks: [telemetry]
+    logging: *logging
+
+  prometheus-init:
+    image: alpine:3.23
+    network_mode: none
+    volumes:
+      - ./data/prometheus:/prometheus
+    entrypoint: ["chown", "65534:65534", "/prometheus"]
+    logging: *logging
+
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --storage.tsdb.retention.size=8GB
+    volumes:
+      - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./data/prometheus:/prometheus
+    depends_on:
+      prometheus-init: {condition: service_completed_successfully}
+    networks: [telemetry, monitoring-ui]
+    logging: *logging
+
+  grafana-init:
+    image: alpine:3.23
+    network_mode: none
+    volumes:
+      - ./data/grafana:/var/lib/grafana
+    entrypoint: ["chown", "472:0", "/var/lib/grafana"]
+    logging: *logging
+
+  grafana:
+    image: grafana/grafana:12.3.1
+    restart: unless-stopped
+    ports:
+      - "${GRAFANA_BIND:-127.0.0.1}:${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./data/grafana:/var/lib/grafana
+      - ./configs/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./configs/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      grafana-init: {condition: service_completed_successfully}
+    networks: [telemetry, monitoring-ui]
+    logging: *logging
+
+  opensearch-init:
+    image: alpine:3.23
+    network_mode: none
+    volumes: &opensearch-data
+      - ./data/opensearch:/usr/share/opensearch/data
+    entrypoint: ["chown", "1000:1000", "/usr/share/opensearch/data"]
+    logging: *logging
+
+  opensearch:
+    image: opensearchproject/opensearch:3.3.0@sha256:d96afaf6cbd2a6a3695aeb2f1d48c9a16ad5c8918eb849e5cbf43475f0f8e146
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms${OPENSEARCH_HEAP:-1g} -Xmx${OPENSEARCH_HEAP:-1g}"
+    volumes: *opensearch-data
+    depends_on:
+      opensearch-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9200/_cluster/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    networks: [telemetry]
+    logging: *logging
+
+  telemetry-index-init:
+    image: curlimages/curl:8.17.0
+    volumes:
+      - ./configs/opensearch:/etc/telemetry:ro
+    entrypoint: ["/bin/sh", "/etc/telemetry/provision.sh"]
+    depends_on:
+      opensearch: {condition: service_healthy}
+    networks: [telemetry]
+    logging: *logging
+
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.12.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${JAEGER_PORT:-16686}:16686"
+    volumes:
+      - ./configs/jaeger-ui.json:/etc/jaeger/jaeger-ui.json:ro
+      - ./configs/jaeger-opensearch.yaml:/etc/jaeger/config.yml:ro
+    command: ["--config", "/etc/jaeger/config.yml"]
+    depends_on:
+      telemetry-index-init: {condition: service_completed_successfully}
+    networks: [telemetry, monitoring-ui]
+    logging: *logging
+
+  otel-storage-init:
+    image: alpine:3.23
+    network_mode: none
+    volumes:
+      - otel-queue:/var/lib/otelcol
+    entrypoint: ["chown", "10001:10001", "/var/lib/otelcol"]
+    logging: *logging
+
+  otel:
+    image: otel/opentelemetry-collector-contrib:0.140.0
+    user: "10001:10001"
+    mem_limit: 384m
+    environment:
+      GOMEMLIMIT: 220MiB
+    restart: unless-stopped
+    stop_grace_period: 30s
+    volumes:
+      - ./configs/otel.yaml:/etc/otelcol-contrib/config.yaml:ro
+      - otel-queue:/var/lib/otelcol
+    depends_on:
+      otel-storage-init: {condition: service_completed_successfully}
+      telemetry-index-init: {condition: service_completed_successfully}
+    networks: [telemetry]
+    logging: *logging
+
+networks:
+  telemetry:
+    internal: true
+  monitoring-ui:
+
+volumes:
+  minio-data:
+    # An upgraded installation can keep the previously provisioned volume.
+    name: ${MINIO_DATA_VOLUME:-${COMPOSE_PROJECT_NAME}_minio-data}
+  otel-queue:
+    name: ${OTEL_QUEUE_VOLUME:-${COMPOSE_PROJECT_NAME}_otel-queue}

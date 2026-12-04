@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <title>Админ-панель · Shinobi Way</title>
+  <link rel="icon" type="image/svg+xml" href="/app/assets/shinobi-way-logo.svg">
+  <link rel="stylesheet" href="/app/assets/dossier.css">
+  <link rel="stylesheet" href="/app/assets/admin.css">
+  <link rel="stylesheet" href="/app/assets/app-confirmation.css">
+  <link rel="stylesheet" href="/app/assets/app-file-picker.css">
+  <link rel="stylesheet" href="/app/assets/admin-requests.css">
+  <link rel="stylesheet" href="/app/assets/player-dossier-view.css">
+  <link rel="stylesheet" href="/app/assets/workspace-switch.css">
+  <link rel="stylesheet" href="/app/assets/village-browser.css">
+  <link rel="stylesheet" href="/app/assets/admin-users.css">
+  <link rel="stylesheet" href="/app/assets/admin-pass-content.css">
+  <link rel="stylesheet" href="/app/assets/admin-character-status.css">
+  <link rel="stylesheet" href="/app/assets/admin-village-manage.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="/app/assets/workspace-switch.js"></script>
+  <script type="module" src="/app/assets/admin.js"></script>
+</head>
+<body class="admin-page">
+  <a class="admin-skip" href="#workspace-heading">Перейти к содержимому</a>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <img src="/app/assets/shinobi-way-logo.svg" alt="Shinobi Way" width="70" height="42">
+      </div>
+      <button id="section-toggle" class="admin-mobile-toggle" type="button" aria-expanded="false" aria-controls="admin-navigation" hidden>
+        <span id="mobile-section">Обзор</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <nav class="workspace-switch" data-workspace-switch="admin" aria-label="Рабочие пространства" hidden></nav>
+      <nav id="admin-navigation" aria-label="Разделы админ-панели" hidden></nav>
+      <p id="admin-role" class="admin-role" hidden></p>
+    </aside>
+    <div class="admin-body">
+      <header class="admin-topbar">
+        <nav class="admin-breadcrumbs" aria-label="Навигация по разделу">
+          <a href="#overview" id="admin-home" hidden>Администрирование</a>
+          <span id="admin-breadcrumb-root">Администрирование</span>
+          <span class="admin-breadcrumb-divider" aria-hidden="true">/</span>
+          <span id="admin-breadcrumb" aria-current="page">Обзор</span>
+        </nav>
+        <span class="admin-session" id="admin-session" hidden>Вход через Telegram</span>
+      </header>
+      <main id="admin-main">
+        <header class="admin-heading">
+          <div>
+            <h1 id="workspace-heading" tabindex="-1">Админ-панель</h1>
+            <p id="section-description" hidden></p>
+          </div>
+          <a id="character-model-settings" class="admin-control admin-character-model" hidden>3D-модель</a>
+          <button id="requests-back" type="button" hidden>К списку заявок</button>
+        </header>
+        <div id="admin-status" role="status">Открываем админ-панель…</div>
+        <div class="admin-notice" id="admin-error-panel" hidden>
+          <p id="admin-error" role="alert"></p>
+          <button id="reload-section" type="button" hidden>Открыть раздел заново</button>
+        </div>
+        <div id="admin-alerts" role="status" hidden></div>
+        <section id="admin-overview" aria-label="Доступные разделы" hidden></section>
+        <section id="native-requests" aria-label="Очередь заявок" hidden></section>
+        <section id="admin-cards" aria-label="Рабочая область" hidden></section>
+        <section id="admin-input" aria-label="Параметры операции" hidden>
+          <p id="form-error" role="alert" hidden></p>
+          <form id="admin-text-form" novalidate hidden>
+            <label id="admin-text-label" for="admin-text"></label>
+            <p class="admin-muted" id="admin-text-hint"></p>
+            <textarea id="admin-text" rows="4" maxlength="1000000" aria-describedby="admin-text-hint form-error" required></textarea>
+            <button class="admin-primary" type="submit">Продолжить</button>
+          </form>
+          <form id="admin-file-form" novalidate hidden>
+            <label id="admin-file-label" for="admin-file">Файл</label>
+            <input id="admin-file" type="file" aria-describedby="admin-file-limit form-error" required>
+            <small id="admin-file-limit">До 10 МиБ</small>
+            <button class="admin-primary" type="submit">Загрузить файл</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

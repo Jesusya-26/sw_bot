@@ -1,0 +1,193 @@
+.admin-users {
+  container: admin-users / inline-size;
+  gap: 18px;
+  padding: clamp(14px, 2.4vw, 22px);
+}
+.admin-users :is(h3, p, ul) { margin: 0; }
+.admin-users :is(h3, p, strong, small) { overflow-wrap: anywhere; }
+.admin-users :is(.admin-control, .admin-primary) {
+  max-width: 100%;
+  min-height: 44px;
+  text-align: center;
+  white-space: normal;
+}
+.admin-users-inline-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  max-width: 38rem;
+}
+.admin-users-field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  color: var(--admin-muted);
+  font-size: .88rem;
+}
+.admin-users-field :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 11px;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1rem;
+}
+.admin-users-field :is(input, textarea)::placeholder { color: var(--admin-muted); opacity: 1; }
+.admin-users-field textarea { resize: vertical; }
+.admin-users-list, .admin-user-villages { padding: 0; list-style: none; }
+.admin-users-row, .admin-users-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.1fr) minmax(0, .7fr) 12px;
+  align-items: center;
+  gap: 8px clamp(8px, 2vw, 18px);
+  min-width: 0;
+  padding: 12px 9px;
+}
+.admin-users-columns {
+  border-bottom: 1px solid var(--admin-border);
+  color: var(--admin-muted);
+  font-size: .83rem;
+}
+.admin-users-list > li + li { border-top: 1px solid var(--admin-border); }
+.admin-page .admin-users-row { min-height: 64px; text-decoration: none; border-radius: 7px; }
+.admin-users-row::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-block-start: 1.5px solid var(--admin-muted);
+  border-inline-end: 1.5px solid var(--admin-muted);
+  transform: rotate(45deg);
+}
+.admin-users-row:hover { background: var(--admin-raised); }
+.admin-users-row:focus-visible { outline-offset: -2px; }
+.admin-user-identity {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-user-avatar {
+  display: grid;
+  flex: 0 0 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--admin-tint);
+  color: #ffd4d8;
+  font-size: .85rem;
+  font-weight: 720;
+}
+.admin-user-names {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  line-height: 1.3;
+}
+.admin-user-names small { color: var(--admin-muted); }
+.admin-user-roles { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.admin-user-badge {
+  justify-self: start;
+  padding: 4px 8px;
+  max-width: 100%;
+  border-radius: 6px;
+  background: var(--admin-raised);
+  color: var(--admin-text);
+  font-size: .77rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.admin-user-badge-active { color: var(--admin-success); background: #20302b; }
+.admin-user-badge-blocked { color: #ffd4d8; background: var(--admin-tint); }
+.admin-users-message { color: var(--admin-muted); }
+.admin-users-message:empty, .admin-users-error:empty { display: none; }
+.admin-users-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--admin-border);
+  color: var(--admin-muted);
+  font-size: .88rem;
+}
+.admin-user-back { justify-self: start; }
+.admin-user-detail-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  min-width: 0;
+}
+.admin-user-detail-header .admin-user-names strong { font-size: clamp(1.2rem, 3.2vw, 1.65rem); }
+.admin-user-setting {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 17px;
+  border-top: 1px solid var(--admin-border);
+}
+.admin-user-setting-heading { display: grid; gap: 5px; max-width: 65ch; }
+.admin-user-setting-heading p { color: var(--admin-muted); }
+.admin-user-setting h3 { font-size: 1.12rem; }
+.admin-user-setting:has(> button) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+}
+.admin-user-setting > button { justify-self: end; }
+.admin-user-villages, .admin-user-membership, .admin-users-inline-form { width: 100%; }
+.admin-user-villages li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 12px;
+  padding: 6px 0;
+}
+.admin-user-villages li + li { border-top: 1px solid var(--admin-border); }
+.admin-user-membership { display: grid; justify-items: start; gap: 12px; max-width: 38rem; }
+.admin-user-membership .admin-users-field { width: 100%; }
+.admin-user-membership-fields {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.admin-user-confirm {
+  box-sizing: border-box;
+  inset: 0;
+  margin: auto;
+  width: min(440px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  color: var(--admin-text);
+  background: var(--admin-surface);
+  overflow-y: auto;
+}
+.admin-user-confirm[open] { display: grid; gap: 12px; }
+.admin-user-confirm::backdrop { background: #08090bd1; }
+.admin-user-confirm-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; }
+.admin-users-error { color: #ffb1b8; }
+@container admin-users (max-width: 31rem) {
+  .admin-users-columns { display: none; }
+  .admin-users-row { grid-template-columns: minmax(0, 1fr) auto 12px; padding: 10px 3px; }
+  .admin-users-row .admin-user-roles { grid-row: 2; grid-column: 1 / -1; padding-inline-start: 48px; }
+  .admin-users-row > .admin-user-badge { max-width: 8rem; }
+  .admin-user-setting:has(> button) { grid-template-columns: minmax(0, 1fr); }
+  .admin-user-setting > button { justify-self: start; }
+}
+@container admin-users (max-width: 21rem) {
+  .admin-users-inline-form, .admin-user-membership-fields { grid-template-columns: minmax(0, 1fr); }
+  .admin-users-inline-form button { justify-self: start; }
+}

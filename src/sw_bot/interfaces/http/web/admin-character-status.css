@@ -1,0 +1,56 @@
+.admin-character-status {
+  --dossier-line: var(--admin-border);
+  --dossier-muted: var(--admin-muted);
+  gap: 9px;
+}
+.admin-character-status .admin-character-status-name { color: var(--admin-muted); }
+.admin-character-status-form { display: grid; gap: 18px; margin-top: 8px; max-width: 46rem; }
+.admin-character-status-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.admin-character-status-fields legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-weight: 680;
+}
+.admin-character-status-form .player-field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  color: var(--admin-muted);
+  font-size: .88rem;
+}
+.admin-character-status-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 11px;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1rem;
+}
+.admin-character-status-form .dossier-review-notifications { margin: 0; }
+.admin-character-status-form .dossier-review-notification-body > button { padding: 8px 13px; }
+.admin-character-status-preview {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--admin-raised);
+}
+.admin-character-status-preview h3 { margin: 0; font-size: .95rem; }
+.admin-character-status-preview ul { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.admin-character-status-preview li { display: flex; flex-wrap: wrap; gap: 3px 12px; overflow-wrap: anywhere; }
+.admin-character-status-preview li span { color: var(--admin-muted); }
+.admin-character-status-message:empty { display: none; }
+.admin-character-status-message[role="alert"] { color: #ffb1b8; }
+.admin-character-status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.admin-character-status-actions > button { min-height: 44px; }

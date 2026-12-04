@@ -1,0 +1,115 @@
+.admin-pass-content { min-width: 0; }
+.admin-pass-surface {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: var(--admin-surface);
+  overflow-wrap: anywhere;
+}
+.admin-pass-surface :is(h2, h3, p) { margin: 0; }
+.admin-pass-surface h2 { font-size: 1.25rem; }
+.admin-pass-header, .admin-pass-meta, .admin-pass-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.admin-pass-header { justify-content: space-between; gap: 12px; }
+.admin-pass-toolbar > button, .admin-pass-header > button { max-width: 100%; }
+.admin-pass-placeholder, .admin-pass-muted, .admin-pass-meta { color: var(--admin-muted); }
+.admin-pass-placeholder, .admin-pass-copy { line-height: 1.55; }
+.admin-pass-placeholder { padding-block: 4px; }
+.admin-pass-list {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 1px 0;
+  background: var(--admin-border);
+}
+.admin-pass-list > li { min-width: 0; }
+.admin-pass-content .admin-pass-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 10px;
+  border: 0;
+  border-radius: 0;
+  color: var(--admin-text);
+  background: var(--admin-surface);
+  text-align: left;
+}
+.admin-pass-content .admin-pass-row:hover { background: var(--admin-raised); }
+.admin-pass-row:focus-visible { outline-offset: -2px; }
+.admin-pass-identity {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.admin-pass-identity .admin-pass-muted, .admin-pass-meta, .admin-pass-pager { font-size: .86rem; }
+.admin-pass-badge {
+  flex: none;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--admin-border);
+  border-radius: 6px;
+  font-size: .8rem;
+  color: var(--admin-text);
+}
+.admin-pass-pager { justify-content: flex-end; color: var(--admin-muted); }
+.admin-pass-meta { gap: 8px 16px; }
+.admin-pass-copy {
+  display: grid;
+  gap: 10px;
+  padding-block: 16px;
+  border-block: 1px solid var(--admin-border);
+}
+.admin-pass-body { max-width: 75ch; white-space: pre-wrap; }
+.admin-pass-content .admin-pass-danger { color: #ffb6c0; }
+.admin-pass-detail > div:empty { display: none; }
+.admin-pass-confirm {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: var(--admin-bg);
+}
+.admin-pass-confirm p { color: var(--admin-muted); line-height: 1.5; }
+.admin-pass-feedback { color: var(--admin-success); }
+.admin-pass-content .admin-pass-feedback[role="alert"] { color: #ffb6c0; }
+.admin-pass-form, .admin-pass-fields, .admin-pass-field { display: grid; min-width: 0; gap: 14px; }
+.admin-pass-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); align-items: start; }
+.admin-pass-field { gap: 6px; font-size: .91rem; font-weight: 580; }
+.admin-pass-field :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  color: var(--admin-text);
+  background: var(--admin-bg);
+  font: inherit;
+  font-weight: 400;
+}
+.admin-pass-field textarea { resize: vertical; }
+.admin-pass-field small { color: var(--admin-muted); font-weight: 400; line-height: 1.45; }
+.admin-pass-content [hidden] { display: none; }
+
+@media (max-width: 480px) {
+  .admin-pass-pager { justify-content: flex-start; }
+  .admin-pass-field :is(input, select, textarea) { font-size: 1rem; }
+}

@@ -1,0 +1,54 @@
+attachments.text_01: Все
+attachments.text_02: Картинки
+attachments.text_03: Файлы
+attachments._back.text_02: К миссии
+attachments._back.text_03: К сооружению
+attachments.show_gallery.text_01: ← Назад
+attachments.show_gallery.text_02: Далее →
+attachments.show_gallery.text_03: Добавить файл
+attachments.show_gallery.text_04: Выберите вложение, чтобы открыть его или скачать оригинал.
+attachments.show_gallery.text_05: Вложений пока нет.
+attachments.show_gallery.text_06: |2-
+
+  Для сооружения можно добавить до трёх изображений.
+attachments.show_gallery.text_07: Превью миссии — одно изображение. Чтобы заменить его, удалите прежнее и загрузите
+  новое.
+attachments.show_gallery.text_08: '{target_name} · Галерея и файлы'
+attachments._file_card.text_01: Скачать оригинал
+attachments._file_card.text_02: Сделать главной
+attachments._file_card.text_03: Удалить файл
+attachments._file_card.text_04: 'Размер: {value:.1f} КиБ'
+attachments._file_card.text_05: |2-
+
+  Главная картинка персонажа.
+attachments._file_card.text_06: К галерее
+attachments._image_navigation.text_01: ← Предыдущее
+attachments._image_navigation.text_02: Следующее →
+attachments._image_navigation.text_03: Изображение {value} из {value_2}
+attachments.handle_attachment_callback.text_01: Добавление файлов
+attachments.handle_attachment_callback.text_02: Отправьте одно изображение для превью миссии.
+attachments.handle_attachment_callback.text_03: Пришлите изображения или файлы — по одному или альбомом. Они появятся
+  в этой карточке без отдельной проверки.
+attachments.handle_attachment_callback.text_04: |2-
+
+
+  До 10 МиБ на файл. Когда закончите, нажмите «Готово».
+attachments.handle_attachment_callback.text_05: Готово
+attachments.handle_attachment_callback.text_06: Файл «{file_name}» исчезнет из галереи после подтверждения. Чтобы оставить его, вернитесь к файлу.
+attachments.handle_attachment_callback.text_07: Удалить
+attachments.handle_attachment_callback.text_08: Отмена
+attachments.handle_attachment_callback.text_09: Удаление файла
+attachments.choose_attachment.text_01: Файл удалён
+attachments.choose_attachment.text_02: Вложение больше не отображается в карточке.
+attachments._UploadBuffer.write.text_01: Файл слишком большой. Максимальный размер — 10 МиБ.
+attachments._incoming_file.text_01: Фото.jpg
+attachments._incoming_file.text_02: Файл.{extension}
+attachments._incoming_file.text_03: Отправьте картинку или файл либо нажмите «Готово».
+attachments.handle_attachment_message.text_02: Загрузка отменена. Откройте галерею, чтобы добавить файл.
+attachments.handle_attachment_message.text_03: Загрузка не завершена
+attachments.handle_attachment_message.text_04: Хранилище временно недоступно. Отправьте этот файл ещё раз, не выходя
+  из режима загрузки.
+attachments.handle_attachment_message.text_06: Файл добавлен
+attachments.handle_attachment_message.text_07: Превью сохранено. Нажмите «Готово», затем вернитесь к миссии.
+attachments.handle_attachment_message.text_08: Можно отправить следующий файл или завершить загрузку.
+attachments.original_file: Скачайте вложение, чтобы открыть его в исходном качестве и формате.

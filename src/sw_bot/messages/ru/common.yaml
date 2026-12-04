@@ -1,0 +1,392 @@
+common.template_example: 'Персонаж: {name}'
+common.brand: Shinobi Way
+common.back: Назад
+common.main_menu: Главное меню
+common.main_menu_hint: Выберите раздел в меню чата. В «Мой персонаж» можно открыть досье или продолжить регистрацию.
+input.review: 'Правка заявки №{request_id}'
+input.mission: Миссия
+input.village: Редактирование деревни
+input.post: Ссылка на игровой пост
+input.dossier: Изменение досье
+input.search: Поиск
+input.form: Заполнение формы
+input.saved_title: Сохранённая форма
+input.saved_body: 'Вы заполняли: {context}. Можно продолжить с этого шага или отменить ввод.'
+input.continue: Продолжить заполнение
+input.value_hint: Введите и отправьте значение для этого поля. Чтобы оставить его без изменений, вернитесь назад.
+input.search_hint: Пришлите часть названия или имени для поиска.
+input.link_hint: Введите и отправьте ссылку, начинающуюся с https:// или http://.
+input.stat_hint: 'Пришлите три значения через «;»: база; бонус; временно. Например: 60; +2; —.'
+input.import_hint: Пришлите текст досье или файл TXT, DOCX, PDF. Когда все части будут добавлены, отправьте «Готово».
+import_issues.text_01: Основание личного запечатывания
+import_issues.text_02: предмет
+import_issues.text_03: предмета
+import_issues.text_04: предметов
+import_issues.text_05: техника
+import_issues.text_06: техники
+import_issues.text_07: техник
+import_issues.text_08: особенность
+import_issues.text_09: особенности
+import_issues.text_10: особенностей
+import_issues._unique_issues.text_01: Требует проверки
+import_issues._field_label.text_01: Техника запечатывания · {label}
+import_issues._field_label.text_02: Запечатанная техника · {label}
+import_issues._objects.text_01: Без названия
+import_issues._objects.text_02: ещё {value}
+import_issues.render_import_issues.text_01: Откройте «Возможности и наполнение предметов», чтобы проверить указанные
+  поля.
+notifications.make_sender.sender.text_01: Открыть миссию
+notifications.make_sender.sender.text_02: Открыть заявку
+notifications.make_sender.sender.text_03: Новая заявка
+notifications.make_sender.sender.text_04: Заявка одобрена
+notifications.make_sender.sender.text_05: Заявка отклонена
+notifications.make_sender.sender.text_06: Новая свободная миссия
+notifications.make_sender.sender.text_07: Участие в миссии
+notifications.make_sender.sender.text_08: Миссия началась
+notifications.make_sender.sender.text_09: Миссия отменена
+notifications.make_sender.sender.text_10: Миссия завершена
+notifications.make_sender.sender.text_11: Обновление заявки
+notifications.make_sender.sender.text_12: Обновился статус заявки №{request_id}.
+notifications.make_sender.sender.text_13: Есть новое уведомление.
+notifications.make_sender.sender.text_14: |2-
+
+
+  Подробности — в заявке.
+style.text_02: Класс
+style.text_06: Вид
+style.text_07: Скорость
+style.text_08: Подготовка
+style.text_09: ОА
+style.text_10: ОЗ
+style.text_11: ОА/ОЗ
+style.text_12: Эффект
+style.text_13: Ограничения
+style.text_15: Затраты чакры
+style.text_16: Справочник
+style.text_18: Экипировка
+style.text_23: Команда
+style.text_25: Миссии
+style.text_30: Владелец техники
+style.text_31: Владелец ремесленной техники
+style.text_32: Владелец запечатанной техники
+style.text_36: Дата подачи
+style.text_37: Отправитель
+style.text_39: Причина
+style.text_40: Требует внимания
+style.text_41: Одобрение пока недоступно
+style.text_43: Примечание
+style.text_44: До
+style.text_45: После
+style._line_nodes.text_02: В «
+style._line_nodes.text_03: Установлено в «
+style.split_blocks.text_01: |
+  Продолжение техники ({continuation})
+text.send_text.text_01: Нет данных.
+callbacks.ImportCallback.parse.text_01: Некорректная кнопка.
+dialog.DossierEditor.handle.text_01: Сначала завершите загрузку и выберите персонажа.
+dialog.DossierEditor.handle.text_02: Добавление записи
+dialog.DossierEditor.extensions.text_01: Страница не найдена.
+dialog.DossierEditor.extensions.text_04: К предпросмотру
+dialog.DossierEditor.extensions.text_05: Возможности предметов
+dialog.DossierEditor.extensions.text_06: Выберите предмет для настройки.
+dialog.DossierEditor.extensions.text_07: Сначала добавьте предмет в досье.
+dialog.DossierEditor.extensions.text_08: Предмет не найден.
+dialog.DossierEditor.extensions.text_09: Исправить поля
+dialog.DossierEditor.extensions.text_10: К списку предметов
+dialog.DossierEditor.extensions.text_12: Возможности предмета
+dialog.DossierEditor.extensions.text_13: |-
+  Предмет: {name}
+
+  Выберите возможность или наполнение. Затем заполните параметры через «Исправить поля».
+dialog.DossierEditor.extensions.text_14: Поле недоступно для редактирования.
+dialog.DossierEditor.extensions.text_15: Сначала добавьте соответствующее запечатывание.
+dialog.DossierEditor.show_fields.text_05: Исправление досье
+dialog.DossierEditor.show_fields.text_06: |-
+  Выберите поле.
+  Страница: {value} из {value_2}.
+dialog.DossierEditor.edit_field.text_01: Поле не найдено.
+dialog.DossierEditor._prompt.text_05: Выберите вариант кнопкой или отправьте новое значение.
+dialog.DossierEditor._prompt.text_06: Отправьте новое значение текстом.
+dialog.DossierEditor._prompt.text_07: |
+  Поле: {value} из {value_2}.
+dialog.DossierEditor._prompt.text_08: |-
+  {progress}Текущее значение: {current_text}
+
+  {instruction}
+  Чтобы очистить необязательное поле, отправьте «—».
+dialog.DossierEditor.start_add.text_03: Новая модификация
+dialog.DossierEditor.start_add.text_04: Выберите предмет.
+dialog.DossierEditor.start_add.text_07: '{title} · Название'
+dialog.DossierEditor.answer.text_01: Форма уже изменилась. Откройте её заново.
+dialog.DossierEditor.answer.text_02: Значение не найдено.
+dialog.DossierEditor._collections.text_02: Выберите раздел досье.
+dialog.DossierEditor.remove.text_01: Удаление записи
+dialog.DossierEditor.remove.text_05: Удаление · {title}
+dialog.DossierEditor.remove.text_06: Выберите запись. Она будет удалена из черновика сразу.
+dialog.DossierEditor.remove.text_07: В этом разделе нет записей.
+dialog.DossierEditor.remove.text_08: Запись не найдена.
+dialog.DossierEditor.remove.text_09: Сначала переместите или удалите содержимое контейнера.
+dialog.DossierEditor._remove_modification.text_02: Модификаций пока нет.
+dialog.DossierEditor._remove_modification.text_04: Удаление модификации
+dialog.DossierEditor._remove_modification.text_08: |+
+  Предмет: {name}
+
+dialog.DossierEditor._remove_modification.text_09: Выберите модификацию. Она будет удалена из черновика сразу.
+dialog.DossierEditor._remove_modification.text_10: У этого предмета нет модификаций.
+dialog.DossierEditor._remove_modification.text_11: Модификация не найдена.
+dialog._entry_title.text_01: Запись {value}
+dialog._require_addition.text_01: Форма устарела. Откройте досье заново.
+dialog._entries.text_01: Предмет изменился. Откройте досье заново.
+dialog._updated_entry.text_01: Укажите название.
+fields.text_03: Стихия
+fields.text_04: Особенность
+fields.text_07: Предмет
+fields.text_08: Статистика миссий
+fields.text_09: Модификация предмета
+fields.text_13: Броня
+fields.text_16: Инструмент
+fields.choices_for.text_01: Да
+fields.choices_for.text_03: Нет
+fields.choices_for.text_05: Без контейнера
+state.load_draft.text_01: Черновик уже отправлен или отменён.
+state.load_draft.text_02: Черновик изменился. Откройте его заново.
+application._cancel_input.text_01: Эта форма устарела. Откройте раздел заново.
+application._cancel_input.text_02: Ввод отменён
+application._cancel_input.text_03: Диалог завершён. Выберите раздел меню.
+application._cancel_input.text_05: Архив персонажей
+application.show_start.text_01: Личный чат
+application.show_start.text_02: Откройте личный чат с ботом, чтобы продолжить.
+application.show_start.text_03: Доступ ограничен
+application.show_start.text_04: Ваш аккаунт заблокирован. Обратитесь к администрации.
+start.returning: С возвращением, шиноби. Досье, заявки и жизнь деревни — в меню ниже.
+application.show_start.text_06: Досье на рассмотрении
+start.import_pending: |-
+  Заявка №{pending_request_id}
+
+  Досье у администратора. Статус и замечания можно посмотреть в «Мои заявки». Пока повторно загружать его не нужно.
+application.show_start.text_08: Анкета на рассмотрении
+start.registration_pending: Ссылки отправлены администратору. После одобрения можно будет загрузить досье. Решение
+  придёт уведомлением.
+start.welcome: 'Добро пожаловать в Shinobi Way. Путь шиноби начинается с анкеты: отправьте ссылку на проверку, затем
+  загрузите досье.'
+application.show_start.text_11: Добро пожаловать. Загрузите досье персонажа, чтобы начать.
+application.show_start.text_12: Продолжить досье
+application.show_start.text_13: Загрузка досье
+start.resume_import: Загрузка не пропала — черновик сохранён. Можно продолжить с того же места и проверить досье
+  перед отправкой.
+start.upload_hint: Отправьте текст, TXT, DOCX или PDF с текстовым слоем. После загрузки проверьте распознанные поля.
+application.show_start.text_17: Загрузить досье
+application.on_message.text_09: Активный персонаж пока недоступен. Отправьте /start, чтобы проверить текущий шаг, или откройте архив.
+application.on_message.dossier_ready: Анкета подтверждена. Загрузите досье, проверьте распознанные данные и отправьте их на рассмотрение.
+application.on_message.text_11: Архив
+help.main: |-
+  Чтобы начать игру, отправьте две ссылки на проверку. Нужны опубликованная анкета и один пост в топике «Происхождение персонажа». Пост нужен для любого варианта происхождения.
+
+  После одобрения загрузите досье текстом или файлом TXT, DOCX, PDF с текстовым слоем. Проверьте распознанные данные и отправьте их администратору.
+
+  Изменения принятого досье подаются через «Изменить досье». Можно написать несколько команд одним сообщением или заполнить форму. Пост — по желанию. До одобрения данные персонажа не меняются.
+
+  На свободные миссии можно подать заявку: место займётся после подтверждения администратора. Назначенные и завершённые задания хранятся в «Мои миссии».
+
+  /start возвращает к меню и подсказывает текущий шаг. «Отменить ввод» закрывает форму; уже отправленная заявка при этом не отменяется. Её можно отменить отдельно в «Мои заявки», пока она на рассмотрении.
+application.on_message.text_20: Отменить ввод
+application.on_message.text_21: Навигация
+common.navigation_hint: Бот не распознал сообщение. Выберите раздел в меню чата или отправьте /start, чтобы вернуться к текущему шагу.
+application.on_callback.text_01: Сообщение недоступно. Откройте раздел заново через /start.
+application.on_callback.text_02: Откройте личный чат с ботом.
+application._route_callback.text_01: Отмена заявки
+application._route_callback.text_02: |-
+  Отменить заявку №{request_id}?
+
+  Она больше не будет ожидать проверки.
+application._route_callback.text_03: Да, отменить
+application._route_callback.text_04: К заявке
+application._route_callback.text_05: |-
+  {amount_ryo:+} рё · {balance_before_ryo} → {balance_after_ryo}
+  {description}
+application._route_callback.text_06: Операций пока нет. Здесь появятся начисления и списания рё.
+application._route_callback.text_08: К персонажу
+application._route_callback.text_09: История кошелька
+application._route_callback.text_10: Эта кнопка больше недоступна. Откройте нужный раздел из меню или отправьте /start.
+characters._trusted_sender.text_02: Откройте личный чат с ботом, чтобы посмотреть досье.
+characters._format_summary.text_01: |-
+  ID: {character_id}
+  Статус: {value}
+  Деревня: {value_2}
+  Ранг: {value_3}
+  Клан: {value_4}
+characters.me.text_01: Персонаж не выбран
+characters.me.text_02: Выберите своего персонажа командой /character <id>.
+characters.select_character.text_01: Выбор персонажа
+characters.select_character.text_02: 'Укажите ID своего персонажа: /character <id>.'
+characters.select_character.text_05: Активный персонаж выбран
+forms.form_choice.text_01: Откройте подтверждение заявки заново.
+forms.form_choice.text_02: Поиск в справочнике
+forms.form_choice.text_03: Введите часть названия для поиска по справочнику.
+forms.form_choice.text_04: Форма устарела. Откройте раздел заново.
+forms.handle_form_message.text_01: Отправьте текст длиной до 16000 символов.
+form_administration.text_01: Заблокировать
+form_administration.text_02: Разблокировать
+form_administration.text_03: Назначить администратора деревни
+form_administration.text_04: Снять администратора деревни
+form_administration.user_identity.text_01: |-
+  Пользователь: {name}
+  Telegram ID: {telegram_id}
+form_administration.users_list.text_02: Пользователи
+form_administration.users_list.text_03: Выберите пользователя для управления доступом.
+form_administration.users_list.text_04: На этой странице пользователей нет.
+form_administration._choice_user_action.text_01: |2
+
+
+  Действие: {value}
+form_administration._choice_user_action.text_02: 'Доступ после: заблокирован'
+form_administration._choice_user_action.text_03: 'Доступ после: разрешён'
+form_administration._choice_user_action.text_04: Подтвердить
+form_administration._choice_user_action.text_05: Подтверждение доступа
+form_administration._choice_user_village.text_01: |2-
+
+
+  Действие: {value}
+  Деревня: {name}
+form_administration._choice_user_village.text_03: Подтверждение прав
+form_administration._choice_user_confirm.text_01: Права обновлены
+form_administration._choice_user_confirm.text_02: Изменение применено. Выберите пользователя в разделе «Пользователи».
+form_administration.handle_administration_callback.text_01: Поиск персонажа
+form_administration.handle_administration_callback.text_02: Введите имя персонажа или его часть для поиска.
+form_administration.handle_administration_callback.text_03: К списку персонажей
+form_administration.handle_administration_callback.text_08: |2-
+
+  Доступ: заблокирован
+form_administration.handle_administration_callback.text_09: |2-
+
+  Доступ: разрешён
+form_administration.handle_administration_callback.text_10: "\nДеревни под управлением: "
+form_administration.handle_administration_callback.text_12: |2-
+
+
+  Выберите действие.
+form_administration.handle_administration_callback.text_13: Управление доступом
+form_common.text_04: Изменение рё
+form_common.text_05: Изменение значения
+form_common.text_06: Компонент
+form_common.text_07: Действие
+form_common.text_08: Добавить постов изучения
+form_common.text_09: Начальный прогресс изучения
+form_common.text_10: Состояние изучения
+form_common.text_11: Боевая техника
+form_common.text_12: Социальная техника
+form_common.text_13: Базовая техника
+form_common.text_15: Баланс до
+form_common.text_16: Баланс после
+form_common.text_17: Персонаж
+form_common.text_23: Вид техники
+form_common.text_32: Выдать
+form_common.text_33: Снять
+form_common.text_35: Добавить технику
+form_common.text_36: Добавить прогресс изучения
+form_common.text_43: Умение
+form_common.text_49: Кеккей генкай
+form_common.named_effect.text_02: получение {index}
+form_common.named_effect.text_03: запись {index}
+form_common.describe_effect_changes.text_01: |2
+
+  До:
+form_common.describe_effect_changes.text_02: |2
+
+  После:
+form_common.review_input_controls.text_01: К изменениям досье
+form_common.choices.text_01: Выбор
+form_common.choose_state.text_02: "\n\nУведомление: "
+form_common.choose_state.text_03: администраторам деревни по умолчанию
+questionnaire.queue: Проверка анкет
+questionnaire.reviewer_home: Здесь можно проверить анкеты и посты, на основании которых игроки регистрируют персонажей.
+questionnaire.grant: Назначить анкетологом
+questionnaire.revoke: Снять роль анкетолога
+questionnaire.assigned: "\nРоль: анкетолог"
+questionnaire.routing: "\n\nАнкета и ссылки на посты уйдут анкетологам на проверку."
+questionnaire.submitted: "Новое основание регистрации №{request_id}.\n\nАнкета: {url}\nПосты и решение — в карточке заявки."
+form_common.choose_state.text_04: Получатели уведомлений
+form_common.lookup_choice.text_02: Без клана / деревни
+form_common.lookup_choice.text_03: Выберите запись или уточните поиск.
+form_common.lookup_choice.text_04: Записи не найдены. Нажмите «Поиск по названию» и отправьте часть названия.
+form_common.typed_value.text_01: Укажите целое число.
+form_common.typed_value.text_02: Укажите конечное число.
+navigation.text_01: Бюджет, рё
+navigation.text_03: Здания
+navigation.text_05: Операции бюджета
+navigation.text_06: Баланс, рё
+navigation.character_card.text_02: Посты
+navigation.character_card.text_05: Галерея и файлы
+navigation.character_card.text_07: Досье персонажа
+navigation.show_admin.text_02: Административные права отсутствуют.
+navigation.show_admin.text_03: Очередь заявок
+navigation.show_admin.text_04: Персонажи
+navigation.show_admin.text_05: Деревни
+navigation.show_admin.text_08: Пользователи и права
+admin.open_workspace: 'Открыть админ-панель'
+admin.home: 'Здесь вы проверяете заявки и управляете доступными вам персонажами и деревнями. Начните с очереди:
+  там видны заявки, ожидающие решения.'
+navigation.character_list.text_02: Активные
+navigation.character_list.text_03: Неактивные
+navigation.character_list.text_04: Поиск
+navigation.character_list.text_05: Сбросить поиск
+navigation.character_list.text_07: Персонажи · Неактивные
+navigation.character_list.text_08: Персонажи · Активные
+navigation.character_list.text_09: 'На этой странице: {value}. Выберите персонажа.'
+navigation.character_list.text_10: По запросу «{search}» ничего не найдено. Попробуйте другую часть имени.
+navigation.character_list.text_11: Неактивных персонажей пока нет.
+navigation.character_list.text_12: Доступных персонажей пока нет.
+navigation.character_list.text_13: |+
+  Поиск: {search}
+
+navigation.requests_list.text_03: Текущие
+navigation.requests_list.text_04: Принятые
+navigation.requests_list.text_05: Отклонённые
+navigation.requests_list.text_06: Фильтры
+navigation.requests_list.text_08: 'На этой странице: {value}. Выберите заявку, чтобы открыть подробности.'
+navigation.requests_list.text_09: По выбранному статусу заявок нет.
+navigation.requests_list.text_10: Заявок пока нет. Здесь появятся результаты проверки досье, постов и изменений.
+navigation.requests_list.text_14: Тип
+navigation.requests_list.text_17: 'Фильтры: все заявки'
+navigation.requests_list.text_18: |+
+  Активных заявок: {active_count}
+  Статус: {status_label}
+  Сортировка: {sort_label}
+  {description}
+  Найдено: {filtered_count}
+
+queue.status.all: Все
+queue.status.cancelled: Отменённые
+queue.sort.title: Сортировка
+queue.sort.description: Выберите порядок заявок. Статус и фильтры сохранятся, список откроется с первой страницы.
+queue.sort.newest: Сначала новые
+queue.sort.oldest: Сначала старые
+queue.sort.priority: Сначала SHINOBIPASS
+
+navigation.request_card.text_02: Подать исправленные ссылки
+navigation.request_card.text_04: |2
+
+
+  Подтверждённые изменения:
+navigation.request_card.text_05: "\n\nПост-основание: "
+navigation.request_card.text_06: Исходные документы
+navigation.request_card.text_08: Рассмотреть заявку
+navigation.request_card.text_09: Отменить заявку
+navigation.request_card.text_13: К моим заявкам
+navigation.show_sources.text_02: Сохранённых исходников нет.
+navigation.show_sources.text_05: Это исходный документ, который приложили при загрузке досье.
+system._authorize_diagnostics.text_03: Нет доступа
+system._authorize_diagnostics.text_04: Команда доступна только суперадминистратору.
+system.ping.text_01: Диагностика бота
+system.ping.text_02: Бот работает.
+system.ping_db.text_01: База данных
+system.ping_db.text_02: Подключение установлено.
+system.ping_db.text_04: Не удалось подключиться. Попробуйте позже.
+exception_handler._business_error_message.text_01: Ваш аккаунт ещё не зарегистрирован в боте. Отправьте /start, чтобы начать.
+exception_handler._business_error_message.text_02: Ваш аккаунт заблокирован. Обратитесь к администратору.
+exception_handler._business_error_message.text_03: Можно выбрать только активного персонажа. Проверьте его статус в досье.
+exception_handler._business_error_message.text_04: Запись не найдена. Вернитесь к списку и откройте нужную карточку заново.
+exception_handler._business_error_message.text_05: У вашего аккаунта нет доступа к этому действию. Если доступ нужен, обратитесь к администратору.
+exception_handler.ExceptionHandlerMiddleware.__call__.text_01: Действие не завершилось. Повторите попытку чуть позже.
+exception_handler._notify_about_error.text_01: Не удалось выполнить действие
+exception_handler.details_in_chat: Пояснение отправлено в чат.

@@ -1,0 +1,85 @@
+shinobipass.required: 'Для этого действия нужен SHINOBIPASS. Проверить подписку можно в разделе SHINOBIPASS.'
+shinobipass.player.open: Открыть кабинет игрока
+shinobipass.player.menu: Личный кабинет
+shinobipass.player.previous_menu: Кабинет игрока
+shinobipass.player.prompt: Откройте кабинет, чтобы посмотреть досье, заявки и галерею персонажа.
+shinobipass.player.unavailable: Кабинет пока недоступен. Досье и заявки можно открыть через меню бота.
+shinobipass.player.draft_conflict: Черновик изменился в другой вкладке. Загрузи сохранённую версию перед новой записью.
+shinobipass.upload_required: 'Без SHINOBIPASS доступно одно фото-превью персонажа. Для дополнительных фотографий и файлов нужна подписка. Для замены превью сначала удалите прежнее фото.'
+shinobipass.cancel_upload: 'Отменить незавершённые загрузки'
+shinobipass.cancel_upload_confirmation: 'Отменить ваши незавершённые загрузки в этой галерее? Готовые фотографии и файлы сохранятся. После отмены можно отправить фото заново.'
+shinobipass.invalid_days: 'Укажите срок подписки от 1 до 3650 дней.'
+shinobipass.invalid_reason: 'Укажите основание выдачи или отзыва подписки: до 500 символов.'
+shinobipass.invalid_key: 'Не удалось проверить действие. Откройте раздел заново.'
+shinobipass.retry_conflict: 'Это подтверждение уже использовано для другого действия. Откройте раздел заново.'
+shinobipass.invalid_appearance: 'Выберите доступную тему. Заголовок — до 64 символов, подпись — до 240 символов, без переносов строк.'
+shinobipass.invalid_content: 'Название должно содержать до 160 символов, текст — до 16 000. Ключ функции начинается со строчной латинской буквы. Дальше можно использовать строчные буквы, цифры, точки, дефисы и подчёркивания. Максимальная длина ключа — 96 символов.'
+shinobipass.feature_exists: 'Функция с таким ключом уже зарегистрирована. Проверьте ключ или выберите существующую публикацию.'
+shinobipass.not_early_content: 'Общий доступ можно открыть только для публикации раннего доступа.'
+shinobipass.menu: '🌟 SHINOBIPASS'
+shinobipass.confirm: 'Подтвердить'
+shinobipass.admin_status: 'SHINOBIPASS активен бесплатно, пока у вас есть права администратора.'
+shinobipass.active_status: 'SHINOBIPASS активен до {expiry}.'
+shinobipass.inactive_status: 'SHINOBIPASS не активен.'
+shinobipass.benefits: |-
+  • Приоритет всех ваших заявок в очереди.
+  • Собственное оформление досье.
+  • Кабинет игрока в Mini App с досье, заявками и галереей.
+  • Дополнительные фотографии и файлы персонажа.
+  • Ранний доступ к новым возможностям и эксклюзивные материалы.
+
+  Новые возможности подписки будут доступны действующим подписчикам автоматически.
+
+  Как получить SHINOBIPASS
+  Напишите администрации Shinobi Way. Суперадминистратор выдаёт и продлевает подписку.
+shinobipass.content: 'Ранний доступ и контент'
+shinobipass.appearance: 'Оформление досье'
+shinobipass.editor.open: 'Открыть редактор'
+shinobipass.editor.description: 'Настройте обложку и разделы досье в редакторе. Там можно сохранить варианты оформления и скачать PDF.'
+shinobipass.editor.conflict: 'Оформление уже изменилось. Откройте редактор заново, чтобы загрузить сохранённую версию.'
+shinobipass.manage_users: 'Управление подписками'
+shinobipass.user_status: 'Пользователь Telegram: {telegram_id}
+
+  {status}'
+shinobipass.grant: 'Выдать / продлить'
+shinobipass.revoke: 'Отозвать выданный срок'
+shinobipass.prompt.grant: 'Отправьте срок в днях и основание одной строкой, например: 30 Подтверждён доступ. Срок — от 1 до 3650 дней.'
+shinobipass.prompt.revoke: 'Отправьте основание отзыва подписки. Бесплатный доступ администратора сохранится, пока действуют его права.'
+shinobipass.confirm_grant: 'Выдать пользователю №{user_id} SHINOBIPASS на {days} дней?
+
+  Основание: {reason}
+
+  Если подписка ещё действует, срок прибавится к её окончанию.'
+shinobipass.confirm_revoke: 'Отозвать выданный пользователю №{user_id} срок SHINOBIPASS?
+
+  Основание: {reason}
+
+  Автоматический доступ администратора не отзывается этим действием.'
+shinobipass.confirm_pending: 'Вы остановились на подтверждении. Нажмите «Подтвердить», чтобы применить действие.'
+shinobipass.text_required: 'Отправьте текстовое сообщение.'
+shinobipass.appearance_summary: 'Тема: {theme}
+
+  Заголовок: {title}
+
+  Подпись: {tagline}'
+shinobipass.theme.standard: 'Стандартная'
+shinobipass.theme.scroll: '📜 Свиток'
+shinobipass.theme.shadow: '🌑 Тень'
+shinobipass.theme.flame: '🔥 Пламя'
+shinobipass.edit_title: 'Свой заголовок'
+shinobipass.edit_tagline: 'Подпись / цитата'
+shinobipass.prompt.title: 'Отправьте заголовок досье до 64 символов, без переносов строк. Отправьте «-», чтобы убрать его.'
+shinobipass.prompt.tagline: 'Отправьте подпись или цитату до 240 символов, без переносов строк. Отправьте «-», чтобы убрать её.'
+shinobipass.new_exclusive: 'Добавить эксклюзивный материал'
+shinobipass.new_early: 'Добавить материал раннего доступа'
+shinobipass.content_intro: 'Выберите материал. Значок замка означает, что для просмотра нужен SHINOBIPASS. После общего выпуска материал раннего доступа доступен всем.'
+shinobipass.no_content: 'Публикаций пока нет. Здесь появятся эксклюзивные материалы и объявления о раннем доступе.'
+shinobipass.release: 'Открыть всем'
+shinobipass.remove_content: 'Снять с публикации'
+shinobipass.release_confirmation: 'Открытие общего доступа'
+shinobipass.release_description: 'После подтверждения материал «{title}» и связанная с ним возможность станут доступны всем пользователям.'
+shinobipass.remove_confirmation: 'Снятие с публикации'
+shinobipass.remove_description: 'После подтверждения материал «{title}» исчезнет из списка. Если с ним связана функция раннего доступа, доступ к ней тоже закроется.'
+shinobipass.prompt.exclusive: 'Отправьте название первой строкой, затем текст материала. Название — до 160 символов, текст — до 16000 символов. Перед публикацией будет предпросмотр.'
+shinobipass.prompt.early_access: 'В первой строке укажите ключ новой функции, например new_gallery. Во второй напишите название, начиная с третьей — описание. Перед публикацией можно проверить предпросмотр.'
+shinobipass.publication_preview: 'Предпросмотр: {title}'

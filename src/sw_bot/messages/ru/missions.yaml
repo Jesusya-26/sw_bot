@@ -1,0 +1,134 @@
+form_missions._roster_choices.text_01: Изменять состав можно только администратору до старта миссии.
+form_missions._roster_choices.text_04: Выберите участника для снятия или замены.
+form_missions._assignment_choices.text_02: Выберите действующего персонажа.
+form_missions._assignment_choices.text_03: Подходящих персонажей нет.
+form_missions.handle_mission_callback.text_01: Все деревни
+form_missions.handle_mission_callback.text_02: Для создания миссии нужны административные права деревни.
+form_missions.handle_mission_callback.text_03: Выберите деревню миссии.
+form_missions.handle_mission_callback.text_04: Игрокам деревни
+form_missions.handle_mission_callback.text_05: Всем игрокам
+form_missions.handle_mission_callback.text_06: Кто увидит свободную миссию и получит уведомление?
+form_missions.handle_mission_callback.text_07: Начать миссию? Приём новых участников завершится.
+form_missions.handle_mission_callback.text_08: Начать миссию
+form_missions.handle_mission_callback.text_09: 'Отправить заявку на участие? Пока это только заявка: место займётся
+  после одобрения администратора.'
+form_missions.handle_mission_callback.text_11: Укажите причину отмены миссии.
+form_missions.handle_mission_callback.text_12: Отчёт может подать участник миссии.
+form_missions.handle_mission_callback.text_13: Как завершилась миссия?
+form_missions.choose_mission.text_01: Что сделать с выбранным участником?
+form_missions.choose_mission.text_02: Снять участника
+form_missions.choose_mission.text_03: Заменить участника
+form_missions.choose_mission.text_04: Снять участника с миссии? Его место освободится.
+form_missions.choose_mission.text_05: Подтвердить снятие
+form_missions.choose_mission.text_06: Заменить участника? Если новый персонаж не сможет участвовать, прежний останется
+  в команде.
+form_missions.choose_mission.text_07: Подтвердить замену
+form_missions.choose_mission.text_08: Название миссии (до 256 символов).
+form_missions.choose_mission.text_09: Ранг миссии.
+form_missions.choose_mission.text_10: Максимальное количество участников (1–1000).
+form_missions.choose_mission.text_11: Назначить участника? При подтверждении бот ещё раз проверит персонажа и свободное
+  место.
+form_missions.choose_mission.text_12: Назначить участника
+form_missions.choose_mission.text_13: всех игроков
+form_missions.choose_mission.text_14: игроков деревни
+form_missions.choose_mission.text_15: Опубликовать свободную миссию для {audience}? Игроки с активными персонажами
+  получат уведомления. Администратор подтверждает участие.
+form_missions.choose_mission.text_16: Опубликовать и уведомить
+form_missions.choose_mission.text_17: Опишите результат миссии.
+form_missions._report_confirmation.text_01: |-
+  Результат: {value}
+
+  {report}
+form_missions._report_confirmation.text_03: Отправить результат
+form_missions._report_confirmation.text_04: Отчёт о миссии
+form_missions.message_mission.text_02: Описание и условия миссии.
+form_missions.message_mission.text_03: Тип миссии.
+form_missions.message_mission.text_04: Укажите целое число участников от 1 до 1000.
+form_missions.message_mission.text_05: |-
+  {title} [{mission_rank}]
+  Тип: {value}
+  Максимум участников: {limit}
+
+  {description}
+form_missions.message_mission.text_06: Создать миссию
+form_missions.message_mission.text_07: Приложить пост к отчёту?
+form_missions.message_mission.text_09: Добавить ссылку
+form_missions.message_mission.text_10: "Отменить миссию?\n\nПричина: "
+form_missions.message_mission.text_11: Отменить миссию
+form_missions.message_mission.text_12: Укажите неотрицательное целое число рё.
+form_missions.message_mission.text_13: Форма устарела. Откройте миссию заново.
+mission_review.mission_review_card.text_02: Завершение миссии
+mission_review.mission_review_card.text_03: |2
+
+
+  Отчёт:
+mission_review.mission_review_card.text_05: "\n\nРезультат: "
+mission_review.mission_review_card.text_06: |2
+
+
+  Требует проверки:
+mission_review.mission_review_card.text_07: |2-
+
+
+  Участник: {name}
+  Места: {value}/{max_participants}
+mission_review.mission_review_card.text_08: |2
+
+
+  Итоговая награда: {total_reward_ryo} рё
+mission_review.mission_review_card.text_09: '• {value}: {value_2} · {reward_ryo} рё'
+mission_review.mission_review_card.text_10: |2-
+
+  Остальные участники — в разделе результатов.
+mission_review.mission_review_card.text_11: Результаты и награды участников
+mission_review.mission_review_card.text_14: Принята
+mission_review.mission_review_card.text_17: "\n\nСтатус заявки: "
+mission_review.mission_review_card.text_21: '{operation} · заявка №{request_id}'
+mission_review.mission_results.text_01: '{value} · {value_2} · {reward_ryo} рё'
+mission_review.mission_results.text_04: Укажите результат каждого участника и ручную награду. Нулевая награда допустима.
+mission_review.mission_results.text_05: Результаты миссии
+mission_review._review_choice.text_01: Что изменить у участника?
+mission_review._review_choice.text_02: Результат
+mission_review._review_choice.text_03: Награда в рё
+mission_review._review_choice.text_04: Результат участника.
+mission_review._review_choice.text_05: Награда в рё (0 — без награды).
+mission_review._review_choice.text_06: Форма устарела. Откройте рассмотрение заново.
+mission_review._save_participant.text_01: Результаты изменились. Откройте рассмотрение заново.
+mission_views.show_missions.text_03: Актуальные
+mission_views.show_missions.text_04: Мои миссии
+mission_views.show_missions.text_05: Свободные миссии
+mission_views.show_missions.text_06: Управление миссиями
+mission_views.show_missions.text_10: Актуальные миссии
+mission_views.show_missions.text_14: Выберите миссию.
+mission_views.show_missions.text_15: Миссий в этом разделе пока нет.
+mission_views.mission_card.text_01: |-
+  Ранг: {mission_rank}
+  Тип: {value}
+  Деревня: {village_name}
+  Статус: {value_2}
+  Участники: {value_3}/{max_participants}
+mission_views.mission_card.text_02: "\nНабор: "
+mission_views.mission_card.text_03: для всех игроков
+mission_views.mission_card.text_04: для деревни
+mission_views.mission_card.text_05: |2-
+
+  Ожидают подтверждения: {pending_applications}
+mission_views.mission_card.text_06: |2
+
+
+  Команда:
+mission_views.mission_card.text_07: |2-
+
+
+  Результат: {value}
+mission_views.mission_card.text_08: |2-
+
+  Подтверждённая награда: {total_reward_ryo} рё
+mission_views.mission_card.text_09: "\n\nПричина отмены: "
+mission_views.mission_card.text_11: Опубликовать набор
+mission_views.mission_card.text_13: Подать заявку на участие
+mission_views.mission_card.text_15: Управление составом
+mission_views.mission_card.text_17: Превью миссии
+mission_views.mission_card.text_19: К миссиям
+missions.created_notice_title: Создана миссия
+missions.created_notice: «{title}» [{rank}]. Информация о наборе появится после его публикации.

@@ -1,0 +1,162 @@
+{
+  "uid": "sw-postgres",
+  "title": "Shinobi Way · PostgreSQL",
+  "description": "Доступность БД, подключения, транзакции и работа буферного кеша.",
+  "tags": [
+    "shinobi-way"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "browser",
+  "editable": false,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "links": [
+    {
+      "title": "Дашборды Shinobi Way",
+      "type": "dashboards",
+      "asDropdown": true,
+      "tags": [
+        "shinobi-way"
+      ],
+      "includeVars": false,
+      "keepTime": true
+    }
+  ],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Сбор метрик",
+      "description": "Доступность цели со стороны Prometheus.",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "none", "mappings": [{"type": "value", "options": {"0": {"text": "Недоступен", "color": "red"}, "1": {"text": "Доступен", "color": "green"}}}, {"type": "special", "options": {"match": "null", "result": {"text": "Нет данных", "color": "gray"}}}], "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]}}},
+      "options": {"graphMode": "none", "colorMode": "value", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [
+        {"refId": "A", "expr": "up{job=\"postgres\"}", "legendFormat": "{{instance}}", "instant": true, "range": false}
+      ],
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "id": 1
+    },
+    {
+      "type": "stat",
+      "title": "Подключение к PostgreSQL",
+      "description": "",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "none", "mappings": [{"type": "value", "options": {"0": {"text": "Недоступен", "color": "red"}, "1": {"text": "Доступен", "color": "green"}}}, {"type": "special", "options": {"match": "null", "result": {"text": "Нет данных", "color": "gray"}}}], "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]}}},
+      "options": {"graphMode": "none", "colorMode": "value", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [
+        {"refId": "A", "expr": "pg_up{job=\"postgres\"}", "legendFormat": "{{instance}}", "instant": true, "range": false}
+      ],
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+      "id": 2
+    },
+    {
+      "type": "stat",
+      "title": "Подключения",
+      "description": "",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}},
+      "options": {"graphMode": "none", "colorMode": "value", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [
+        {"refId": "A", "expr": "sum by (instance) (pg_stat_database_numbackends{job=\"postgres\",datname!=\"\"})", "legendFormat": "{{instance}}", "instant": true, "range": false}
+      ],
+      "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+      "id": 3
+    },
+    {
+      "type": "stat",
+      "title": "Дедлоки за период",
+      "description": "",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 1}]}}},
+      "options": {"graphMode": "none", "colorMode": "value", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [
+        {"refId": "A", "expr": "sum(increase(pg_stat_database_deadlocks{job=\"postgres\",datname!~\"template[01]|\"}[$__range]))", "legendFormat": "__auto", "instant": true, "range": false}
+      ],
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+      "id": 4
+    },
+    {
+      "type": "timeseries",
+      "title": "Подключения к базам",
+      "description": "",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [
+        {"refId": "A", "expr": "pg_stat_database_numbackends{job=\"postgres\",datname!~\"template[01]|\"}", "legendFormat": "{{datname}}"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+      "id": 5
+    },
+    {
+      "type": "timeseries",
+      "title": "Транзакции",
+      "description": "",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "ops", "min": 0}},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [
+        {"refId": "A", "expr": "rate(pg_stat_database_xact_commit{job=\"postgres\",datname!~\"template[01]|\"}[$__rate_interval])", "legendFormat": "{{datname}} · commit"},
+        {"refId": "B", "expr": "rate(pg_stat_database_xact_rollback{job=\"postgres\",datname!~\"template[01]|\"}[$__rate_interval])", "legendFormat": "{{datname}} · rollback"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+      "id": 6
+    },
+    {
+      "type": "timeseries",
+      "title": "Попадания в буферный кеш",
+      "description": "Кеш PostgreSQL. В периоды без чтений значение отсутствует.",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100}},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [
+        {"refId": "A", "expr": "100 * rate(pg_stat_database_blks_hit{job=\"postgres\",datname!~\"template[01]|\"}[$__rate_interval]) / (rate(pg_stat_database_blks_hit{job=\"postgres\",datname!~\"template[01]|\"}[$__rate_interval]) + rate(pg_stat_database_blks_read{job=\"postgres\",datname!~\"template[01]|\"}[$__rate_interval]))", "legendFormat": "{{datname}}"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+      "id": 7
+    },
+    {
+      "type": "timeseries",
+      "title": "Временные файлы · объём записи",
+      "description": "",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "Bps", "min": 0}},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [
+        {"refId": "A", "expr": "rate(pg_stat_database_temp_bytes{job=\"postgres\",datname!~\"template[01]|\"}[$__rate_interval])", "legendFormat": "{{datname}}"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 12},
+      "id": 8
+    },
+    {
+      "type": "timeseries",
+      "title": "Размер баз данных",
+      "description": "",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "bytes", "min": 0}},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [
+        {"refId": "A", "expr": "pg_database_size_bytes{job=\"postgres\",datname!~\"template[01]|\"}", "legendFormat": "{{datname}}"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 20},
+      "id": 9
+    },
+    {
+      "type": "timeseries",
+      "title": "Дедлоки",
+      "description": "",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "ops", "min": 0}},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [
+        {"refId": "A", "expr": "rate(pg_stat_database_deadlocks{job=\"postgres\",datname!~\"template[01]|\"}[$__rate_interval])", "legendFormat": "{{datname}}"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 20},
+      "id": 10
+    }
+  ]
+}

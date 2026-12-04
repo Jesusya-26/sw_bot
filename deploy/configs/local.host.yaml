@@ -1,0 +1,27 @@
+storage:
+  endpoint: 127.0.0.1:19000
+  bucket: shinobi-dossiers
+  access_key: "!env(MINIO_ACCESS_KEY)"
+  secret_key: "!env(MINIO_SECRET_KEY)"
+  secure: false
+  region: us-east-1
+  prefix: documents
+bot:
+  token: "!env(TELEGRAM_BOT_TOKEN)"
+  default_parse_mode: HTML
+  polling:
+    timeout: 30
+    handle_signals: true
+    drop_pending_updates: false
+db:
+  master:
+    host: 127.0.0.1
+    port: 55447
+    database: sw_db
+    user: postgres
+    password: "!env(DB_PASSWORD)"
+    pool_size: 2
+observability:
+  logging:
+    root_logger_level: INFO
+    stderr_level: INFO

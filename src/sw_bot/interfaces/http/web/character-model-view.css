@@ -1,0 +1,73 @@
+.character-model {
+  min-width: 0;
+  overflow: hidden;
+  color: #f4f1f5;
+  background: #1b1d26;
+  border: 1px solid #343642;
+  border-radius: 12px;
+}
+
+.character-model-stage {
+  position: relative;
+  height: clamp(300px, 61vh, 600px);
+  background:
+    radial-gradient(ellipse at 50% 48%, #ffffff1c, transparent 72%),
+    var(--model-background, #252630);
+  overflow: hidden;
+}
+
+.character-model-stage model-viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  --poster-color: transparent;
+  --progress-bar-color: #ed8a93;
+}
+
+.character-model-stage model-viewer.model-dragging { cursor: grabbing; }
+.character-model-stage.is-focusing model-viewer:not(.model-dragging) { cursor: crosshair; }
+
+.character-model-stage model-viewer:focus-visible {
+  outline: 2px solid #ed8a93;
+  outline-offset: -4px;
+}
+
+.character-model-feedback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.character-model-feedback button { pointer-events: auto; }
+.character-model-status { margin: 0; padding-inline: 18px; text-align: center; }
+
+.character-model-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid #343642;
+}
+
+.character-model-toolbar[hidden] { display: none; }
+.character-model-toolbar p { margin: 0; color: #c6c2ce; font-size: .875rem; }
+.character-model-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.character-model button { min-block-size: 44px; min-inline-size: 44px; }
+.character-model-controls button:nth-child(-n + 2) { padding-inline: 8px; font-size: 1.2rem; }
+.character-model-controls [aria-pressed="true"] { border-color: #ed8a93; color: #ffe0e2; background: #42303c; }
+.character-model-color { display: inline-flex; flex-direction: row; align-items: center; gap: 7px; font-size: .875rem; }
+.character-model-color input[type="color"] { width: 44px; min-height: 44px; padding: 5px; }
+
+@media (max-width: 600px) {
+  .character-model-stage { height: clamp(280px, 52svh, 480px); }
+}

@@ -1,0 +1,83 @@
+.model-admin {
+  --panel: #1b1d26;
+  --field: #14151b;
+  --surface: #232530;
+  --text: #f4f1f5;
+  --muted: #bcb9c6;
+  --border: #343642;
+  --accent: #ed8a93;
+  background: var(--field);
+}
+
+.model-admin-header {
+  justify-content: flex-start;
+  gap: 16px;
+  padding-inline: max(16px, calc((100% - 1180px) / 2));
+  border-top: 0;
+}
+
+.model-admin-header img { flex: none; width: 72px; height: 44px; object-fit: contain; }
+.model-admin-header nav:not(.workspace-switch) { display: flex; flex-wrap: wrap; min-width: 0; gap: 6px 14px; align-items: center; font-size: .875rem; overflow-wrap: anywhere; }
+.model-admin-header nav:not(.workspace-switch) a { color: var(--muted); text-underline-offset: 3px; }
+
+.model-admin-main {
+  width: min(1180px, 100% - 32px);
+  margin: 24px auto 56px;
+  padding: 0;
+}
+
+.model-admin-main h1 { margin: 0 0 22px; font-size: 1.75rem; letter-spacing: -.025em; }
+.model-admin-main h1::before { content: none; }
+
+.models-layout {
+  display: grid;
+  grid-template-columns: minmax(226px, 310px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.model-admin-single .models-layout { grid-template-columns: minmax(0, 1fr); }
+.model-admin-single .models-roster { display: none; }
+
+.model-admin [hidden] { display: none !important; }
+.models-panel { min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+.models-roster, .models-settings { padding: 16px; }
+.models-roster label, .models-settings label { display: grid; gap: 8px; }
+.models-roster input { width: 100%; }
+.models-roster ul { display: grid; gap: 5px; margin: 14px 0 0; padding: 0; list-style: none; }
+.models-roster li button {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+  border-color: transparent;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.models-roster li button[aria-current="true"] { border-color: var(--accent); }
+.models-roster li small, #models-list-status, #model-format, #model-status, #model-visibility { color: var(--muted); }
+.models-workspace { display: grid; min-width: 0; gap: 12px; }
+.models-settings h2 { margin: 0 0 12px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.model-current, .models-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.model-current { justify-content: space-between; overflow-wrap: anywhere; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.models-settings p { margin: 4px 0; }
+.models-settings form { display: grid; gap: 8px; margin-top: 14px; }
+.models-settings button { min-height: 44px; }
+#model-format { margin: 0; font-size: .86rem; line-height: 1.4; }
+#model-save { justify-self: start; }
+#model-save.primary { background: var(--accent); border-color: var(--accent); color: #211a21; }
+#model-save.primary:hover:not(:disabled) { background: #f6a1a8; }
+#model-message { margin-top: 14px; }
+#model-message[data-error="true"], #models-start[data-error="true"] { color: #ffc3be; }
+
+@media (max-width: 690px) {
+  .models-layout { grid-template-columns: minmax(0, 1fr); }
+  .models-roster ul { max-height: 190px; overflow: auto; }
+  .model-admin-main h1 { font-size: 1.5rem; }
+}
+@media (max-width: 420px) {
+  .models-actions { width: 100%; }
+  .models-actions button { flex: 1 1 125px; }
+  #model-save { justify-self: stretch; }
+}

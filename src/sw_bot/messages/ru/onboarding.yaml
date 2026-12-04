@@ -1,0 +1,89 @@
+imports.show_import.text_01: Персонаж {value}
+imports.show_import.text_03: Отменить импорт
+imports.show_import.text_04: Выберите персонажа
+imports.show_import.text_05: В документе несколько досье. Выберите своего персонажа — на проверку уйдёт только его
+  досье.
+imports.show_import.text_06: Отправить на проверку
+imports.show_import.text_12: Удалить запись
+imports.show_import.text_13: Добавить исходник
+import.upload_prompt: |-
+  Пришлите досье текстом или файлом TXT, DOCX, PDF с текстовым слоем — до 10 МиБ. Можно отправить несколько частей. Когда закончите, нажмите «Готово» или напишите это слово.
+
+  Сохранено материалов: {value}.
+
+  Если добавить материалы после распознавания, бот разберёт досье заново. Ручные исправления придётся повторить.
+imports.handle_import_callback.text_01: Сначала сохраните выбор получателей или нажмите «Назад».
+imports.handle_import_callback.text_02: Импорт отменён
+imports.handle_import_callback.text_03: Исходники сохранены. Новое досье можно загрузить через /start.
+imports.handle_import_callback.text_04: Досье отправлено на проверку
+imports.handle_import_callback.text_05: |-
+  Заявка №{request_id}.
+
+  Администратор проверит досье. Решение придёт уведомлением; статус и замечания доступны в «Мои заявки».
+imports._upload_source.text_01: Отправьте текст или поддерживаемый документ.
+imports._upload_source.text_02: Поддерживаются TXT, DOCX и PDF с текстовым слоем.
+imports.handle_import_message.text_01: Отправьте новое значение текстом или выберите кнопку.
+imports.handle_import_message.text_02: Исходник сохранён
+imports.handle_import_message.text_03: |-
+  Сохранено исходников: {value}.
+
+  Добавьте ещё или нажмите «Готово». Это слово также можно отправить сообщением.
+registration.text_01: Дополнительные характеристики
+registration.registration_description.text_01: 'Деревня: {name}'
+registration.registration_description.text_02: 'Анкета: {questionnaire_url}'
+registration.registration_description.text_03: 'Происхождение: {name}'
+registration.registration_description.text_04: 'Происхождение: бесклановый'
+registration.registration_description.text_05: 'Бесклановый бонус: '
+registration.registration_description.text_06: без бонуса
+registration.registration_description.text_07: 'Пост о происхождении: {url}'
+registration.registration_description.text_08: 'Пост о происхождении: не указан'
+registration.open_registration.text_01: Анкета и происхождение подтверждены. Теперь можно загрузить досье.
+registration.open_registration.text_02: Подтверждение анкеты на рассмотрении. После одобрения откроется загрузка
+  досье.
+registration.open_registration.text_07: Анкета подтверждена
+registration.intro: |-
+  Подготовьте ссылку на опубликованную анкету. Дальше бот спросит деревню и происхождение персонажа.
+
+  Подготовьте также одну ссылку на пост в топике «Происхождение персонажа». Она нужна для любого варианта происхождения.
+
+  Сначала администратор проверит ссылки. После одобрения откроется загрузка досье.
+registration.open_registration.text_10: |2
+
+
+  Замечание администратора:
+registration.open_registration.text_11: Указать ссылку на анкету
+registration.open_registration.text_12: Продолжить заполнение
+registration.open_registration.text_14: Перед регистрацией персонажа
+registration._input.text_01: Отправьте ссылку на опубликованную анкету персонажа.
+registration._input.text_02: Оставить ссылку
+registration._input.text_03: Отправьте одну ссылку на пост в топике «Происхождение персонажа».
+registration._input.text_04: Оставить ссылку
+registration._input.text_06: Отправьте часть названия клана для поиска.
+registration._input.text_10: Поиск клана
+registration._catalog.text_01: Страница устарела. Откройте выбор заново.
+registration._catalog.text_02: ← Предыдущие
+registration._catalog.text_03: Следующие →
+registration._catalog.text_06: Выберите деревню персонажа.
+registration._catalog.text_07: Выберите клан. Показаны кланы вашей деревни и нейтральные.
+registration.catalog.no_villages: Доступных деревень пока нет. Вернитесь к регистрации позже или обратитесь к администратору.
+registration.catalog.no_clans: Подходящих кланов нет. Попробуйте другое название или вернитесь к выбору происхождения.
+registration._origin.text_01: Выберите происхождение персонажа. Для каждого варианта бот попросит ссылку на пост о происхождении. Если выбран бонус, его параметры проверят вместе с досье.
+registration._origin.text_02: Персонаж из клана
+registration._origin.text_03: Бесклановый с бонусом
+registration._origin.text_04: Бесклановый без бонуса
+registration._origin.text_06: Происхождение персонажа
+registration._bonus.text_01: Какой бесклановый бонус подтверждает ваш пост? Конкретные параметры будут указаны и
+  проверены в досье.
+registration._bonus.text_03: Бесклановый бонус
+registration._confirm.text_01: |2-
+
+
+  Проверьте ссылки и отправьте их администратору. До одобрения загрузка досье недоступна.
+registration._confirm.text_03: Изменить ссылку на анкету
+registration._confirm.text_04: Изменить происхождение
+registration._confirm.text_05: Изменить ссылку на пост
+registration.choose_registration.text_01: Анкета отправлена на проверку
+registration.choose_registration.text_02: Заявка №{request_id}. После одобрения станет доступна загрузка досье.
+registration.choose_registration.text_04: Выберите вид бонуса заново.
+registration.choose_registration.text_05: Форма устарела. Откройте подтверждение анкеты заново.
+registration.message_registration.text_01: Откройте нужное поле заново.

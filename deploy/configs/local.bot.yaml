@@ -1,0 +1,37 @@
+storage:
+  endpoint: minio:9000
+  bucket: shinobi-dossiers
+  access_key: "!env(MINIO_ACCESS_KEY)"
+  secret_key: "!env(MINIO_SECRET_KEY)"
+  secure: false
+  region: us-east-1
+  prefix: documents
+bot:
+  token: "!env(TELEGRAM_BOT_TOKEN)"
+  default_parse_mode: HTML
+  polling:
+    timeout: 30
+    handle_signals: true
+    drop_pending_updates: false
+api:
+  uvicorn:
+    host: 0.0.0.0
+    port: 8080
+  debug: false
+  cors:
+    allow_origins: []
+    allow_methods: []
+    allow_headers: []
+    allow_credentials: false
+db:
+  master:
+    host: database
+    port: 5432
+    database: sw_db
+    user: postgres
+    password: "!env(DB_PASSWORD)"
+    pool_size: 2
+observability:
+  logging:
+    root_logger_level: INFO
+    stderr_level: INFO

@@ -1,0 +1,46 @@
+# Ignore compiled Python bytecode files
+*.pyc
+
+# Ignore Python cache directories
+__pycache__/
+
+# Ignore environment-specific settings
+*.env
+/deploy/.env.local
+.venv/
+
+# Ignore docker volumes
+kc_data/
+pg_data/
+
+# Ignore editor-specific files
+.vscode/
+.idea/
+*.sublime-*
+
+/dist
+/.tmp/
+/logs/
+/reports/
+
+*.config.yaml
+
+# Ignore pylint config
+.pylintrc
+
+*.log
+*.conf
+!/deploy/configs/logrotate/shinobi-way.conf
+
+# Ignore coverage files
+htmlcov/
+.coverage
+
+/*.yaml
+*.log
+/deploy/data
+/deploy/logs/
+# Keep runtime data private while versioning reviewed public catalog inputs.
+/data/*
+!/data/catalogs/
+/.codebase-memory/

@@ -1,0 +1,1 @@
+"""Shinobi Way backend package."""

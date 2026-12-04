@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Оформление досье · Shinobi Way</title>
+  <link rel="icon" type="image/svg+xml" href="/app/assets/shinobi-way-logo.svg">
+  <link rel="stylesheet" href="/app/assets/dossier.css">
+  <link rel="stylesheet" href="/app/assets/app-confirmation.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="/app/assets/dossier.js"></script>
+</head>
+<body class="dossier-design-page">
+  <header class="app-header">
+    <img class="brand" src="/app/assets/shinobi-way-logo.svg" alt="Shinobi Way" width="1872" height="1121">
+    <a class="editor-back" id="player-back" href="/app/player#dossier" hidden>К досье</a>
+    <span class="character-name" id="character-name"></span>
+  </header>
+  <main>
+    <div id="start" class="start" role="status">Открываем досье…</div>
+    <div id="editor" hidden>
+      <div class="toolbar">
+        <h1>Оформление досье</h1>
+        <div class="variant-actions">
+          <label class="variant-label"><span>Вариант</span><select id="variant" aria-label="Вариант оформления"></select></label>
+          <button type="button" id="new-design">Дублировать</button>
+          <button type="button" id="remove-design">Удалить</button>
+        </div>
+      </div>
+      <div class="design-publication">
+        <small id="cabinet-design-status" role="status"></small>
+        <div class="design-publication-actions">
+          <button type="button" id="publish-design" aria-describedby="cabinet-design-status">Показывать в кабинете</button>
+          <button type="button" id="standard-design" aria-describedby="cabinet-design-status">Вернуть стандартное оформление</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <aside class="controls" aria-label="Настройки досье">
+          <nav class="tabs" aria-label="Настройки оформления">
+            <button type="button" data-panel="cover" aria-pressed="true">Обложка</button>
+            <button type="button" data-panel="style" aria-pressed="false">Стиль</button>
+            <button type="button" data-panel="blocks" aria-pressed="false">Разделы</button>
+          </nav>
+          <div id="settings"></div>
+        </aside>
+        <section class="preview" id="preview" aria-label="Предпросмотр досье">
+          <div class="preview-bar">
+            <button type="button" id="preview-toggle" class="preview-toggle" aria-expanded="true"
+                    aria-controls="preview-canvas" aria-label="Свернуть предпросмотр">Предпросмотр</button>
+            <span class="preview-label">Предпросмотр</span>
+            <div class="preview-tabs">
+              <button type="button" data-view="cover" aria-pressed="true">Обложка</button>
+              <button type="button" data-view="body" aria-pressed="false">Содержание</button>
+            </div>
+          </div>
+          <div class="preview-canvas" id="preview-canvas"><article id="paper" class="paper"></article></div>
+        </section>
+      </div>
+      <footer class="actions">
+        <p id="status" role="status" aria-live="polite"></p>
+        <button type="button" id="send-pdf">Отправить PDF в чат</button>
+        <button type="button" id="save" class="primary">Сохранить</button>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

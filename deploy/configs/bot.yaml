@@ -1,0 +1,41 @@
+storage:
+  endpoint: minio:9000
+  bucket: shinobi-dossiers
+  access_key: "!env(MINIO_ACCESS_KEY)"
+  secret_key: "!env(MINIO_SECRET_KEY)"
+  secure: false
+  region: us-east-1
+  prefix: documents
+bot:
+  token: "!env(TELEGRAM_BOT_TOKEN)"
+  default_parse_mode: HTML
+  polling:
+    timeout: 30
+    handle_signals: true
+    drop_pending_updates: false
+    tasks_concurrency_limit: 32
+db:
+  master:
+    host: database
+    port: 5432
+    database: "!env(DB_NAME)"
+    user: "!env(DB_USER)"
+    password: "!env(DB_PASSWORD)"
+    pool_size: 2
+observability:
+  logging:
+    root_logger_level: INFO
+    stderr_level: INFO
+    stderr_format: json
+    files:
+      - filename: /app/logs/bot.jsonl
+        level: INFO
+    exporter:
+      endpoint: http://otel:4317
+      level: INFO
+      tls_insecure: true
+  prometheus:
+    host: 0.0.0.0
+    port: 9091
+  jaeger:
+    endpoint: http://otel:4318/v1/traces

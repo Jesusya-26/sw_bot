@@ -1,0 +1,336 @@
+catalog_admin_ui.text_03: Снаряжение
+catalog_admin_ui.text_04: Кланы и родословные
+catalog_admin_ui.text_05: Стихии и геномы
+catalog_admin_ui.require_admin.text_01: Управление общими справочниками доступно только суперадминистратору.
+catalog_batch_sources._object.text_01: 'Поле JSON указано дважды: {key}.'
+catalog_batch_sources._constant.text_01: JSON должен содержать только конечные числа.
+catalog_batch_sources._native.text_01: Слишком много вложенных уровней JSON.
+catalog_batch_sources._native.text_02: Число JSON превышает допустимый размер.
+catalog_batch_sources._native.text_03: Число нельзя сохранить без округления. Укажите точное значение в кавычках.
+catalog_batch_sources.json_row.text_01: Отправьте один JSON-объект записи.
+catalog_batch_sources.json_row.text_02: 'Проверьте JSON: кавычки, запятые, числа и символы Unicode.'
+catalog_batch_sources.raw_row_prompt.text_01: |
+  Отправьте исправленный JSON-объект записи текстом или файлом .json.
+catalog_batch_sources.raw_row_prompt.text_02: |+
+  Исходный текст загрузки сохранится без изменений. После исправления проверьте поля и ошибки.
+
+catalog_batch_sources.raw_row_prompt.text_03: |2-
+
+  …
+  Полный исходник можно скачать в карточке пакета.
+catalog_batch_sources.raw_row_prompt.text_04: Исправление исходной записи
+catalog_batch_sources.raw_row_prompt.text_05: Назад к записи
+catalog_batch_sources.read_raw_row.text_01: Для исправления одной записи загрузите файл JSON.
+catalog_batch_sources.read_raw_row.text_02: Файл превышает 10 МиБ.
+catalog_batch_sources.read_raw_row.text_03: Сохраните JSON в UTF-8.
+catalog_batch_sources.read_raw_row.text_04: JSON содержит некорректные символы Unicode.
+catalog_batch_sources.read_raw_row.text_05: Пришлите JSON-объект записи размером до 2 МБ.
+catalog_batch_sources.download_source.text_01: Сохранённый исходный текст пакета.
+form_catalog_admin.show_catalogs.text_01: Продолжить загрузку
+form_catalog_admin.show_catalogs.text_03: Выберите справочник. Изменения общих записей влияют на всех владельцев.
+form_catalog_admin.show_entries.text_01: Предыдущая страница
+form_catalog_admin.show_entries.text_02: Следующая страница
+form_catalog_admin.show_entries.text_03: Поиск по названию
+form_catalog_admin.show_entries.text_04: Добавить запись
+form_catalog_admin.show_entries.text_05: Массовая загрузка
+form_catalog_admin.show_entries.text_06: К справочникам
+form_catalog_admin.show_entries.text_07: |+
+  Поиск: {query}
+
+form_catalog_admin.show_entries.text_08: Выберите запись для просмотра и изменения.
+form_catalog_admin.show_entries.text_09: Записей не найдено. Уточните поиск или добавьте новую запись.
+form_catalog_admin.display_value.text_01: нет стадий
+form_catalog_admin.item_summary.text_01: Хранение и запечатывание
+form_catalog_admin.item_summary.text_02: Марионетки и механизмы
+form_catalog_admin.item_summary.text_03: настроено
+form_catalog_admin.item_summary.text_04: не настроено
+form_catalog_admin.item_summary.text_05: 'Описание: '
+form_catalog_admin.item_summary.text_06: |2-
+
+
+  Все параметры доступны в группах ниже.
+form_catalog_admin.record_summary.text_01: записей — {value}
+form_catalog_admin.record_summary.text_02: проверьте формат
+form_catalog_admin.show_card.text_01: Сохранить строку в пакет
+form_catalog_admin.show_card.text_02: К пакету
+form_catalog_admin.show_card.text_03: Проверить и сохранить
+form_catalog_admin.show_card.text_04: К списку
+form_catalog_admin.show_card.text_05: Новая запись
+form_catalog_admin.show_card.text_06: 'Использований: {value}'
+form_catalog_admin.show_group.text_01: Предыдущие поля
+form_catalog_admin.show_group.text_02: Следующие поля
+form_catalog_admin.show_group.text_03: Включить профиль
+form_catalog_admin.show_group.text_04: Убрать профиль
+form_catalog_admin.show_group.text_05: К карточке
+form_catalog_admin.show_group.text_06: |2-
+
+
+  Выберите параметр.
+form_catalog_admin.show_field.text_01: Параметр недоступен для редактирования.
+form_catalog_admin.show_field.text_02: Стоимость рассчитывается автоматически по рангу и поддержанию.
+form_catalog_admin.show_field.text_03: |+
+  Сейчас: {value}
+
+form_catalog_admin.show_field.text_04: Предыдущие значения
+form_catalog_admin.show_field.text_05: Следующие значения
+form_catalog_admin.show_field.text_08: По базовому предмету
+form_catalog_admin.show_field.text_09: По правилу ранга и подвида
+form_catalog_admin.show_field.text_10: Очистить значение
+form_catalog_admin.show_field.text_11: Назад к полям
+form_catalog_admin.show_field.text_12: Выберите значение.
+form_catalog_admin.show_field.text_13: Отправьте число; десятичный разделитель — точка или запятая.
+form_catalog_admin.show_field.text_14: Отправьте целое число.
+form_catalog_admin.show_field.text_15: Отправьте JSON-объект или список.
+form_catalog_admin.show_field.text_16: Отправьте часть имени или названия для поиска.
+form_catalog_admin.show_field.text_17: 'Каждая стадия с новой строки: код | название | описание. Сохраняйте коды
+  существующих стадий.'
+form_catalog_admin.show_field.text_18: |-
+  Каждый бонус с новой строки: название характеристики: изменение.
+  Например:
+  Ловкость: -5
+  Восприятие: +2
+
+  Только постоянные эффекты надетого предмета. Эффекты при атаке, приёме лекарства или снятии не добавляйте.
+  «нет» — убрать все бонусы, включая унаследованные. «По базовому предмету» — наследовать их.
+form_catalog_admin.show_preview.text_01: |-
+  {value}
+  До: {value_2}
+  После: {value_3}
+form_catalog_admin.show_preview.text_02: Изменений нет.
+form_catalog_admin.show_preview.text_03: |+
+  Изменение общей записи. Использований: {usage_count}.
+
+form_catalog_admin.show_preview.text_04: |2
+
+
+  Исправьте перед сохранением:
+form_catalog_admin.show_preview.text_05: Сохранить изменения
+form_catalog_admin.show_preview.text_07: Проверка изменений
+form_catalog_admin.choose_catalog_admin.text_01: Поиск справочника
+form_catalog_admin.choose_catalog_admin.text_02: Отправьте часть названия.
+form_catalog_admin.choose_catalog_admin.text_04: Пакет изменился. Откройте актуальный предпросмотр.
+form_catalog_admin.choose_catalog_admin.text_05: Неизвестное действие справочника.
+form_catalog_admin.message_catalog_value.text_01: Проверьте формат значения согласно подсказке поля.
+form_catalog_admin.reference_choices.text_02: Выберите найденную запись.
+form_catalog_admin.reference_choices.text_03: Записей не найдено. Вернитесь к полям и уточните поиск.
+form_catalog_batches.text_01: создать
+form_catalog_batches.text_02: обновить
+form_catalog_batches.text_03: выбрать соответствие
+form_catalog_batches.text_04: исправить исходник
+form_catalog_batches.text_05: пропустить
+form_catalog_batches.text_06: без изменений
+form_catalog_batches.batch_body.text_01: 'Записей: {value}. {counts}'
+form_catalog_batches.entry_body.text_01: |-
+  {value}
+  До: {value_2}
+  После: {value_3}
+form_catalog_batches.entry_summary.text_01: ' · полей изменено: {value}'
+form_catalog_batches.show_batch.text_01: Предыдущие записи
+form_catalog_batches.show_batch.text_02: Следующие записи
+form_catalog_batches.show_batch.text_03: Проверить применение
+form_catalog_batches.show_batch.text_04: Скачать исходный текст
+form_catalog_batches.show_batch.text_05: Загрузить другой исходник
+form_catalog_batches.show_batch.text_07: 'Пакет: '
+form_catalog_batches.source_question.text_01: |-
+  Название: Кунай
+  Код: kunai
+  Вес: 0.3
+  Цена: 100
+form_catalog_batches.source_question.text_02: |-
+  Название: Техника клона
+  Ранг: E
+  Тип: support
+  Чакра на активацию: 5
+form_catalog_batches.source_question.text_03: |-
+  Название: Маскировка
+  Категория: tactical
+  Базовая: да
+form_catalog_batches.source_question.text_04: |-
+  Название: Узумаки
+  Вид происхождения: clan
+form_catalog_batches.source_question.text_05: |-
+  Название: Футон
+  fields.kind: basic_element
+form_catalog_batches.source_question.text_06: |+
+  Отправьте текст или файл JSON, CSV, TXT, DOCX, PDF с текстовым слоем (до 10 МиБ).
+
+  JSON: список объектов с name и fields. CSV: заголовки name, fields.weight и другие поля. Можно отправить блоки «Параметр: значение», разделяя записи строкой ---.
+
+form_catalog_batches.source_question.text_07: |2-
+
+
+  Совпадения с существующими записями проверьте в предпросмотре. Применение требует отдельного подтверждения.
+form_catalog_batches.confirm_update.text_01: |+
+  Обновить существующую общую запись «{name}»?
+  Использований: {value}.
+
+form_catalog_batches.confirm_update.text_02: Да, обновить эту запись
+form_catalog_batches.confirm_update.text_04: Подтверждение обновления
+form_catalog_batches.batch_entry_card.text_01: Изменить поля записи
+form_catalog_batches.batch_entry_card.text_02: Исправить исходную запись
+form_catalog_batches.batch_entry_card.text_03: 'Вариант {value}: {name}'
+form_catalog_batches.batch_entry_card.text_04: 'Обновить: {name}'
+form_catalog_batches.batch_entry_card.text_05: Предыдущие совпадения
+form_catalog_batches.batch_entry_card.text_06: Следующие совпадения
+form_catalog_batches.batch_entry_card.text_07: Перепроверить выбранную запись
+form_catalog_batches.batch_entry_card.text_08: Пропустить запись
+form_catalog_batches.batch_entry_card.text_10: Решение по записи
+form_catalog_batches.choose_batch.text_02: Сохранённые загрузки
+form_catalog_batches.choose_batch.text_03: Выберите пакет для продолжения.
+form_catalog_batches.choose_batch.text_04: Пакет изменился. Откройте предпросмотр заново.
+form_catalog_batches.choose_batch.text_05: Подтверждение пакета
+form_catalog_batches.choose_batch.text_06: Применить пакет
+form_catalog_batches.choose_batch.text_07: Назад к пакету
+form_catalog_batches.choose_batch.text_08: 'Создано: {created}. Обновлено: {updated}. Пропущено: {skipped}.'
+form_catalog_batches.choose_batch.text_09: Пакет применён
+form_catalog_batches.choose_batch.text_11: Загрузить ещё
+form_catalog_batches.choose_batch.text_12: Неизвестное действие пакета.
+form_catalog_batches.message_catalog_batch.text_01: Поддерживаются JSON, CSV, TXT, DOCX и PDF с текстовым слоем.
+form_catalog_batches.message_catalog_batch.text_03: Отправьте непустой исходник справочника.
+review_catalogs.text_11: Предметы
+review_catalogs.text_14: Авторы
+review_catalogs._locations.text_01: И ещё {value} вхождений с тем же названием и параметрами.
+review_catalogs._metadata_context.text_01: Полное описание — в досье / исходнике.
+review_catalogs._location.text_02: сведения
+review_catalogs._location.text_03: Инвентарь · {value}. {name}
+review_catalogs._location.text_04: ' · автор модификации'
+review_catalogs._location.text_05: ' · техника хранения'
+review_catalogs._location.text_06: ' · запечатанная техника / автор'
+review_catalogs._location.text_13: '{value} · запись {value_2}'
+review_catalogs.references.text_02: Только требуют проверки
+review_catalogs.references.text_03: Все соответствия
+review_catalogs.references.text_04: |-
+  Групп для проверки: {value} · упоминаний: {value_2}.
+
+  Выберите раздел. Повторения одной техники объединены; разные ранги и противоречивые параметры показаны отдельно. Уникальные предметы и спецзаказы можно добавить при рассмотрении.
+review_catalogs.references.text_05: Справочники заявки №{request_id}
+review_catalogs.references.text_07: ' · {value} вхожд.'
+review_catalogs.references.text_08: инв.
+review_catalogs.references.text_09: техн.
+review_catalogs.references.text_10: хар.
+review_catalogs.references.text_11: реп.
+review_catalogs.references.text_12: класс
+review_catalogs.references.text_13: стихия
+review_catalogs.references.text_14: профиль
+review_catalogs.references.text_15: ' · профиль'
+review_catalogs.references.text_20: К разделам справочников
+review.catalog_intro: |-
+  Помогите боту выбрать базовые записи из общего каталога для названий в досье. Например, катана с запечатанной техникой связывается с обычной катаной; сама техника остаётся вложением предмета.
+
+  Групп для проверки: {value}. Повторения объединены. Если известных параметров недостаточно или они противоречат друг другу, бот попросит уточнение.
+review_catalogs.references.text_23: |2-
+
+
+  Непроверенных соответствий нет. Уже выбранные доступны через «Все соответствия».
+review_catalogs.references.text_24: '{value} · заявка №{request_id}'
+review_catalogs.reference_matches.text_01: Рассмотрение изменилось. Откройте справочники заново.
+review_catalogs.reference_matches.text_02: Справочная запись изменилась. Откройте справочники заново.
+review_catalogs.reference_matches.text_03: Группа записей изменилась. Откройте справочники заново.
+review_catalogs.reference_matches.text_04: Параметры группы изменились. Откройте справочники заново.
+review_catalogs.reference_matches.text_06: Владелец этого досье — {value}
+review_catalogs.reference_matches.text_07: 'Другой автор: сохранить подпись без досье'
+review_catalogs.reference_matches.text_08: Уникальный предмет / спецзаказ
+review_catalogs.reference_matches.text_09: Добавить новую технику
+review_catalogs.reference_matches.text_10: Добавить новую запись
+review_catalogs.reference_matches.text_11: Мест в пусковом механизме
+review_catalogs.reference_matches.text_12: К списку соответствий
+review_catalogs.reference_matches.text_13: не выбрано
+review_catalogs.reference_matches.text_14: ' (подтверждено)'
+review_catalogs.reference_matches.text_15: ' (предложена новая базовая запись)'
+review_catalogs.reference_matches.text_16: ' (владелец досье)'
+review_catalogs.reference_matches.text_17: Подпись сохранена без привязки к досье
+review_catalogs.reference_matches.text_18: ' (найдено автоматически)'
+review_catalogs.reference_matches.text_19: |+
+  Справочник: {value}
+  Исходное название: {value_2}
+  Текущее соответствие: {value_3}
+  Вхождений с одинаковыми параметрами: {value_4}
+
+review_catalogs.reference_matches.text_20: |2
+
+
+  Исходные параметры:
+review_catalogs.reference_matches.text_21: "\n\nТребует проверки: "
+review_catalogs.reference_matches.text_22: "\n\n«Связать с» использует существующую запись. "
+review_catalogs.reference_matches.text_23: 'Новую запись можно добавить, если подходящей нет. '
+review_catalogs.reference_matches.text_24: Название запечатанной или ремесленной техники не меняет базовый предмет.
+review_catalogs.reference_matches.text_25: |2-
+
+  Совпадений не найдено. Уточните название через поиск.
+review_catalogs.reference_matches.text_26: |2-
+
+
+  Выберите совместимую базовую запись с известным числом мест в пусковом механизме. Если подходит именно текущая запись, суперадминистратор должен исправить её параметры в справочнике.
+review_catalogs.reference_matches.text_27: |2-
+
+
+  Нет подходящего предмета? Уникальную вещь или спецзаказ можно добавить здесь. Отсутствие в оружейной не мешает принять досье.
+review_catalogs.reference_matches.text_28: |2-
+
+  Для одинаковых вхождений будет использовано одно общее определение, включая новую запись.
+review_catalogs.reference_matches.text_29: Сопоставление со справочником
+review_catalogs._author_context.text_01: 'Для личного запечатывания автором должен быть владелец этого досье. Подтвердите,
+  что подпись относится к нему. '
+review_catalogs._author_context.text_02: 'Выберите владельца этого досье, существующего персонажа или сохраните
+  подпись внешнего автора без привязки. '
+review_catalogs._author_context.text_03: |+
+  Подпись в досье: {value}
+  Текущее решение: {value_2}
+  Упоминаний: {value_3}.
+
+review_catalogs._author_context.text_04: |+
+  Параметры вроде «Нин=3» сохранятся как часть подписи.
+
+review_catalogs._public_issue.text_01: 'параметр {key} '
+review_catalogs._public_issue.text_02: 'параметр «{title}» '
+review_catalogs._choice_reference_match.text_01: Уточнение доступно для новой базовой записи боеприпаса.
+review_catalogs._choice_reference_match.text_04: 'Укажите, сколько занимает одна штука в пусковом механизме. Например:
+  сенбон — 0.1, кунай — 1. Для составного боеприпаса учитывайте всё вложенное. Нужен показатель одной штуки, а не
+  всей пачки.'
+review_catalogs._choice_reference_match.text_05: Поиск записи
+review_catalogs._choice_reference_match.text_06: Отправьте название существующей базовой записи или его часть.
+review_catalogs._choice_reference_match.text_13: Выберите вид стихии для новой записи справочника.
+review_catalogs._choice_reference_match.text_14: Выберите вид характеристики для новой записи справочника.
+review_catalogs._choice_reference_match.text_15: Параметры новой базовой записи
+review_catalogs._preview_reference.text_01: ' — владелец досье'
+review_catalogs._preview_reference.text_02: Сохранить исходную подпись без привязки к персонажу
+review_catalogs._preview_reference.text_03: |
+  Справочник: {value}
+  Из досье: {value_2}
+  {value_3}: {value_4}
+  Применить к {value_5} вхожд.:
+review_catalogs._preview_reference.text_04: |2-
+
+
+  Сохранится только выбор в черновике рассмотрения. Одобрение заявки выполняется отдельно.
+review_catalogs._preview_reference.text_05: |2-
+
+  Цена: {value}; это подтверждение существующей вещи, не покупка.
+review_catalogs._preview_reference.text_06: |2-
+
+  Мест в пусковом механизме: {factor} за один предмет.
+review_catalogs._preview_reference.text_07: Применить к {value} вхожд.
+review_catalogs._preview_reference.text_09: Проверка соответствия
+review_catalogs._message_reference_projectile_factor.text_01: Укажите положительное конечное число мест для одного
+  предмета.
+review_catalogs._message_reference_projectile_factor.text_02: Укажите число от 0.001 до 999999999.999 с точностью
+  до 0.001.
+equipment.catalog.is_wearable: Можно надевать
+equipment.catalog.group: Группа экипировки (не более одного предмета)
+equipment.group.helmet: Шлем
+equipment.group.armor: Доспех
+equipment.group.backpack: Рюкзак
+equipment.group.eyewear: Очки
+equipment.group.respirator: Маска или респиратор
+equipment.group.outfit: Костюм
+equipment.group.weights: Комплект утяжелителей
+equipment.not_wearable: '«{name}» нельзя надеть. Перенесите предмет в «С собой» или «Хранилище». Если его действительно можно носить на теле, суперадминистратор может разрешить это в каталоге.'
+equipment.singleton: 'У надетого предмета «{name}» должно быть количество 1. Разделите комплект на отдельные предметы.'
+equipment.invalid_group: 'Проверьте группу экипировки предмета «{name}» в каталоге.'
+equipment.group_limit: 'Можно надеть только один предмет группы «{group}». В предложенном наборе экипировки: {names}. Снимите лишний предмет.'
+equipment.concurrent_limit: 'Можно надеть только один предмет группы «{group}». Сначала снимите уже надетый предмет.'
+equipment.database_not_wearable: Один из предметов нельзя надеть. Проверьте его место хранения и разрешение на ношение в каталоге.
+equipment.database_singleton: У каждого надетого предмета должно быть количество 1.
+equipment.preflight_issue: '{path}: {message}'
+equipment.catalog.wearable_hint: Неуказанное значение наследуется от базового предмета. Если основы нет, предмет нельзя надеть. Изменение применяется ко всем экземплярам этого предмета.
+equipment.catalog.group_hint: Одновременно можно надеть только один предмет каждой группы. Неуказанная группа наследуется от базового предмета; у предмета без основы общей группы не будет.

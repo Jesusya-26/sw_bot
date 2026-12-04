@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <title>Справочники · Shinobi Way</title>
+  <link rel="icon" type="image/svg+xml" href="/app/assets/shinobi-way-logo.svg">
+  <link rel="stylesheet" href="/app/assets/dossier.css">
+  <link rel="stylesheet" href="/app/assets/admin-catalog.css">
+  <link rel="stylesheet" href="/app/assets/app-confirmation.css">
+  <link rel="stylesheet" href="/app/assets/workspace-switch.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="/app/assets/workspace-switch.js"></script>
+  <script type="module" src="/app/assets/admin-catalog.js"></script>
+</head>
+<body class="catalog-page">
+  <header class="app-header catalog-header">
+    <img class="brand" src="/app/assets/shinobi-way-logo.svg" alt="Shinobi Way" width="1872" height="1121">
+    <nav class="catalog-breadcrumb" aria-label="Навигационная цепочка">
+      <a class="catalog-link" href="/app/admin">Управление</a>
+      <span aria-hidden="true"></span>
+      <span aria-current="page">Справочники</span>
+    </nav>
+    <nav class="workspace-switch" data-workspace-switch="admin" aria-label="Рабочие пространства" hidden></nav>
+  </header>
+  <main class="catalog-main">
+    <div class="catalog-page-head">
+      <h1>Справочники</h1>
+      <a class="catalog-link" href="/app/admin/catalog/import">Пакетный импорт</a>
+    </div>
+    <p id="start" class="catalog-frame catalog-start" role="status">Открываем справочники…</p>
+    <div id="catalog" hidden>
+      <nav id="kinds" class="catalog-kinds" aria-label="Виды справочников">
+        <button type="button" data-kind="item" aria-pressed="true">Предметы</button>
+        <button type="button" data-kind="combat" aria-pressed="false">Боевые техники</button>
+        <button type="button" data-kind="social" aria-pressed="false">Социальные техники</button>
+        <button type="button" data-kind="clan" aria-pressed="false">Кланы</button>
+        <button type="button" data-kind="element" aria-pressed="false">Стихии и способности</button>
+        <button type="button" data-kind="features" aria-pressed="false">Особенности</button>
+      </nav>
+      <div class="catalog-workspace" id="definition-workspace">
+        <aside class="catalog-panel catalog-master" aria-label="Записи справочника">
+          <div id="catalog-list" class="catalog-list-head" tabindex="-1">
+            <h2 id="kind-title">Предметы</h2>
+            <button type="button" class="primary" id="new-entry">Добавить</button>
+          </div>
+          <div class="catalog-list-tools">
+            <form id="catalog-search" class="catalog-search" role="search">
+              <label class="field" for="catalog-query">
+                <span>Поиск по названию</span>
+                <input id="catalog-query" type="search" placeholder="Введите название" maxlength="256">
+              </label>
+              <button type="button" id="clear-query" disabled>Очистить</button>
+            </form>
+            <label class="field" for="catalog-sort">
+              <span>Сортировка</span>
+              <select id="catalog-sort"></select>
+            </label>
+            <div id="catalog-filters" class="catalog-filters"></div>
+            <button type="button" id="clear-filters" hidden>Сбросить фильтры</button>
+          </div>
+          <p id="list-status" class="catalog-note" role="status" hidden></p>
+          <button type="button" id="list-retry" hidden>Повторить загрузку</button>
+          <ul id="entries" class="catalog-entries" aria-label="Записи справочника"></ul>
+          <div class="catalog-pagination" id="pagination" hidden>
+            <button type="button" id="previous-page" aria-label="Предыдущая страница">Назад</button>
+            <span id="page-number"></span>
+            <button type="button" id="next-page" aria-label="Следующая страница">Дальше</button>
+          </div>
+        </aside>
+        <section class="catalog-panel catalog-editor" id="editor" aria-labelledby="entry-title">
+          <div class="catalog-entry-head">
+            <div>
+              <button type="button" id="return-to-list" class="catalog-list-link">К списку</button>
+              <h2 id="entry-title" tabindex="-1">Выберите запись</h2>
+              <p id="entry-usage" class="catalog-note" hidden></p>
+            </div>
+            <div class="catalog-entry-actions">
+              <button type="button" id="copy-entry" hidden>Создать на основе</button>
+              <button type="button" id="delete-entry" class="catalog-danger" hidden>Удалить</button>
+              <button type="button" id="reload-entry" hidden>Открыть заново</button>
+            </div>
+          </div>
+          <p id="editor-empty" class="catalog-empty">Откройте запись из списка или создайте новую.</p>
+          <p id="editor-status" class="catalog-status" role="status" hidden></p>
+          <form id="catalog-form" hidden>
+            <label id="catalog-preset-field" class="field catalog-preset" hidden>
+              <span>Пресет</span>
+              <select id="catalog-preset"></select>
+            </label>
+            <div id="catalog-fields"></div>
+            <section id="review" class="catalog-review" aria-labelledby="review-title" hidden>
+              <h3 id="review-title" tabindex="-1">Предпросмотр изменений</h3>
+              <div id="review-body"></div>
+            </section>
+            <footer class="catalog-actions">
+              <button type="submit" id="preview-entry">Проверить изменения</button>
+              <button type="button" class="primary" id="save-entry" disabled>Сохранить</button>
+            </footer>
+          </form>
+        </section>
+      </div>
+      <div class="catalog-workspace" id="feature-workspace" hidden>
+        <aside class="catalog-panel catalog-master" aria-label="Список особенностей">
+          <div class="catalog-list-head">
+            <h2 id="feature-list-heading" tabindex="-1">Особенности</h2>
+            <button type="button" id="feature-new" class="primary">Добавить</button>
+          </div>
+          <div class="catalog-list-tools">
+            <label class="field"><span>Поиск по названию</span><input id="feature-search" type="search" maxlength="256" placeholder="Введите название"></label>
+            <label class="field"><span>Вид особенности</span><select id="feature-filter"></select></label>
+          </div>
+          <p id="feature-list-status" class="catalog-note feature-list-status" role="status" hidden></p>
+          <button type="button" id="feature-list-retry" hidden>Повторить загрузку</button>
+          <ul id="feature-entries" class="catalog-entries" aria-label="Особенности"></ul>
+          <nav id="feature-pages" class="catalog-pagination" aria-label="Страницы особенностей" hidden>
+            <button type="button" id="feature-prev">Назад</button>
+            <span id="feature-page" role="status"></span>
+            <button type="button" id="feature-next">Дальше</button>
+          </nav>
+        </aside>
+        <section class="catalog-panel catalog-editor" aria-labelledby="feature-title">
+          <div class="catalog-entry-head">
+            <div>
+              <button type="button" id="feature-back" class="catalog-list-link">К списку</button>
+              <h2 id="feature-title" tabindex="-1">Выбери особенность</h2>
+            </div>
+            <button type="button" id="feature-delete" class="catalog-danger" hidden>Удалить</button>
+          </div>
+          <p id="feature-editor-empty" class="catalog-empty">Открой запись или добавь новую особенность.</p>
+          <p id="feature-editor-status" class="catalog-status" role="status" hidden></p>
+          <form id="feature-form" hidden>
+            <div class="feature-form-fields catalog-grid">
+              <label class="field"><span>Название</span><input name="name" maxlength="256" required></label>
+              <label class="field"><span>Вид особенности</span><select name="feature_type" required></select></label>
+              <label class="field catalog-wide"><span>Описание</span><textarea name="description" maxlength="10000" rows="6" required></textarea></label>
+            </div>
+            <fieldset class="feature-assignments">
+              <legend>Назначения</legend>
+              <ul id="feature-members" aria-label="Назначено персонажам"></ul>
+              <p id="feature-no-members" class="catalog-note">Особенность никому не назначена.</p>
+              <label class="field"><span>Найти персонажа для назначения</span><input id="feature-character-search" type="search" maxlength="256" autocomplete="off" placeholder="Введите имя персонажа"></label>
+              <p id="feature-character-status" class="catalog-note" role="status" hidden></p>
+              <div id="feature-character-results"></div>
+            </fieldset>
+            <footer class="catalog-actions">
+              <button type="button" id="feature-reload" hidden>Открыть заново</button>
+              <button type="submit" id="feature-save" class="primary">Сохранить</button>
+            </footer>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="delete-dialog" class="catalog-panel catalog-delete-dialog" aria-labelledby="delete-title">
+    <form method="dialog">
+      <h2 id="delete-title">Удалить запись?</h2>
+      <p id="delete-description" aria-live="polite"></p>
+      <div id="delete-dependencies" class="catalog-dependencies"></div>
+      <footer class="catalog-actions">
+        <button value="cancel" autofocus>Отмена</button>
+        <button id="confirm-delete-entry" value="delete" class="catalog-danger" disabled>Удалить запись</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="feature-delete-dialog" class="catalog-panel catalog-delete-dialog" aria-labelledby="feature-delete-title">
+    <form method="dialog">
+      <h2 id="feature-delete-title">Удалить особенность?</h2>
+      <p id="feature-delete-message"></p>
+      <footer class="catalog-actions">
+        <button value="cancel" autofocus>Отмена</button>
+        <button value="delete" class="catalog-danger">Удалить</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

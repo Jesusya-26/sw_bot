@@ -1,0 +1,5 @@
+{
+  "index_patterns": ["otel-logs-sw-*"],
+  "priority": 150,
+  "template": {"settings": {"number_of_shards": 1, "number_of_replicas": 0}}
+}

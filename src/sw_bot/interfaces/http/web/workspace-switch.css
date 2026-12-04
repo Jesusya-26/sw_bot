@@ -1,0 +1,41 @@
+.workspace-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid #383642;
+  border-radius: 10px;
+  background: #14151b;
+}
+.workspace-switch > :is(a, span) {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  color: #c9c4cf;
+  font-size: .8125rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.workspace-switch > a:hover { color: #fff2f3; background: #2d2831; }
+.workspace-switch > a:focus-visible { outline: 2px solid #ed8a93; outline-offset: -1px; }
+.workspace-switch > [aria-current] { color: #ffe0e2; background: #42303c; }
+.player-rail .workspace-switch, .admin-sidebar .workspace-switch { margin-bottom: 14px; }
+.app-header:has(.workspace-switch) { flex-wrap: wrap; }
+.app-header .workspace-switch { margin-left: auto; }
+@media (max-width: 760px) {
+  .player-rail .workspace-switch {
+    grid-column: 1 / -1;
+    flex: 0 0 100%;
+    margin-bottom: 4px;
+  }
+}
+@media (max-width: 700px) {
+  .admin-sidebar .workspace-switch {
+    flex: 0 0 100%;
+    margin-bottom: 4px;
+  }
+}

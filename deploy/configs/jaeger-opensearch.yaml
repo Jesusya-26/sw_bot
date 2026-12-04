@@ -1,0 +1,47 @@
+service:
+  extensions: [jaeger_storage, jaeger_query]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [jaeger_storage_exporter]
+  telemetry:
+    metrics:
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888
+
+extensions:
+  jaeger_query:
+    storage:
+      traces: opensearch_trace_storage
+    ui:
+      config_file: /etc/jaeger/jaeger-ui.json
+  jaeger_storage:
+    backends:
+      opensearch_trace_storage:
+        opensearch:
+          server_urls: [http://opensearch:9200]
+          indices:
+            spans: &single_node
+              shards: 1
+              replicas: 0
+            services: *single_node
+            dependencies: *single_node
+            sampling: *single_node
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  batch:
+
+exporters:
+  jaeger_storage_exporter:
+    trace_storage: opensearch_trace_storage

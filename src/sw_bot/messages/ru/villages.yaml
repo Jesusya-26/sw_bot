@@ -1,0 +1,213 @@
+village_view.text_01: Шиноби
+village_view.text_02: Команды
+village_view.text_03: Организации
+village_view.text_04: Сооружения
+village_view.text_06: Документы
+village_view.text_07: Казна
+village_view.text_08: Осведомлённость
+village_view.text_09: Карта
+village_view.text_10: Оборонительные
+village_view.text_11: Оперативные
+village_view.text_12: Промышленные
+village_view.text_13: Развлекательные
+village_view.text_14: Особые
+village_view.text_15: Фермы
+village_view.text_16: Шахты
+village_view.text_17: Прочие
+village_view.amount.text_01: не подтверждён
+village_view.render_village_card.text_01: 'Шиноби: {value}'
+village_view.render_village_card.text_02: 'Глава: {value}'
+village_view.render_village_card.text_03: 'Шиноби: {active} / {value}'
+village_view.render_village_card.text_04: 'Сооружения: {value}'
+village_view.render_village_card.text_06: Учёт сооружений для этой деревни не ведётся.
+village_view.render_village_card.text_07: 'Команды: {value}'
+village_view.render_village_card.text_08: Казна для этой деревни не ведётся.
+village.overview.no_limit: лимит не установлен
+village.overview.budget: 'Казна: {value} рё'
+village.overview.budget_unknown: 'Казна: остаток не подтверждён'
+village.overview.farms: 'Фермы: {value}'
+village.overview.mines: 'Шахты: {value}'
+village.overview.awareness: 'Осведомлённость:'
+village_view.village_buttons.text_01: Развлекательные здания
+village_view.village_buttons.text_05: Управление деревней
+village_view.village_buttons.text_06: К администрированию
+village_view.render_entry_body.text_01: не указан
+village_view.render_entry_body.text_02: |-
+  Тип: {category}
+
+  Эффект: {value}
+village_view.render_entry_body.text_03: Подробное описание пока не добавлено.
+village_view.render_entry_body.text_04: Сотрудники
+village_view.render_entry_body.text_05: Состав
+village_view.render_entry_body.text_06: Сотрудники пока не назначены.
+village_view.render_entry_body.text_07: Участники пока не назначены.
+village_view.render_missions.text_01: Статистика миссий пока не заполнена.
+village_view.render_missions.text_02: 'Выполнено / провалено по рангам:'
+village_view.render_section_item.text_02: • {name} · клетка X = {map_x}, Y = {map_y}
+village_view.render_section_item.text_03: Начальный остаток
+village_view.render_section_item.text_04: Операция казны
+village_view.render_section_item.text_05: |-
+  {date} · {value} рё
+  {reason}
+  Баланс: {balance} рё
+village_management._home.text_01: Выберите раздел для изменения.
+village_management._home.text_02: К деревне
+village_management._home.text_03: Управление · {name}
+village_management._list.text_06: Записей пока нет.
+village_management._value.text_03: выбрано
+village_management._editor_text.text_01: 'Текущий баланс: {value} рё'
+village_management._editor_text.text_03: 'Состав: '
+village_management._editor_text.text_04: не назначен
+village_management._editor_text.text_05: 'Причина: '
+village_management._editor.text_04: Причина изменения
+village_management._editor.text_05: Предпросмотр
+village_management._input.text_01: Изменение деревни
+village_management._members.text_04: Добавить участника
+village_management._members.text_06: Выберите участника, чтобы изменить роль или исключить его.
+village_management._preview.text_01: Укажите причину изменения.
+village_management._preview.text_02: Запись будет удалена.
+village_management._preview.text_03: |2-
+
+
+  Сохранить изменения?
+village_management._preview.text_04: Сохранить
+village_management.choose_village_management.text_01: Сначала сохраните изменения сооружения. Затем откройте галерею.
+village_management.choose_village_management.text_03: Изменение
+village_management.choose_village_management.text_04: 'Отправьте координаты клетки: X Y. Например: 4 8. «—» снимает
+  привязку к карте.'
+village_management.choose_village_management.text_05: ': отправьте новое значение.'
+village_management.choose_village_management.text_06: ' «—» очищает поле.'
+village_management.choose_village_management.text_07: Укажите роль участника. «—» — без роли.
+village_management.choose_village_management.text_09: Изменить роль
+village_management.choose_village_management.text_10: Исключить
+village_management.choose_village_management.text_13: Укажите новую роль. «—» — без роли.
+village_management.choose_village_management.text_14: Изменения сохранены
+village_management.saved_section: 'Раздел «{section}» обновлён. Откройте карточку деревни, чтобы посмотреть результат.'
+village_management.message_village_management.text_01: 'Укажите причину изменения: от 1 до 2000 символов.'
+village_management.message_village_management.text_02: 'Укажите две положительные координаты: X Y. «—» снимает привязку.'
+village_management_fields.text_01: Информация
+village_management_fields.text_09: Полное название
+village_management_fields.text_10: Описание
+village_management_fields.text_11: Глава
+village_management_fields.text_12: Стартовые фермы
+village_management_fields.text_13: Стартовые шахты
+village_management_fields.text_19: Клетка на карте
+village_management_fields.text_27: Вид записи
+village_management_fields.text_28: Только администраторам
+village_management_fields.text_32: Начисление / списание
+village_management_fields.text_33: Уровень осведомлённости
+village_management_fields.text_36: Активна
+village_management_fields.text_37: Неактивна
+village_management_fields.text_39: Действует
+village_management_fields.text_41: Проект
+village_management_fields.text_47: Документ
+village_management_fields.text_48: Заметка
+village_views.show_village_card.text_02: У персонажа нет деревни. Сведения появятся после её назначения.
+village_views._section.text_03: Все сооружения деревни
+village_views._section.text_05: |-
+  {scope}
+  Выберите здание, чтобы открыть карточку.
+
+  {body}
+village_views._section.text_06: '{value} рё'
+village_views._section.text_08: |+
+  Бюджет: {heading}
+
+  История казны
+
+village_views._section.text_11: Выбрать тип
+village_views._section.text_12: Все сооружения
+village_views._entry.text_02: Редактировать
+village_views._entry.text_05: Расположение на карте
+village_views._building_types.text_04: К сооружениям
+village_views._building_types.text_05: Выберите тип сооружения.
+village_views._building_types.text_06: Сооружений пока нет.
+village_views._building_types.text_07: Типы сооружений
+village_views._building_detail.text_01: Описание пока не добавлено.
+village_views._building_detail.text_03: Состав доступен только у оперативных зданий.
+village_views._building_detail.text_07: 'Клетка: X = {map_x}, Y = {map_y}'
+village_views._building_detail.text_08: Привязка к клетке пока не задана.
+village_views._building_detail.text_09: Сооружение
+vexport.button: Экспорт
+vexport.prompt: |-
+  PDF — документ для чтения. JSON — полные структурированные данные.
+
+  В экспорт входят сведения о деревне, список шиноби, сооружения, команды, организации, документы, миссии, статистика, осведомлённость и весь журнал казны. Файлы, изображения и личные досье шиноби в него не включаются.
+vexport.caption: 'Данные деревни «{name}» без вложений.'
+vexport.title: 'Деревня · {name}'
+vexport.format_error: Выберите PDF или JSON.
+vexport.size_error: Экспорт превышает 10 МиБ. Данные не обрезаны; обратитесь к суперадминистратору.
+vexport.changed: Данные деревни меняются. Повторите экспорт через несколько секунд.
+vexport.empty: Записей пока нет.
+vexport.unknown: не указано
+vexport.all: Все игроки
+vexport.audience_village: Игроки деревни
+vexport.document: Документ
+vexport.note: Заметка
+vexport.timezone: МСК
+vexport.section.village: Сведения о деревне
+vexport.section.shinobi: Шиноби
+vexport.section.buildings: Сооружения
+vexport.section.teams: Команды
+vexport.section.organizations: Организации
+vexport.section.documents: Документы
+vexport.section.missions: Миссии
+vexport.section.mission_statistics: Статистика миссий
+vexport.section.budget_transactions: Журнал казны
+vexport.section.awareness: Осведомлённость
+vexport.field.name: Имя / название
+vexport.field.full_name: Полное название
+vexport.field.description: Описание
+vexport.field.body: Текст
+vexport.field.title: Название
+vexport.field.effect: Эффект
+vexport.field.leader_name: Глава деревни
+vexport.field.status: Статус
+vexport.field.budget_enabled: Казна доступна
+vexport.field.buildings_enabled: Сооружения доступны
+vexport.field.budget_confirmed_at: Дата подтверждения бюджета
+vexport.field.budget_ryo: Бюджет, рё
+vexport.field.base_farms: Начальные фермы
+vexport.field.base_mines: Начальные шахты
+vexport.field.active_characters: Активных шиноби
+vexport.field.shinobi_capacity: Максимум шиноби
+vexport.field.farm_count: Всего ферм
+vexport.field.mine_count: Всего шахт
+vexport.field.team_count: Активных команд
+vexport.field.building_counts: Число сооружений по типам
+vexport.field.building_type_name: Тип сооружения
+vexport.field.map_x: Клетка по горизонтали
+vexport.field.map_y: Клетка по вертикали
+vexport.field.last_visited_at: Последнее посещение
+vexport.field.specialization: Специализация
+vexport.field.kind: Вид
+vexport.field.is_private: Закрытый документ
+vexport.field.role: Роль
+vexport.field.members: Состав
+vexport.field.participants: Участники
+vexport.field.notes: Примечание
+vexport.field.joined_at: Дата вступления
+vexport.field.rank_name: Ранг
+vexport.field.mission_rank: Ранг миссии
+vexport.field.mission_kind: Тип миссии
+vexport.field.result: Результат
+vexport.field.total_reward_ryo: Общая награда, рё
+vexport.field.reward_ryo: Награда участника, рё
+vexport.field.max_participants: Максимум участников
+vexport.field.is_free: Свободная миссия
+vexport.field.publication_audience: Аудитория публикации
+vexport.field.published_at: Дата публикации
+vexport.field.started_at: Дата начала
+vexport.field.completed_at: Дата завершения
+vexport.field.cancellation_reason: Причина отмены
+vexport.field.external_url: Ссылка на пост
+vexport.field.success_count: Успешных миссий
+vexport.field.failure_count: Неудачных миссий
+vexport.field.amount_ryo: Изменение казны, рё
+vexport.field.balance_before_ryo: Баланс до операции, рё
+vexport.field.balance_after_ryo: Баланс после операции, рё
+vexport.field.category: Категория операции
+vexport.field.value: Осведомлённость
+vexport.field.target_name: Деревня
+vexport.field.created_at: Дата создания
+vexport.field.updated_at: Дата изменения

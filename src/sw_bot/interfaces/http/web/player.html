@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14151b">
+  <meta name="color-scheme" content="dark">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <title>Личный кабинет · Shinobi Way</title>
+  <link rel="icon" type="image/svg+xml" href="/app/assets/shinobi-way-logo.svg">
+  <link rel="stylesheet" href="/app/assets/dossier.css">
+  <link rel="stylesheet" href="/app/assets/player.css">
+  <link rel="stylesheet" href="/app/assets/app-confirmation.css">
+  <link rel="stylesheet" href="/app/assets/app-file-picker.css">
+  <link rel="stylesheet" href="/app/assets/player-dossier-view.css">
+  <link rel="stylesheet" href="/app/assets/character-model-view.css">
+  <link rel="stylesheet" href="/app/assets/workspace-switch.css">
+  <link rel="stylesheet" href="/app/assets/village-browser.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="/app/assets/workspace-switch.js"></script>
+  <script type="module" src="/app/assets/player.js"></script>
+</head>
+<body class="player-page">
+  <a class="player-skip" href="#player-heading">Перейти к содержимому</a>
+  <div class="player-layout">
+    <aside class="player-rail">
+      <header class="player-brand">
+        <img src="/app/assets/shinobi-way-logo.svg" alt="Shinobi Way" width="70" height="42">
+        <span>Личный кабинет</span>
+      </header>
+      <nav class="workspace-switch" data-workspace-switch="player" aria-label="Рабочие пространства" hidden></nav>
+      <nav id="player-nav" aria-label="Разделы кабинета" hidden>
+        <a href="#account" data-route="account">Профиль</a>
+        <a href="#dossier" data-route="dossier">Досье</a>
+        <a id="player-nav-map" hidden>Карта мира</a>
+        <a href="#village" data-route="village">Деревня</a>
+        <a href="#catalog" data-route="catalog">Справочники</a>
+        <a href="#requests" data-route="requests">Заявки</a>
+        <a href="#gallery" data-route="gallery">Галерея</a>
+      </nav>
+      <p id="player-access" class="player-access" hidden></p>
+    </aside>
+    <main id="player-main">
+      <header class="player-heading">
+        <h1 id="player-heading" tabindex="-1">Личный кабинет</h1>
+        <div id="player-actions" class="player-actions"></div>
+      </header>
+      <p id="player-status" class="player-notice" role="status">Открываем личный кабинет…</p>
+      <div id="player-error" class="player-error" hidden>
+        <p id="player-error-message" role="alert"></p>
+        <button id="player-retry" type="button">Повторить</button>
+      </div>
+      <div id="player-content"></div>
+    </main>
+  </div>
+</body>
+</html>

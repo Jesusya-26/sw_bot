@@ -1,0 +1,3347 @@
+{
+  "schema_version": 1,
+  "article_path": "Oruzhejnaya-08-29",
+  "content_sha256": "39eb9da61d11e15855837d5b1605a73dc1b1fc05f35f13d980621d99d95ace83",
+  "entries": [
+    {
+      "node_path": "6.0",
+      "name": "Метательный кунай",
+      "fields": {
+        "category": "weapon",
+        "weight": 1,
+        "price_ryo": 30,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 1,
+        "projectiles_per_unit": 1,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "trajectory": "straight_only",
+        "attachable_seals": [
+          "explosive",
+          "smoke",
+          "flash"
+        ],
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Лёгкое метательное оружие: один метательный кунай весит 1 единицу."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "8.0",
+      "name": "Сюрикен",
+      "fields": {
+        "category": "weapon",
+        "weight": 1,
+        "price_ryo": 30,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 1,
+        "projectiles_per_unit": 1,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "trajectory_depends_on": "Кендзюцу",
+        "attachments_allowed": false,
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Обычное лёгкое метательное оружие: один сюрикен весит 1 единицу."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "10.0",
+      "name": "Боевой кунай",
+      "fields": {
+        "category": "weapon",
+        "weight": 10,
+        "price_ryo": 80,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 2,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Один боевой кунай — обычное оружие ближнего боя, вес 10 единиц."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "12.0",
+      "name": "Взрывная печать",
+      "fields": {
+        "category": "fuinjutsu",
+        "weight": 1,
+        "price_ryo": 60,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "blast_radius_m": 1,
+        "dimensions_cm": [
+          25,
+          10
+        ],
+        "damage": {
+          "стойкость_или_ОП": 1,
+          "alternative_wound": "light"
+        },
+        "crafting": {
+          "class": "Мастер Фуиндзюцу",
+          "units_per_post": 10
+        },
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одна бумажная взрывная печать относится к мелким предметам и весит 1 единицу."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Урон по Стойкости/ОП или лёгкое ранение требует проверки боевых правил."
+        }
+      ]
+    },
+    {
+      "node_path": "14.0",
+      "name": "Бинты",
+      "fields": {
+        "category": "medicine",
+        "weight": 0.2,
+        "price_ryo": 150,
+        "pack_size": 5,
+        "is_stackable": true,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "price_unit": "pack",
+        "effect": "stops_bleeding",
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 5,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Предложение из пяти бинтов целиком относится к мелким предметам и весит 1 единицу: один бинт весит 0,2 единицы."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "18.0",
+      "name": "Хикаридама",
+      "fields": {
+        "category": "fuinjutsu",
+        "weight": 1,
+        "price_ryo": 200,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "blindness_seconds": 2,
+        "trigger": "direct_sight_of_flash",
+        "crafting": {
+          "class": "Мастер Фуиндзюцу",
+          "units_per_post": 5
+        },
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одна бумажная световая бомба относится к мелким предметам и весит 1 единицу."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "18.1",
+      "name": "Кемуридама",
+      "fields": {
+        "category": "fuinjutsu",
+        "weight": 1,
+        "price_ryo": 200,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "smoke_radius_m": 5,
+        "duration_turns": 3,
+        "allows_added_poison": true,
+        "crafting": {
+          "class": "Мастер Фуиндзюцу",
+          "units_per_post": 5
+        },
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одна бумажная дымовая бомба относится к мелким предметам и весит 1 единицу."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "18.2",
+      "name": "Леска",
+      "fields": {
+        "category": "tool",
+        "weight": 0.1,
+        "price_ryo": 300,
+        "pack_size": 10,
+        "is_stackable": true,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "quantity_unit": "metre",
+        "price_unit": "10_metres",
+        "weight_conversion": {
+          "metres": 10,
+          "weight": 1
+        },
+        "detection_perception_min": 30,
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 10,
+          "unit": "metre",
+          "basis": "article_specific",
+          "explanation": "В статье прямо задано: 10 метров лески весят 1 единицу; один метр весит 0,1 единицы."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "18.3",
+      "name": "Обманка: заводной кролик-игрушка",
+      "fields": {
+        "category": "tool",
+        "weight": 1,
+        "price_ryo": 100,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "use": [
+          "ambush",
+          "distraction"
+        ],
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Пользователь явно подтвердил вес одной заводной игрушки-обманки: 1 единица, мелкая категория."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "18.4",
+      "name": "Трос",
+      "fields": {
+        "category": "tool",
+        "weight": 1,
+        "price_ryo": 80,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "quantity_unit": "metre",
+        "price_unit": "metre",
+        "material": "multiple_fishing_lines",
+        "cutting_requirement": {
+          "attack_power_min": 3,
+          "alternative": "repeated_strikes_same_place"
+        },
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "metre",
+          "basis": "user_category",
+          "explanation": "Один продаваемый метр троса относится к мелким предметам и весит 1 единицу; плотность лески на трос не переносится."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Условия перерубания зависят от МО и повторных ударов; это не вес или Класс оружия."
+        }
+      ]
+    },
+    {
+      "node_path": "20.0",
+      "name": "Лечащая мазь (мал.)",
+      "fields": {
+        "category": "medicine",
+        "weight": 1,
+        "price_ryo": 200,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [
+        "Лечащая мазь (малая)"
+      ],
+      "attributes": {
+        "uses": 1,
+        "heals_wound": "light",
+        "healing_turns": 3,
+        "stabilizes_wound": "medium",
+        "crafting": {
+          "class": "Медик",
+          "units_per_post": 5
+        },
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Пользователь явно подтвердил вес одной малой лечебной мази: 1 единица, мелкая категория; число применений не делит вес предмета."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "20.1",
+      "name": "Лечащая мазь (бол.)",
+      "fields": {
+        "category": "medicine",
+        "weight": 10,
+        "price_ryo": 1500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [
+        "Лечащая мазь (большая)"
+      ],
+      "attributes": {
+        "uses": 8,
+        "heals_wound": "light",
+        "healing_turns": 3,
+        "stabilizes_wound": "medium",
+        "crafting": {
+          "class": "Медик",
+          "units_per_post": 1
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Пользователь явно подтвердил вес одной большой лечебной мази: 10 единиц, средняя категория; восемь применений не делят вес предмета."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "20.2",
+      "name": "Обычный яд",
+      "fields": {
+        "category": "medicine",
+        "weight": 1,
+        "price_ryo": 500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "applications": 1,
+        "delivery": [
+          "weapon_coating",
+          "smoke"
+        ],
+        "agility_modifier": -20,
+        "perception_modifier": -20,
+        "duration_turns": 5,
+        "crafting": {
+          "class": "Медик",
+          "units_per_post": 2
+        },
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одна продаваемая порция обычного яда относится к мелким предметам и весит 1 единицу."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Модификаторы характеристик и длительность яда требуют проверки механики эффектов."
+        }
+      ]
+    },
+    {
+      "node_path": "20.3",
+      "name": "Смертельный яд",
+      "fields": {
+        "category": "medicine",
+        "weight": 1,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "applications": 1,
+        "inherits_effects_from": "Обычный яд",
+        "agility_modifier": -20,
+        "perception_modifier": -20,
+        "death_after_turns": 5,
+        "gaseous_delivery_allowed": false,
+        "crafting": {
+          "class": "Медик",
+          "units_per_post": 1
+        },
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одна продаваемая порция смертельного яда относится к мелким предметам и весит 1 единицу."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Наследуемые эффекты обычного яда и смерть через 5 ходов требуют проверки боевой механики."
+        }
+      ]
+    },
+    {
+      "node_path": "20.4",
+      "name": "Противоядие",
+      "fields": {
+        "category": "medicine",
+        "weight": 1,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "cures_all_poison": true,
+        "includes_lethal_poison": true,
+        "must_use_before_death": true,
+        "crafting": {
+          "class": "Медик",
+          "units_per_post": 1
+        },
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одна продаваемая порция противоядия относится к мелким предметам и весит 1 единицу."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "20.5",
+      "name": "Макибиши",
+      "fields": {
+        "category": "ammo",
+        "weight": 0.1,
+        "price_ryo": 80,
+        "pack_size": 10,
+        "is_stackable": true,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "price_unit": "pack",
+        "weight_conversion": {
+          "pieces": 10,
+          "weight": 1
+        },
+        "trigger": "stepping_on",
+        "effect": "light_leg_wound",
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 10,
+          "unit": "piece",
+          "basis": "article_specific",
+          "explanation": "В статье прямо задано: 10 штук весят 1 единицу; один предмет весит 0,1 единицы."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "24.0",
+      "name": "Катана",
+      "fields": {
+        "category": "weapon",
+        "weight": 10,
+        "price_ryo": 1500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 3,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "blade_length_m": 1,
+        "blade_material": "steel",
+        "handle_material": "oak",
+        "agility_modifier_on_strike": 5,
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "weapon_class_bonus": 1,
+            "control_bonus_for_weapon_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "weapon_armor_points": null,
+          "weapon_breakage_possible": true
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одна катана — обычное оружие ближнего боя, вес 10 единиц."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Бонус +5 к ловкости действует в момент удара, а не постоянно."
+        }
+      ]
+    },
+    {
+      "node_path": "26.0",
+      "name": "Меч",
+      "fields": {
+        "category": "weapon",
+        "weight": 10,
+        "price_ryo": 1500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 4,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "blade_length_m": 1.5,
+        "blade_material": "steel",
+        "handle_material": "steel",
+        "speed_relative_to_katana": "slower",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "weapon_class_bonus": 1,
+            "control_bonus_for_weapon_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "weapon_armor_points": null,
+          "weapon_breakage_possible": true
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Пользователь явно подтвердил вес одного меча: 10 единиц, средняя категория."
+        }
+      },
+      "issues": [
+        {
+          "code": "unspecified_speed_penalty",
+          "message": "Указано «медленнее чем катана», числовой модификатор не задан."
+        }
+      ]
+    },
+    {
+      "node_path": "28.0",
+      "name": "Сенбоны",
+      "fields": {
+        "category": "ammo",
+        "weight": 0.1,
+        "price_ryo": 80,
+        "pack_size": 10,
+        "is_stackable": true,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 1,
+        "projectiles_per_unit": 0.1,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "length_cm": 15,
+        "price_unit": "pack",
+        "weight_conversion": {
+          "pieces": 10,
+          "weight": 1
+        },
+        "launcher_conversion": {
+          "pieces": 10,
+          "projectile_capacity_units": 1
+        },
+        "poison_portions_per_pack": 1,
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "weapon_class_bonus": 1,
+            "control_bonus_for_weapon_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "weapon_armor_points": null,
+          "weapon_breakage_possible": true
+        },
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 10,
+          "unit": "piece",
+          "basis": "article_specific",
+          "explanation": "В статье прямо задано: 10 штук весят 1 единицу; один предмет весит 0,1 единицы."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "30.0",
+      "name": "Фуума-Сюрикен",
+      "fields": {
+        "category": "weapon",
+        "weight": 10,
+        "price_ryo": 150,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 3,
+        "projectiles_per_unit": 1,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "foldable": true,
+        "size_description": "large_throwing_weapon",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "weapon_class_bonus": 1,
+            "control_bonus_for_weapon_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "weapon_armor_points": null,
+          "weapon_breakage_possible": true
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Пользователь явно задал вес: 10 за одну единицу предмета. Остальные свойства из веса не выводятся."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "32.0",
+      "name": "Нунчаки",
+      "fields": {
+        "category": "weapon",
+        "weight": 10,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 2,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "stick_length_cm": 30,
+        "stick_material": "beech",
+        "chain_material": "steel",
+        "additional_strikes": 2,
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "weapon_class_bonus": 1,
+            "control_bonus_for_weapon_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "weapon_armor_points": null,
+          "weapon_breakage_possible": true
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одни нунчаки — обычное оружие ближнего боя, вес 10 единиц; описание лёгкого материала не относит их к лёгкому метательному оружию."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Два дополнительных удара требуют проверки правил действий за ход."
+        }
+      ]
+    },
+    {
+      "node_path": "34.0",
+      "name": "Бо (деревянное)",
+      "fields": {
+        "category": "weapon",
+        "weight": 10,
+        "price_ryo": 500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 2,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "variant_group": "Бо",
+        "variant_material": "wood",
+        "length_m": 2,
+        "additional_strikes": 1,
+        "additional_blocks": 1,
+        "bonus_range": "weapon_reach",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "weapon_class_bonus": 1,
+            "control_bonus_for_weapon_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "weapon_armor_points": null,
+          "weapon_breakage_possible": true
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Один деревянный бо — обычное оружие ближнего боя, вес 10 единиц."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Бонусы +1 удар и +1 блок действуют на дистанции оружия."
+        }
+      ]
+    },
+    {
+      "node_path": "34.0",
+      "name": "Бо (железное)",
+      "fields": {
+        "category": "weapon",
+        "weight": 10,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 3,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "variant_group": "Бо",
+        "variant_material": "iron",
+        "length_m": 2,
+        "additional_strikes": 1,
+        "additional_blocks": 1,
+        "bonus_range": "weapon_reach",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "weapon_class_bonus": 1,
+            "control_bonus_for_weapon_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "weapon_armor_points": null,
+          "weapon_breakage_possible": true
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Один железный бо — обычное оружие ближнего боя, вес 10 единиц; материал и класс оружия сами по себе не задают тяжёлую категорию."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Бонусы +1 удар и +1 блок действуют на дистанции оружия."
+        }
+      ]
+    },
+    {
+      "node_path": "36.0",
+      "name": "Клинок-кастет",
+      "fields": {
+        "category": "weapon",
+        "weight": 10,
+        "price_ryo": 1500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 3,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "agility_modifier_on_attack": 5,
+        "additional_strikes_per_turn": 1,
+        "additional_strikes_when_pair_used": 1,
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "weapon_class_bonus": 1,
+            "control_bonus_for_weapon_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "weapon_armor_points": null,
+          "weapon_breakage_possible": true
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Один клинок-кастет — обычное оружие ближнего боя, вес 10 единиц."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Бонус ловкости при атаке и дополнительный бонус за пару кастетов требуют проверки механики боя."
+        }
+      ]
+    },
+    {
+      "node_path": "45.0",
+      "name": "Утяжелители",
+      "fields": {
+        "category": "clothing",
+        "weight": 10,
+        "price_ryo": 100,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "equipped_stat_modifiers": {
+          "agility": -10
+        },
+        "is_wearable": true,
+        "equipment_group": "weights"
+      },
+      "aliases": [],
+      "attributes": {
+        "agility_modifier_while_worn": -10,
+        "agility_modifier_after_removal": 10,
+        "bonus_duration_rule": "one_turn_per_combat_turn_worn",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "armor_points_bonus": 1,
+            "control_bonus_for_modes_and_armor_defense_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "armor_points_loss": {
+            "per_penetrating_kenjutsu_or_taijutsu_attack": 1,
+            "per_ninjutsu_attack": 1
+          }
+        },
+        "excludes_own_weight_when_equipped": true,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Пользователь явно задал вес: 10 за одну единицу предмета. Остальные свойства из веса не выводятся."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Длительность бонуса после снятия зависит от фактического числа ходов с утяжелителями."
+        }
+      ]
+    },
+    {
+      "node_path": "47.0",
+      "name": "Спортивный костюм",
+      "fields": {
+        "category": "clothing",
+        "weight": 10,
+        "price_ryo": 300,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "equipped_stat_modifiers": {
+          "agility": 5
+        },
+        "is_wearable": true,
+        "equipment_group": "outfit"
+      },
+      "aliases": [],
+      "attributes": {
+        "agility_modifier": 5,
+        "armor_points": null,
+        "armor_points_source": "ОП: нет",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "armor_points_bonus": 1,
+            "control_bonus_for_modes_and_armor_defense_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "armor_points_loss": {
+            "per_penetrating_kenjutsu_or_taijutsu_attack": 1,
+            "per_ninjutsu_attack": 1
+          }
+        },
+        "excludes_own_weight_when_equipped": true,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Один спортивный костюм относится к одежде и весит 10 единиц при переноске; надетая одежда не учитывает собственный вес."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Постоянный бонус +5 к ловкости относится к экипировке, не к весу предмета."
+        }
+      ]
+    },
+    {
+      "node_path": "49.0",
+      "name": "Бронежилет Чунина",
+      "fields": {
+        "category": "armor",
+        "weight": 10,
+        "price_ryo": 500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "is_wearable": true,
+        "equipment_group": "armor"
+      },
+      "aliases": [],
+      "attributes": {
+        "armor_points": 2,
+        "minimum_shinobi_rank": "Чунин",
+        "can_wear_over": [
+          "Спортивный костюм",
+          "Кольчуга шиноби"
+        ],
+        "protection": "unbuffed_projectiles_not_melee",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "armor_points_bonus": 1,
+            "control_bonus_for_modes_and_armor_defense_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "armor_points_loss": {
+            "per_penetrating_kenjutsu_or_taijutsu_attack": 1,
+            "per_ninjutsu_attack": 1
+          }
+        },
+        "excludes_own_weight_when_equipped": true,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Один бронежилет — обычный доспех, вес 10 единиц при переноске; надетый доспех не учитывает собственный вес."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Ограничение ранга, совместимость слоёв и условия защиты требуют проверки экипировки и боя."
+        }
+      ]
+    },
+    {
+      "node_path": "51.0",
+      "name": "Кольчуга шиноби",
+      "fields": {
+        "category": "armor",
+        "weight": 10,
+        "price_ryo": 1500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "is_wearable": true,
+        "equipment_group": "armor"
+      },
+      "aliases": [],
+      "attributes": {
+        "armor_points": 4,
+        "protection": "projectiles_and_several_melee_strikes",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "armor_points_bonus": 1,
+            "control_bonus_for_modes_and_armor_defense_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "armor_points_loss": {
+            "per_penetrating_kenjutsu_or_taijutsu_attack": 1,
+            "per_ninjutsu_attack": 1
+          }
+        },
+        "excludes_own_weight_when_equipped": true,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одна кольчуга — обычный доспех, вес 10 единиц при переноске; надетый доспех не учитывает собственный вес."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "53.0",
+      "name": "Обычный тяжёлый доспех",
+      "fields": {
+        "category": "armor",
+        "weight": 50,
+        "price_ryo": 3000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "equipped_stat_modifiers": {
+          "agility": -5
+        },
+        "is_wearable": true,
+        "equipment_group": "armor"
+      },
+      "aliases": [],
+      "attributes": {
+        "armor_points": 6,
+        "agility_modifier": -5,
+        "noise": "loud",
+        "protection": "unlimited_unbuffed_projectiles_many_melee_strikes",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "armor_points_bonus": 1,
+            "control_bonus_for_modes_and_armor_defense_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "armor_points_loss": {
+            "per_penetrating_kenjutsu_or_taijutsu_attack": 1,
+            "per_ninjutsu_attack": 1
+          }
+        },
+        "excludes_own_weight_when_equipped": true,
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Предмет прямо назван тяжёлым доспехом: вес при переноске 50 единиц; надетый доспех не учитывает собственный вес."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Штраф ловкости, шум и условия пробивания требуют проверки боевых правил."
+        }
+      ]
+    },
+    {
+      "node_path": "55.0",
+      "name": "Защитные очки",
+      "fields": {
+        "category": "clothing",
+        "weight": 10,
+        "price_ryo": 50,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "is_wearable": true,
+        "equipment_group": "eyewear"
+      },
+      "aliases": [],
+      "attributes": {
+        "protects": "eyes",
+        "appearance_customizable": true,
+        "can_integrate_into_mask": true,
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "armor_points_bonus": 1,
+            "control_bonus_for_modes_and_armor_defense_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "armor_points_loss": {
+            "per_penetrating_kenjutsu_or_taijutsu_attack": 1,
+            "per_ninjutsu_attack": 1
+          }
+        },
+        "excludes_own_weight_when_equipped": true,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одни защитные очки относятся к одежде и весят 10 единиц при переноске; надетая одежда не учитывает собственный вес."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "55.1",
+      "name": "Маска",
+      "fields": {
+        "category": "clothing",
+        "weight": 10,
+        "price_ryo": 100,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "is_wearable": true,
+        "equipment_group": "respirator"
+      },
+      "aliases": [],
+      "attributes": {
+        "effect": "conceals_face",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "armor_points_bonus": 1,
+            "control_bonus_for_modes_and_armor_defense_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "armor_points_loss": {
+            "per_penetrating_kenjutsu_or_taijutsu_attack": 1,
+            "per_ninjutsu_attack": 1
+          }
+        },
+        "excludes_own_weight_when_equipped": true,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Одна маска относится к одежде и весит 10 единиц при переноске; надетая одежда не учитывает собственный вес."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "55.2",
+      "name": "Железный респиратор",
+      "fields": {
+        "category": "clothing",
+        "weight": 10,
+        "price_ryo": 400,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "is_wearable": true,
+        "equipment_group": "respirator"
+      },
+      "aliases": [],
+      "attributes": {
+        "protects_against": [
+          "gaseous_poison",
+          "pepper"
+        ],
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "armor_points_bonus": 1,
+            "control_bonus_for_modes_and_armor_defense_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "armor_points_loss": {
+            "per_penetrating_kenjutsu_or_taijutsu_attack": 1,
+            "per_ninjutsu_attack": 1
+          }
+        },
+        "excludes_own_weight_when_equipped": true,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Один респиратор относится к одежде и весит 10 единиц при переноске; железный материал не задаёт тяжёлую категорию; надетая одежда не учитывает собственный вес."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "57.0",
+      "name": "Шлем",
+      "fields": {
+        "category": "armor",
+        "weight": 10,
+        "price_ryo": 500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "is_wearable": true,
+        "equipment_group": "helmet"
+      },
+      "aliases": [],
+      "attributes": {
+        "armor_points": 4,
+        "protects": "direct_head_hits",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "armor_points_bonus": 1,
+            "control_bonus_for_modes_and_armor_defense_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "armor_points_loss": {
+            "per_penetrating_kenjutsu_or_taijutsu_attack": 1,
+            "per_ninjutsu_attack": 1
+          }
+        },
+        "excludes_own_weight_when_equipped": true,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Один обычный шлем — обычный доспех, вес 10 единиц при переноске; надетый доспех не учитывает собственный вес."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "59.0",
+      "name": "Тяжелый шлем",
+      "fields": {
+        "category": "armor",
+        "weight": 10,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "equipped_stat_modifiers": {
+          "perception": -5
+        },
+        "is_wearable": true,
+        "equipment_group": "helmet"
+      },
+      "aliases": [],
+      "attributes": {
+        "armor_points": 6,
+        "perception_modifier": -5,
+        "protection": "many_unbuffed_direct_head_hits",
+        "section_rules": {
+          "chakra_conducting_steel": {
+            "price_multiplier": 2,
+            "armor_points_bonus": 1,
+            "control_bonus_for_modes_and_armor_defense_techniques": 1
+          },
+          "crafting": {
+            "class": "Ремесленник",
+            "materials_cost_fraction": 0.5,
+            "repair_materials_cost_fraction": 0.25,
+            "small_units_per_post": 10,
+            "medium_or_large_units_per_post": 1,
+            "heavy_posts_per_unit": 2
+          },
+          "armor_points_loss": {
+            "per_penetrating_kenjutsu_or_taijutsu_attack": 1,
+            "per_ninjutsu_attack": 1
+          }
+        },
+        "excludes_own_weight_when_equipped": true,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Пользователь явно задал вес: 10 за одну единицу предмета. Остальные свойства из веса не выводятся."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Штраф -5 к восприятию и условия защиты требуют проверки боевой механики."
+        }
+      ]
+    },
+    {
+      "node_path": "69.0",
+      "name": "Соломенный",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 100,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "base_limbs": 4,
+        "base_heads": 1,
+        "protection": "pierced_by_anything",
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный корпус является компонентом марионетки и занимает 1 слот(а): вес 10 единиц при одном слоте и 50 при двух и более; вес полностью собранной марионетки задаётся отдельно."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "body",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "material_code": "straw",
+        "armor_points": null
+      }
+    },
+    {
+      "node_path": "69.1",
+      "name": "Деревянный",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "base_limbs": 4,
+        "base_heads": 1,
+        "protection": "resists_projectiles",
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный корпус является компонентом марионетки и занимает 2 слот(а): вес 10 единиц при одном слоте и 50 при двух и более; вес полностью собранной марионетки задаётся отдельно."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "body",
+        "slot_cost": 2,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "material_code": "wood",
+        "armor_points": 2
+      }
+    },
+    {
+      "node_path": "69.2",
+      "name": "Прочное дерево",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [
+        "Укреплённый деревянный корпус"
+      ],
+      "attributes": {
+        "base_limbs": 4,
+        "base_heads": 1,
+        "protection": "resists_projectiles_simple_taijutsu_melee_weapons",
+        "user_confirmed_material_alias": "Прочное дерево = Укреплённый деревянный корпус",
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный корпус является компонентом марионетки и занимает 3 слот(а): вес 10 единиц при одном слоте и 50 при двух и более; вес полностью собранной марионетки задаётся отдельно."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "body",
+        "slot_cost": 3,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "material_code": "reinforced_wood",
+        "armor_points": 4
+      }
+    },
+    {
+      "node_path": "69.3",
+      "name": "Легкая сталь",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 1500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "base_limbs": 4,
+        "base_heads": 1,
+        "protection": "inherits_previous_body_protection",
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный корпус является компонентом марионетки и занимает 4 слот(а): вес 10 единиц при одном слоте и 50 при двух и более; вес полностью собранной марионетки задаётся отдельно."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "body",
+        "slot_cost": 4,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "material_code": "light_steel",
+        "armor_points": 6
+      }
+    },
+    {
+      "node_path": "69.4",
+      "name": "Прочная сталь",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 3000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "base_limbs": 4,
+        "base_heads": 1,
+        "protection": "inherits_previous_body_protection",
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный корпус является компонентом марионетки и занимает 5 слот(а): вес 10 единиц при одном слоте и 50 при двух и более; вес полностью собранной марионетки задаётся отдельно."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "body",
+        "slot_cost": 5,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "material_code": "strong_steel",
+        "armor_points": 8
+      }
+    },
+    {
+      "node_path": "73.0",
+      "name": "Слабая подвижность",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 300,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "joint_rotation_degrees": null,
+        "hands_and_fingers": false,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент подвижности занимает 1 слот(а): вес 10 единиц при одном слоте и 50 при двух и более; вес установленной марионетки определяется отдельно."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mobility",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "any",
+        "agility": 20,
+        "melee_actions": 1
+      }
+    },
+    {
+      "node_path": "73.1",
+      "name": "Средняя подвижность",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 800,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "joint_rotation_degrees": 180,
+        "hands_and_fingers": true,
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент подвижности занимает 2 слот(а): вес 10 единиц при одном слоте и 50 при двух и более; вес установленной марионетки определяется отдельно."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mobility",
+        "slot_cost": 2,
+        "units_per_installation": 1,
+        "mount_scope": "any",
+        "agility": 40,
+        "melee_actions": 2
+      }
+    },
+    {
+      "node_path": "73.2",
+      "name": "Высокая подвижность",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 1500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "joint_rotation_degrees": 360,
+        "hands_and_fingers": true,
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент подвижности занимает 3 слот(а): вес 10 единиц при одном слоте и 50 при двух и более; вес установленной марионетки определяется отдельно."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mobility",
+        "slot_cost": 3,
+        "units_per_installation": 1,
+        "mount_scope": "any",
+        "agility": 60,
+        "melee_actions": 3
+      }
+    },
+    {
+      "node_path": "73.3",
+      "name": "Улучшение подвижности",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "agility_cap": 100,
+        "repeatable_until_cap": true,
+        "user_confirmed_rule": "Требуется высокая подвижность; каждое улучшение +20 ловкости и +1 действие; предел ловкости 100.",
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент подвижности занимает 1 слот(а): вес 10 единиц при одном слоте и 50 при двух и более; вес установленной марионетки определяется отдельно."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mobility_upgrade",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "any",
+        "agility_bonus": 20,
+        "melee_actions_bonus": 1
+      },
+      "references": {
+        "requires_component_name": "Высокая подвижность"
+      }
+    },
+    {
+      "node_path": "76.0",
+      "name": "Клинок",
+      "fields": {
+        "category": "weapon",
+        "weight": 10,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 3,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "blade_length_max_m": 1,
+        "blade_type": "double_edged",
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "any"
+      }
+    },
+    {
+      "node_path": "78.0",
+      "name": "Игла",
+      "fields": {
+        "category": "weapon",
+        "weight": 10,
+        "price_ryo": 500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 2,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "length_max_m": 1,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "any"
+      }
+    },
+    {
+      "node_path": "78.1",
+      "name": "Шипы",
+      "fields": {
+        "category": "weapon",
+        "weight": 2,
+        "price_ryo": 500,
+        "pack_size": 5,
+        "is_stackable": true,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 2,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "length_cm": 20,
+        "price_unit": "pack",
+        "user_confirmed_rule": "Комплект из 5 шипов стоит 500 Рё и целиком занимает 1 слот.",
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 5,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Полная установка из пяти шипов занимает один слот и весит 10 единиц; один шип как отдельная единица инвентаря весит 2 единицы."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 1,
+        "units_per_installation": 5,
+        "mount_scope": "any",
+        "material_code": "steel"
+      }
+    },
+    {
+      "node_path": "78.2",
+      "name": "Щит",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 700,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "diameter_cm": 50,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "any",
+        "armor_points": 6,
+        "material_code": "steel"
+      }
+    },
+    {
+      "node_path": "78.3",
+      "name": "Захват",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 700,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "jaw_gap_mm": 90,
+        "dimensions_cm": [
+          17,
+          9,
+          7
+        ],
+        "escape_requirement": "leave_trapped_limb_or_body_part",
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Освобождение с потерей конечности/части тела требует ручной проверки боевого последствия."
+        }
+      ],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "any",
+        "material_code": "steel"
+      }
+    },
+    {
+      "node_path": "78.4",
+      "name": "Телескопический механизм",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 400,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "limb_length_multiplier": 5,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "limb"
+      }
+    },
+    {
+      "node_path": "78.5",
+      "name": "Пусковой механизм",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 300,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": true,
+        "capacity": 10,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "allowed_contents": [
+          "throwing_weapons",
+          "cable_alternative"
+        ],
+        "senbon_conversion": {
+          "pieces": 10,
+          "projectile_capacity_units": 1
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "any"
+      },
+      "container_profile": {
+        "storage_kind": "physical",
+        "capacity_unit": "weight",
+        "capacity_mode": "bounded",
+        "compartment_count": 1,
+        "allows_items": true
+      }
+    },
+    {
+      "node_path": "80.0",
+      "name": "Отсек хранения",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 200,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": true,
+        "capacity": 50,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "any"
+      },
+      "container_profile": {
+        "storage_kind": "physical",
+        "capacity_unit": "weight",
+        "capacity_mode": "bounded",
+        "compartment_count": 1,
+        "allows_items": true
+      }
+    },
+    {
+      "node_path": "80.1",
+      "name": "Дополнительная конечность (солома)",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 100,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "variant_group": "Дополнительная конечность",
+        "length_m": 1,
+        "user_confirmed_material_price_ryo": 100,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "extra_limb",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "material_code": "straw",
+        "requires_matching_body_material": true
+      }
+    },
+    {
+      "node_path": "80.1",
+      "name": "Дополнительная конечность (дерево)",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 200,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "variant_group": "Дополнительная конечность",
+        "length_m": 1,
+        "user_confirmed_material_price_ryo": 200,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "extra_limb",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "material_code": "wood",
+        "requires_matching_body_material": true
+      }
+    },
+    {
+      "node_path": "80.1",
+      "name": "Дополнительная конечность (прочное дерево)",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 300,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "variant_group": "Дополнительная конечность",
+        "length_m": 1,
+        "user_confirmed_material_price_ryo": 300,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "extra_limb",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "material_code": "reinforced_wood",
+        "requires_matching_body_material": true
+      }
+    },
+    {
+      "node_path": "80.1",
+      "name": "Дополнительная конечность (лёгкая сталь)",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 400,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "variant_group": "Дополнительная конечность",
+        "length_m": 1,
+        "user_confirmed_material_price_ryo": 400,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "extra_limb",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "material_code": "light_steel",
+        "requires_matching_body_material": true
+      }
+    },
+    {
+      "node_path": "80.1",
+      "name": "Дополнительная конечность (прочная сталь)",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "variant_group": "Дополнительная конечность",
+        "length_m": 1,
+        "user_confirmed_material_price_ryo": 500,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент из раздела простых механизмов занимает один слот и весит 10 единиц; материал и вместимость компонента не меняют его категорию."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "extra_limb",
+        "slot_cost": 1,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "material_code": "strong_steel",
+        "requires_matching_body_material": true
+      }
+    },
+    {
+      "node_path": "82.0",
+      "name": "Железный хвост скорпиона",
+      "fields": {
+        "category": "weapon",
+        "weight": 50,
+        "price_ryo": 1500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 4,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "length_m": 30,
+        "segmented": true,
+        "sharp_tip": true,
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент марионетки занимает 2 слот(а) и относится к крупным предметам с весом 50 единиц; вместимость и число внутренних деталей не являются количеством товаров."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 2,
+        "units_per_installation": 1,
+        "mount_scope": "body"
+      }
+    },
+    {
+      "node_path": "84.0",
+      "name": "Кассетный пусковой механизм",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": true,
+        "capacity": 10,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "tube_count": 10,
+        "capacity_per_tube": 10,
+        "total_projectile_capacity_units": 100,
+        "selectable_tubes_per_shot": true,
+        "firing_sequence": [
+          "tubes",
+          "contents_of_tubes"
+        ],
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент марионетки занимает 2 слот(а) и относится к крупным предметам с весом 50 единиц; вместимость и число внутренних деталей не являются количеством товаров."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 2,
+        "units_per_installation": 1,
+        "mount_scope": "any",
+        "projectile_speed": 50
+      },
+      "container_profile": {
+        "storage_kind": "physical",
+        "capacity_unit": "projectile",
+        "capacity_mode": "bounded",
+        "compartment_count": 10,
+        "allows_items": true
+      }
+    },
+    {
+      "node_path": "86.0",
+      "name": "Большой отсек хранения",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 2000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": true,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "allowed_occupants": [
+          "one_character_including_owner",
+          "one_puppet_without_large_storage_compartment"
+        ],
+        "occupant_equipment_allowed": true,
+        "excluded_occupant_equipment": [
+          "other_puppets",
+          "items_at_least_occupant_size_except_worn_clothes"
+        ],
+        "defensive_material_equivalent": "light_steel",
+        "piercing_trick_holes": true,
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент марионетки занимает 2 слот(а) и относится к крупным предметам с весом 50 единиц; вместимость и число внутренних деталей не являются количеством товаров."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Вместимость метательного оружия безгранична; ограничения вложенных марионеток, размера снаряжения и защиты требуют проверки механики большого отсека."
+        }
+      ],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 2,
+        "units_per_installation": 1,
+        "mount_scope": "body"
+      },
+      "container_profile": {
+        "storage_kind": "physical",
+        "capacity_unit": "projectile",
+        "capacity_mode": "unbounded",
+        "projectiles_are_unbounded": true,
+        "compartment_count": 1,
+        "allows_items": true,
+        "allows_characters": true,
+        "max_occupants": 1
+      }
+    },
+    {
+      "node_path": "88.0",
+      "name": "Множественный телескопический механизм",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 1200,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "additional_limbs_max": 5,
+        "limb_length_multiplier": 5,
+        "mechanism_speed_equals": "puppet_mobility",
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент марионетки занимает 2 слот(а) и относится к крупным предметам с весом 50 единиц; вместимость и число внутренних деталей не являются количеством товаров."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Выращиваемые конечности и скорость по подвижности не задаются стандартными полями шаблона."
+        }
+      ],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 2,
+        "units_per_installation": 1,
+        "mount_scope": "limb"
+      }
+    },
+    {
+      "node_path": "88.1",
+      "name": "Прочный щит",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 2000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "dimensions_m": [
+          2,
+          2
+        ],
+        "usually_folded": true,
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент марионетки занимает 2 слот(а) и относится к крупным предметам с весом 50 единиц; вместимость и число внутренних деталей не являются количеством товаров."
+        }
+      },
+      "issues": [],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 2,
+        "units_per_installation": 1,
+        "mount_scope": "body",
+        "armor_points": 8,
+        "max_per_puppet": 1,
+        "immobilizes_when_deployed": true
+      }
+    },
+    {
+      "node_path": "90.0",
+      "name": "Лопасти",
+      "fields": {
+        "category": "weapon",
+        "weight": 50,
+        "price_ryo": 1500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": 4,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "blade_count": 5,
+        "blade_length_m": 1,
+        "can_deflect_projectiles_while_rotating": true,
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент марионетки занимает 2 слот(а) и относится к крупным предметам с весом 50 единиц; вместимость и число внутренних деталей не являются количеством товаров."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Отражение снарядов вращением требует проверки боевых правил."
+        }
+      ],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 2,
+        "units_per_installation": 1,
+        "mount_scope": "any"
+      }
+    },
+    {
+      "node_path": "90.1",
+      "name": "Поток стихии",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "element_choices": [
+          "fire",
+          "water",
+          "wind"
+        ],
+        "damage_equivalent_technique_rank": "C",
+        "scales_with": "puppeteer_ninjutsu",
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент марионетки занимает 2 слот(а) и относится к крупным предметам с весом 50 единиц; вместимость и число внутренних деталей не являются количеством товаров."
+        }
+      },
+      "issues": [
+        {
+          "code": "element_choice_required",
+          "message": "Нужно выбрать огнемёт, водомёт или воздушную струю; варианты не сведены к одному элементу."
+        },
+        {
+          "code": "manual_mechanic_review",
+          "message": "Урон техники C ранга зависит от Ниндзюцу кукловода."
+        }
+      ],
+      "puppet_component_profile": {
+        "component_kind": "mechanism",
+        "slot_cost": 2,
+        "units_per_installation": 1,
+        "mount_scope": "any"
+      }
+    },
+    {
+      "node_path": "93.0",
+      "name": "Очаг чакры",
+      "fields": {
+        "category": "other",
+        "weight": 50,
+        "price_ryo": null,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "price_kind": "player_negotiated",
+        "acquisition_requirements": {
+          "class": "Медик",
+          "killed_other_player": true
+        },
+        "element_from_original_shinobi": true,
+        "techniques_selected": 3,
+        "techniques_must_be_known_by_original_shinobi": true,
+        "chakra_paid_by": "owner",
+        "technique_selection_mutable": false,
+        "user_confirmed_rule": "Три выбранные техники стихии очага впоследствии менять нельзя.",
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Отдельный компонент марионетки занимает 3 слот(а) и относится к крупным предметам с весом 50 единиц; вместимость и число внутренних деталей не являются количеством товаров."
+        }
+      },
+      "issues": [
+        {
+          "code": "player_market_price",
+          "message": "Покупка возможна у игроков; фиксированной цены нет."
+        },
+        {
+          "code": "core_techniques_require_selection",
+          "message": "Для конкретного очага нужно сохранить исходного шиноби, выбранную стихию и три неизменяемые техники."
+        }
+      ],
+      "puppet_component_profile": {
+        "component_kind": "chakra_core",
+        "slot_cost": 3,
+        "units_per_installation": 1,
+        "mount_scope": "any"
+      }
+    },
+    {
+      "node_path": "96.0",
+      "name": "Лист бумаги",
+      "fields": {
+        "category": "fuinjutsu",
+        "weight": 1,
+        "price_ryo": 10,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": true,
+        "capacity": 10,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "technique_capacity": 1,
+        "contents_alternative_to_technique": true,
+        "own_weight_fixed_when_sealed": true,
+        "user_confirmed_sealing_cost": {
+          "character_including_contents": 100,
+          "puppet_including_contents": 100,
+          "remains_including_contents": 100
+        },
+        "capability_scope": "potential_carrier_capabilities_subject_to_sealing_technique_rules",
+        "dimensions_cm": [
+          25,
+          10
+        ],
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "article_specific",
+          "explanation": "В статье прямо задан вес одного листа бумаги: 1 единица."
+        }
+      },
+      "issues": [],
+      "container_profile": {
+        "storage_kind": "sealing",
+        "capacity_unit": "weight",
+        "capacity_mode": "bounded",
+        "compartment_count": 1,
+        "paper_grade": "sheet",
+        "allows_items": true,
+        "allows_artifacts": true,
+        "allows_characters": true,
+        "allows_remains": true,
+        "allows_techniques": true,
+        "is_prepared": false,
+        "max_technique_rank": "C",
+        "can_cut": false
+      }
+    },
+    {
+      "node_path": "96.1",
+      "name": "Средний свиток",
+      "fields": {
+        "category": "scroll",
+        "weight": 10,
+        "price_ryo": 100,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": true,
+        "capacity": 100,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "technique_capacity": 1,
+        "contents_alternative_to_technique": true,
+        "own_weight_fixed_when_sealed": true,
+        "user_confirmed_sealing_cost": {
+          "character_including_contents": 100,
+          "puppet_including_contents": 100,
+          "remains_including_contents": 100
+        },
+        "capability_scope": "potential_carrier_capabilities_subject_to_sealing_technique_rules",
+        "cuts_into_sheets": 10,
+        "prepared_version_crafting": {
+          "required_classes": [
+            "Мастер Фуиндзюцу",
+            "Ремесленник"
+          ],
+          "posts": 1,
+          "usable_by": "any_shinobi"
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "article_specific",
+          "explanation": "В статье прямо задан вес одного среднего свитка: 10 единиц; запечатанное содержимое не меняет его собственный вес."
+        }
+      },
+      "issues": [],
+      "container_profile": {
+        "storage_kind": "sealing",
+        "capacity_unit": "weight",
+        "capacity_mode": "bounded",
+        "compartment_count": 1,
+        "paper_grade": "medium",
+        "allows_items": true,
+        "allows_artifacts": true,
+        "allows_characters": true,
+        "allows_remains": true,
+        "allows_techniques": true,
+        "is_prepared": false,
+        "max_technique_rank": "B",
+        "can_cut": true
+      }
+    },
+    {
+      "node_path": "98.0",
+      "name": "Большой свиток",
+      "fields": {
+        "category": "scroll",
+        "weight": 50,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": true,
+        "capacity": 500,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "technique_capacity": 1,
+        "contents_alternative_to_technique": true,
+        "own_weight_fixed_when_sealed": true,
+        "user_confirmed_sealing_cost": {
+          "character_including_contents": 100,
+          "puppet_including_contents": 100,
+          "remains_including_contents": 100
+        },
+        "capability_scope": "potential_carrier_capabilities_subject_to_sealing_technique_rules",
+        "cuts_into_sheets": 100,
+        "prepared_version_crafting": {
+          "required_classes": [
+            "Мастер Фуиндзюцу",
+            "Ремесленник"
+          ],
+          "posts": 1,
+          "usable_by": "any_shinobi"
+        },
+        "weight_rule": {
+          "category": "large",
+          "reference_weight": 50,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "article_specific",
+          "explanation": "В статье прямо задан вес одного большого свитка: 50 единиц; запечатанное содержимое не меняет его собственный вес."
+        }
+      },
+      "issues": [],
+      "container_profile": {
+        "storage_kind": "sealing",
+        "capacity_unit": "weight",
+        "capacity_mode": "bounded",
+        "compartment_count": 1,
+        "paper_grade": "large",
+        "allows_items": true,
+        "allows_artifacts": true,
+        "allows_characters": true,
+        "allows_remains": true,
+        "allows_techniques": true,
+        "is_prepared": false,
+        "max_technique_rank": "S",
+        "can_cut": true
+      }
+    },
+    {
+      "node_path": "100.0",
+      "name": "Набор для фуиндзюцу",
+      "fields": {
+        "category": "tool",
+        "weight": 1,
+        "price_ryo": 100,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "contents": [
+          "ink",
+          "brushes"
+        ],
+        "required_for": "sealing_into_scrolls",
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Пользователь явно подтвердил вес одного набора чернил и кисточек для фуиндзюцу: 1 единица, мелкая категория."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "103.0",
+      "name": "Контракт призыва",
+      "fields": {
+        "category": "scroll",
+        "weight": 10,
+        "price_ryo": 3000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "summon_target": "any_creature",
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Пользователь явно задал вес: 10 за одну единицу предмета. Остальные свойства из веса не выводятся."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Конкретное существо и условия призыва не определяются ценой контракта."
+        }
+      ]
+    },
+    {
+      "node_path": "103.1",
+      "name": "Протез конечности из дерева",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 400,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "is_wearable": true,
+        "equipment_group": null
+      },
+      "aliases": [],
+      "attributes": {
+        "material": "wood",
+        "replacement_for": "lost_limb",
+        "controlled_by": "chakra_flows",
+        "puppet_upgrade_slot_capacity": 1,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Один деревянный протез относится к средней категории протезов и весит 10 единиц; вместимость для улучшений не определяет его вес."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Протез имеет 1 слот для улучшений, но не является компонентом марионетки; правила установки на протез требуют отдельной проверки."
+        }
+      ]
+    },
+    {
+      "node_path": "103.2",
+      "name": "Протез конечности из стали",
+      "fields": {
+        "category": "other",
+        "weight": 10,
+        "price_ryo": 1000,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "is_wearable": true,
+        "equipment_group": null
+      },
+      "aliases": [],
+      "attributes": {
+        "material": "strong_steel",
+        "replacement_for": "lost_limb",
+        "puppet_upgrade_slot_capacity": 2,
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_category",
+          "explanation": "Один стальной протез относится к средней категории протезов и весит 10 единиц; два слота для улучшений являются вместимостью, а не стоимостью установки компонента."
+        }
+      },
+      "issues": [
+        {
+          "code": "manual_mechanic_review",
+          "message": "Протез имеет 2 слота для улучшений, но не является компонентом марионетки; правила установки на протез требуют отдельной проверки."
+        }
+      ]
+    },
+    {
+      "node_path": "103.3",
+      "name": "Беспроводная рация",
+      "fields": {
+        "category": "tool",
+        "weight": 1,
+        "price_ryo": 300,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": false,
+        "capacity": null,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null
+      },
+      "aliases": [],
+      "attributes": {
+        "effect": "wireless_communication",
+        "weight_rule": {
+          "category": "small",
+          "reference_weight": 1,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "Пользователь явно подтвердил вес одной беспроводной рации: 1 единица, мелкая категория."
+        }
+      },
+      "issues": []
+    },
+    {
+      "node_path": "103.4",
+      "name": "Рюкзак",
+      "fields": {
+        "category": "container",
+        "weight": 10,
+        "price_ryo": 500,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": true,
+        "capacity": 30,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "is_wearable": true,
+        "equipment_group": "backpack"
+      },
+      "aliases": [],
+      "attributes": {
+        "source_article_rule": {
+          "status": "historical_overridden",
+          "quote": "+30 единиц переносимого веса. Не помогает избавиться от штрафа к ловкости, если персонаж несет другого шиноби без сознания. Нельзя носить больше одного рюкзака.",
+          "explanation": "Историческая формулировка статьи сохранена; действующее правило задаёт вместимость хранилища и собственный вес 10 единиц."
+        },
+        "storage_rule": {
+          "basis": "user_override",
+          "capacity": 30,
+          "explanation": "Рюкзак хранит до 30 единиц веса; собственный вес — 10 единиц. Бонус к грузоподъёмности персонажа не применяется."
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "По правилу владельца проекта собственный вес рюкзака — 10 единиц. В надетом виде не входит в вес с собой."
+        }
+      },
+      "issues": [],
+      "container_profile": {
+        "storage_kind": "physical",
+        "capacity_unit": "weight",
+        "capacity_mode": "bounded",
+        "compartment_count": 1,
+        "allows_items": true
+      }
+    },
+    {
+      "node_path": "103.5",
+      "name": "Большой рюкзак",
+      "fields": {
+        "category": "container",
+        "weight": 10,
+        "price_ryo": 800,
+        "pack_size": 1,
+        "is_stackable": null,
+        "is_container": true,
+        "capacity": 50,
+        "weapon_class": null,
+        "projectiles_per_unit": null,
+        "sealing_size_class": null,
+        "is_artifact": null,
+        "is_wearable": true,
+        "equipment_group": "backpack"
+      },
+      "aliases": [],
+      "attributes": {
+        "source_article_rule": {
+          "status": "historical_overridden",
+          "quote": "+50 единиц переносимого веса. Не помогает избавиться от штрафа к ловкости, если персонаж несет другого шиноби без сознания. Нельзя носить больше одного рюкзака.",
+          "explanation": "Историческая формулировка статьи сохранена; действующее правило задаёт вместимость хранилища и собственный вес 10 единиц."
+        },
+        "storage_rule": {
+          "basis": "user_override",
+          "capacity": 50,
+          "explanation": "Рюкзак хранит до 50 единиц веса; собственный вес — 10 единиц. Бонус к грузоподъёмности персонажа не применяется."
+        },
+        "weight_rule": {
+          "category": "medium",
+          "reference_weight": 10,
+          "reference_quantity": 1,
+          "unit": "piece",
+          "basis": "user_override",
+          "explanation": "По правилу владельца проекта собственный вес рюкзака — 10 единиц. В надетом виде не входит в вес с собой."
+        }
+      },
+      "issues": [],
+      "container_profile": {
+        "storage_kind": "physical",
+        "capacity_unit": "weight",
+        "capacity_mode": "bounded",
+        "compartment_count": 1,
+        "allows_items": true
+      }
+    }
+  ]
+}

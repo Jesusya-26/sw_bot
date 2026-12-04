@@ -1,0 +1,164 @@
+.vmanage {
+  display: grid;
+  gap: var(--vmanage-space, 20px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vmanage [hidden] { display: none; }
+.vmanage h2, .vmanage h3, .vmanage h4, .vmanage p, .vmanage dl, .vmanage dd { margin: 0; }
+.vmanage h2 { font-size: clamp(1.2rem, 1rem + 1vw, 1.65rem); line-height: 1.2; }
+.vmanage h3 { font-size: 1.1rem; line-height: 1.35; }
+.vmanage h4 { font-size: 1rem; }
+.vmanage-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--admin-border);
+}
+.vmanage-heading p, .vmanage-muted { margin-top: 6px; color: var(--admin-muted); }
+.vmanage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.vmanage-actions a.admin-control, .vmanage-entry a.admin-control { text-align: center; }
+.vmanage-areas, .vmanage-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.vmanage-area {
+  display: grid;
+  align-content: start;
+  align-self: stretch;
+  min-width: 0;
+  gap: 6px;
+  padding: 14px;
+  text-decoration: none;
+  background: var(--admin-bg);
+  border: 1px solid var(--admin-border);
+  border-radius: 9px;
+}
+.vmanage-area:hover { border-color: var(--admin-accent); }
+.vmanage-area span { font-size: .88rem; color: var(--admin-muted); }
+.vmanage-directory, .vmanage-form, .vmanage-editable, .vmanage-members, .vmanage-files {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.vmanage-form { max-width: 52rem; }
+.vmanage-directory > button, .vmanage-files > button { justify-self: start; }
+.vmanage-editable, .vmanage-members { margin: 0; padding: 0; border: 0; }
+.vmanage-members { padding: 10px 0; }
+.vmanage-members legend { padding: 0; font-weight: 650; }
+.vmanage-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.vmanage-field { min-width: 0; display: grid; align-content: start; gap: 6px; }
+.vmanage-field span { color: var(--admin-muted); font-weight: 550; font-size: .86rem; }
+.vmanage-field-full { grid-column: 1 / -1; }
+.vmanage-location {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding-block: 12px 4px;
+  border-top: 1px solid var(--admin-border);
+}
+.vmanage .village-location-dialog {
+  width: min(530px, calc(100vw - 24px));
+  max-height: calc(100svh - 24px);
+  padding: clamp(12px, 3vw, 20px);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  color: var(--admin-text);
+  background: var(--admin-surface);
+  overflow: auto;
+}
+.village-location-dialog::backdrop { background: #101015ce; }
+.vmanage .village-location-dialog[open] { display: grid; gap: 12px; }
+.village-location-body { display: grid; gap: 8px; }
+.vmanage .village-location-dialog .village-location-map { max-height: min(45svh, 360px); }
+.vmanage .vmanage-check { display: flex; align-items: center; justify-content: flex-start; min-height: 44px; column-gap: 10px; }
+.vmanage .vmanage-check input { order: -1; width: 20px; height: 20px; margin: 0; }
+.vmanage :is(input:not([type="checkbox"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font: inherit;
+}
+.vmanage textarea { resize: vertical; }
+.vmanage :is(.vmanage-search, .vmanage-file-upload, .vmanage-member-add, .vmanage-export) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  max-width: 33rem;
+  gap: 8px;
+  align-items: end;
+}
+.vmanage-member-rows { display: grid; gap: 10px; }
+.vmanage-member-rows:empty { display: none; }
+.vmanage-member {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--admin-border);
+}
+.vmanage-member strong { align-self: center; }
+.vmanage-list { display: grid; list-style: none; min-width: 0; padding: 0; margin: 0; }
+.vmanage-list:empty, .vmanage-feedback:empty { display: none; }
+.vmanage-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--admin-border);
+}
+.vmanage-entry > div:first-child { flex: 1 1 11rem; min-width: 0; }
+.vmanage-entry small { display: block; color: var(--admin-muted); font-size: .85rem; margin-top: 3px; }
+.vmanage-money { font-variant-numeric: tabular-nums; align-self: start; }
+.vmanage-money[data-income="true"] { color: var(--admin-success); }
+.vmanage-feedback { color: var(--admin-muted); }
+.vmanage-feedback[data-error="true"] { color: #ffb6bc; }
+.vmanage-danger { color: #ffb6bc; }
+.vmanage .vmanage-balance { font-size: 1.35rem; font-weight: 650; color: var(--admin-text); }
+.vmanage-files { padding-top: 18px; border-top: 1px solid var(--admin-border); }
+.vmanage-download {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  color: var(--admin-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.vmanage-review {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 9px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-bg);
+}
+.vmanage-diff-row { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--admin-border); }
+.vmanage-diff-row:last-child { border-bottom: 0; }
+.vmanage-review h3 + p { margin-top: 8px; }
+.vmanage-diff dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vmanage-diff dt { font-size: .82rem; color: var(--admin-muted); margin-bottom: 4px; }
+.vmanage-diff dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .vmanage { --vmanage-space: 16px; }
+  .vmanage-fields, .vmanage-member, .vmanage .vmanage-file-upload { grid-template-columns: minmax(0, 1fr); }
+  .vmanage-member .admin-control { justify-self: start; }
+}
+@media (max-width: 380px) {
+  .vmanage .vmanage-export, .vmanage .vmanage-member-add { grid-template-columns: minmax(0, 1fr); }
+  .vmanage-review { padding: 12px; }
+}

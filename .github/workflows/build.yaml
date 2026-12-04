@@ -1,0 +1,33 @@
+name: Check and build backend
+
+on: [push, pull_request]
+
+jobs:
+  check-and-build:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install Poetry
+        run: pipx install poetry==2.2.1
+      - name: Validate project metadata and lock
+        run: poetry check --lock
+      - name: Install all interfaces and development dependencies
+        run: poetry install --all-extras --with dev
+      - name: Check import formatting
+        run: poetry run isort --check-only src/sw_bot tests
+      - name: Check code formatting
+        run: poetry run black --check src/sw_bot tests
+      - name: Check source lint
+        run: poetry run pylint --persistent=n src/sw_bot
+      - name: Run tests
+        run: poetry run python -m unittest discover -s tests -t . -v
+      - name: Build distribution
+        run: poetry build

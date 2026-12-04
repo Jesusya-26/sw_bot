@@ -1,0 +1,564 @@
+administration.service.AdministrationService._set_blocked.text_01: Нельзя заблокировать последнего действующего
+  суперадминистратора.
+administration.service.AdministrationService.bootstrap_superadmin.text_01: Telegram ID должен быть положительным
+  числом.
+attachments.access.target_predicate.text_01: Некорректная карточка для вложений.
+attachments.service.AttachmentService.list_for_target.text_01: Неизвестный вид вложений.
+attachments.service.AttachmentService.download.text_01: Файл вложения не найден в хранилище. Обратитесь к администратору.
+attachments.service.AttachmentService.download.text_02: Файл вложения повреждён. Обратитесь к администратору.
+attachments.service.AttachmentService._reserve.text_01: Этот ключ загрузки уже использован для другого файла.
+attachments.service.AttachmentService._reserve.text_02: Этот файл уже удалён. Начните новую загрузку.
+attachments.service.AttachmentService.set_main.text_01: Основным фото может быть только изображение персонажа.
+attachments.storage.get_row.text_01: Некорректный номер вложения. Вернитесь в галерею и откройте файл заново.
+attachments.storage.require_capacity.text_01: Для превью миссии загрузите изображение.
+attachments.storage.require_capacity.text_02: В карточке уже есть 100 вложений. Удалите ненужный файл.
+attachments.storage.require_capacity.text_03: В галерее может быть не больше {image_limit} изображений.
+attachments.validation.validate_upload.text_01: Файл должен содержать от 1 байта до 10 МиБ и иметь корректное имя.
+attachments.validation.validate_upload.text_02: Некорректный ключ загрузки файла.
+catalogs.admin_access.CatalogAdminAccess._operation.text_01: Эта стадия ККГ уже указана у персонажа. Сначала измените
+  её у персонажа; удаление из справочника не применено.
+catalogs.admin_access.CatalogAdminAccess._operation.text_02: Изменение нарушает связи справочников или ограничения
+  уже выданного снаряжения. Проверьте вместимость, профиль хранения, установленные компоненты и связанные записи.
+  Ничего не сохранено.
+catalogs.admin_batches._batch.text_01: Набор загрузки не найден. Откройте список пакетов и выберите нужный заново.
+catalogs.admin_batches.stage_row.text_01: entry_id должен быть положительным целым числом.
+catalogs.admin_batches.stage_row.text_02: Загруженная версия устарела. Экспортируйте актуальную запись.
+catalogs.admin_batches._check_duplicates.text_01: Цель повторяется в строке {value}. Оставьте одну запись, остальные
+  пропустите.
+catalogs.admin_batches.CatalogBatchOperations.update_batch_source_row.text_01: Пришлите один объект JSON с полями
+  записи.
+catalogs.admin_batches.CatalogBatchOperations.update_batch_source_row.text_02: Набор уже изменился. Откройте предпросмотр
+  заново.
+catalogs.admin_batches.CatalogBatchOperations.update_batch_source_row.text_03: Строка набора не найдена. Вернитесь к предпросмотру и откройте строку заново.
+catalogs.admin_batches.CatalogBatchOperations.update_batch_source_row.text_04: Некорректный объект JSON. Проверьте кавычки и скобки и отправьте одну запись.
+catalogs.admin_batches.CatalogBatchOperations.choose_batch_entry.text_03: Запись изменилась после предпросмотра.
+  Проверьте её актуальную версию.
+catalogs.admin_batches.CatalogBatchOperations.choose_batch_entry.text_04: Выберите запись для обновления.
+catalogs.admin_batches.CatalogBatchOperations.choose_batch_entry.text_05: Название уже занято. Выберите существующую
+  запись или измените название.
+catalogs.admin_batches.CatalogBatchOperations.choose_batch_entry.text_06: Неизвестное решение по строке набора.
+catalogs.admin_batches.CatalogBatchOperations.apply_batch.text_01: Набор уже изменился. Проверьте новый предпросмотр.
+catalogs.admin_batches.CatalogBatchOperations.apply_batch.text_02: Сначала исправьте или пропустите конфликтующие
+  строки.
+catalogs.admin_batches.CatalogBatchOperations.apply_batch.text_03: «{name}» изменилось после предпросмотра. Пересмотрите
+  строку набора.
+catalogs.admin_batch_parser._json_object.text_01: 'Повторяющееся поле JSON: {key}.'
+catalogs.admin_batch_parser._invalid_constant.text_01: 'Недопустимое число JSON: {value}. Укажите конечное число.'
+catalogs.admin_batch_parser._read_json.text_01: 'Некорректный JSON: проверьте кавычки, числа и символы Unicode.'
+catalogs.admin_batch_parser._native_json.text_01: JSON-данные содержат слишком много вложенных уровней.
+catalogs.admin_batch_parser._native_json.text_02: Целое число в JSON превышает допустимый размер.
+catalogs.admin_batch_parser._native_json.text_03: Число в JSON нельзя сохранить без потери точности.
+catalogs.admin_batch_parser._scalar.text_01: '{label}: ожидается текстовое значение.'
+catalogs.admin_batch_parser._scalar.text_02: '{label}: ожидается текстовое значение.'
+catalogs.admin_batch_parser._values.text_01: Поля записи должны быть объектом.
+catalogs.admin_batch_parser._values.text_02: У каждого поля должно быть текстовое название; проверьте столбцы CSV.
+catalogs.admin_batch_parser._values.text_03: 'fields: ожидается объект полей записи.'
+catalogs.admin_batch_parser._values.text_04: 'Группа полей указана дважды: {key}.'
+catalogs.admin_batch_parser._values.text_05: 'Неизвестное поле: {path}.'
+catalogs.admin_batch_parser._values.text_06: 'Поле указано дважды: {path}.'
+catalogs.admin_batch_parser._values.text_07: '{key}: ожидается объект.'
+catalogs.admin_batch_parser._values.text_08: 'Неизвестное поле: {key}.'
+catalogs.admin_batch_parser._values.text_09: 'Поле указано дважды: {key}.'
+catalogs.admin_batch_parser._values.text_10: Указанные вид и подвид техники противоречат друг другу.
+catalogs.admin_batch_parser._read_csv.text_01: В CSV повторяются названия столбцов.
+catalogs.admin_batch_parser._read_csv.text_02: Не удалось прочитать CSV. Проверьте разделители и кавычки.
+catalogs.admin_batch_parser._csv_patch.text_01: В строке CSV есть значения без названия столбца. Проверьте число
+  столбцов.
+catalogs.admin_batch_parser._csv_patch.text_02: 'Неизвестный столбец CSV: {key}.'
+catalogs.admin_batch_parser.parse_batch.text_01: Пришлите непустой набор записей размером до 2 МБ.
+catalogs.admin_batch_parser.parse_batch.text_02: Текст содержит некорректные символы Unicode. Сохраните файл в UTF-8.
+catalogs.admin_batch_parser.parse_batch.text_04: Набор должен содержать от 1 до 500 записей.
+catalogs.admin_batch_parser.parse_batch.text_05: Запись должна быть объектом.
+catalogs.admin_batch_parser.parse_batch.text_06: Один набор должен относиться к выбранному справочнику.
+catalogs.admin_batch_parser.parse_batch.text_08: Используйте values либо поля записи, без смешивания.
+catalogs.admin_batch_parser._text_blocks.text_01: Поле {key} повторяется. Разделите записи строкой ---.
+catalogs.admin_contract.catalog_model.text_01: Неизвестный справочник.
+catalogs.admin_contract.normalize_definition.text_01: Запись должна содержать поля и поддерживаемые профили.
+catalogs.admin_contract.normalize_definition.text_02: Профили хранения доступны только снаряжению.
+catalogs.admin_contract.normalize_definition.text_03: '{prefix}: ожидается набор полей.'
+catalogs.admin_contract.normalize_definition.text_04: '{prefix}: неизвестные поля: {value}.'
+catalogs.admin_contract._typed_value.text_01: '{path}: укажите {value}.'
+catalogs.admin_contract._typed_value.text_02: '{path}: выберите да или нет.'
+catalogs.admin_contract._decimal_value.text_01: '{path}: нужно конечное допустимое число без округления.'
+catalogs.admin_contract._integer_value.text_01: '{path}: нужно допустимое целое число.'
+catalogs.admin_contract._json_value.text_01: '{path}: ожидается список JSON (до 500 записей).'
+catalogs.admin_contract._json_value.text_02: '{path}: нужны корректные JSON-данные с конечными числами.'
+catalogs.admin_contract._json_value.text_03: '{path}: у способности нужны название и описание.'
+catalogs.admin_contract._text_value.text_01: '{path}: некорректный текст.'
+catalogs.admin_contract._text_value.text_02: '{path}: значение не может быть пустым.'
+catalogs.admin_contract._text_value.text_03: '{path}: неизвестный вариант.'
+catalogs.admin_contract._text_value.text_04: '{path}: неизвестный вариант.'
+catalogs.admin_contract._text_value.text_05: '{path}: ожидается SHA256 источника.'
+catalogs.admin_contract._cross_validate.text_01: Додзюцу должно относиться к улучшенным геномам.
+catalogs.admin_contract._validate_item.text_01: Для дополнения укажите его вид и справочную запись.
+catalogs.admin_contract._validate_item.text_02: Для составного предмета укажите базовый предмет.
+catalogs.admin_contract._validate_item.text_03: Вместимость и профиль хранения доступны только контейнеру.
+catalogs.admin_contract._validate_item.text_04: Вместимость должна быть положительной.
+catalogs.admin_contract._validate_item.text_05: Для запечатывания укажите бумажный носитель; обычное хранилище его
+  не использует.
+catalogs.admin_contract._validate_item.text_06: Подготовленная печать требует способ хранения «Запечатывание».
+catalogs.admin_contract._validate_item.text_07: Ограничения техники требуют разрешить хранение техник.
+catalogs.admin_contract._validate_item.text_08: Стазис требует разрешить хранение живых персонажей.
+catalogs.admin_service.CatalogAdministrationService.preview_entry.text_01: Запись уже изменилась. Откройте актуальную
+  карточку.
+catalogs.admin_service.CatalogAdministrationService.preview_entry.text_02: Такое название уже есть. Выберите существующую
+  запись для редактирования.
+catalogs.admin_storage.read_entry.text_01: Справочная запись не найдена.
+catalogs.admin_storage.validate_references.text_01: Выберите допустимый вид контроля чакры по названию.
+catalogs.admin_storage.validate_references.text_02: '{prefix}.{name}: связанная запись не найдена.'
+catalogs.admin_storage.validate_references.text_03: Компонент не может зависеть от самого себя.
+catalogs.admin_storage.validate_references.text_04: Связи базовых предметов и дополнений образуют цикл.
+catalogs.admin_storage.write_entry.text_01: Запись уже изменилась. Откройте её заново и повторите правку.
+catalogs.admin_storage.write_entry.text_02: Запись с таким названием уже есть. Выберите её для редактирования.
+catalogs.class_rules.acquisition_bonuses.text_01: Для Ниндзюцу выберите одну базовую стихию для этого получения
+  класса.
+catalogs.class_rules.acquisition_bonuses.text_02: Выбор базовой стихии доступен только бойцу дальнего боя с Ниндзюцу.
+catalogs.element_controls.sync_element_control.text_01: Код контроля уже связан с другой стихией или геномом.
+catalogs.element_controls.sync_element_controls.text_01: Исторический контроль сохранён без изменения личных значений.
+catalogs.element_stages.validate_stages.text_01: Стадии должны быть списком JSON, не более 500 записей.
+catalogs.element_stages.validate_stages.text_02: Стадии должны содержать корректные JSON-данные.
+catalogs.element_stages.validate_stages.text_03: Каждая стадия должна быть объектом.
+catalogs.element_stages.validate_stages.text_04: У каждой стадии нужен уникальный код длиной до 64 символов (буквы,
+  цифры, _, -).
+catalogs.element_stages.validate_stages.text_05: У каждой стадии нужно название длиной до 256 символов.
+catalogs.element_stages.validate_stages.text_06: У каждой стадии нужно текстовое описание.
+catalogs.element_stages.validate_stages.text_07: '{field}: ожидается список непустых строк.'
+catalogs.element_stages.validate_stages.text_08: Источник стадии должен быть объектом.
+catalogs.equipment_stats.validate_equipped_stat_modifiers.text_01: Укажите не более 64 бонусов характеристик.
+catalogs.equipment_stats.validate_equipped_stat_modifiers.text_02: Укажите существующую характеристику.
+catalogs.equipment_stats.validate_equipped_stat_modifiers.text_03: Бонус характеристики должен быть целым числом
+  со знаком.
+catalogs.equipment_stats.validate_equipped_stat_references.text_01: В бонусах снаряжения выберите существующие характеристики
+  по названию.
+catalogs.equipment_stats.parse_equipped_stat_modifiers.text_01: 'Строка {number}: укажите название характеристики
+  и целый бонус, например «Ловкость: -5».'
+catalogs.equipment_stats.parse_equipped_stat_modifiers.text_02: 'Строка {number}: характеристика уже указана.'
+catalogs.equipment_stats.parse_equipped_stat_modifiers.text_03: Укажите бонусы или отправьте «нет».
+catalogs.lineage_import._validate_bundle.text_01: Ожидается проверенный набор происхождений версии 1.
+catalogs.lineage_import._validate_bundle.text_02: Некорректный список происхождений.
+catalogs.lineage_import._validate_bundle.text_03: Неизвестный вид происхождения.
+catalogs.lineage_import._validate_bundle.text_04: Код происхождения отсутствует или повторяется.
+catalogs.lineage_import._validate_bundle.text_05: 'Укажите конкретный вариант Йотона или Футтона: общее определение
+  больше не используется.'
+catalogs.lineage_import._validate_bundle.text_06: Сначала разрешите замечания к исходному набору.
+catalogs.lineage_import._review_choices.text_01: Решения относятся к другому набору источников.
+catalogs.lineage_import._review_choices.text_02: Некорректные решения по набору.
+catalogs.lineage_import._review_choices.text_03: Неизвестное решение по происхождению.
+catalogs.lineage_import._require_reviewed_entries.text_01: В наборе есть конфликтующие определения. Ничего не применено.
+catalogs.lineage_import._require_reviewed_entries.text_02: Подтвердите действие для каждой новой или изменяемой
+  записи.
+catalogs.lineage_import.import_lineages.text_01: Для применения нужен подтверждённый план.
+catalogs.preparation._candidate.text_01: Пункт источника ещё не разобран.
+catalogs.preparation.build_preview.text_01: В наборе несколько определений с этим именем.
+catalogs.preparation.build_preview.text_02: Существующее определение требует явного сопоставления.
+catalogs.preparation._validate_fields.text_01: Для этой записи требуется отдельная предметная модель.
+catalogs.preparation._validate_fields.text_02: Не поддержано поле {group}.{field}.
+catalogs.preparation._validate_fields.text_03: Некорректное значение {group}.{field}.
+catalogs.preparation_units.normalize_item_units.text_01: Некорректное количество в предложении источника.
+catalogs.preparation_units.normalize_item_units.text_02: Цена одной единицы дробная; требуется решение до загрузки
+  в целочисленное поле рё.
+catalogs.service.validate_resolutions.text_01: Некорректная карта справочных соответствий.
+catalogs.service.validate_resolutions.text_02: Некорректное справочное соответствие.
+catalogs.service.validate_resolutions.text_03: Неизвестные поля справочного соответствия.
+catalogs.service.validate_resolutions.text_04: Некорректный способ справочного сопоставления.
+catalogs.service.validate_resolutions.text_05: Выберите один способ справочного сопоставления.
+catalogs.service.validate_resolutions.text_06: Параметры справочника должны быть объектом.
+catalogs.service.resolve.text_01: '{path}: способ сопоставления доступен только для автора.'
+catalogs.service.resolve.text_02: '{path}: для личного запечатывания укажите персонажа досье.'
+catalogs.service.resolve.text_03: '{path}: персонаж импортируемого досье не указан.'
+catalogs.service.resolve.text_04: '{path}: личную технику должен запечатать персонаж этого досье. Подтвердите персонажа
+  досье как автора или укажите его точное имя.'
+catalogs.service.resolve.text_05: '{path}: справочная запись не найдена.'
+catalogs.service.resolve.text_06: '{path}: выберите действующую запись справочника.'
+catalogs.service.resolve.text_07: '{path}: выберите специализацию класса явно.'
+catalogs.service.resolve.text_08: '{path}: параметр {field} отличается от справочника. Подтвердите соответствие
+  явно.'
+catalogs.service.resolve.text_09: '{path}: выберите существующий вид контроля чакры.'
+catalogs.service.resolve.text_10: '{path}: у этого генома нет контроля чакры.'
+catalogs.service.resolve.text_11: '{path}: выберите персонажа досье, существующего персонажа или сохраните подпись
+  без связи.'
+catalogs.service.resolve.text_12: '{path}: неподдерживаемые параметры справочника.'
+catalogs.service.resolve.text_14: '{path}: новый класс должен быть действующим.'
+catalogs.service.resolve.text_15: '{path}: выберите справочную запись или подтвердите новую: {reference}.'
+catalogs.service._validate_catalog_values.text_01: '{path}: укажите параметр справочника {name}.'
+catalogs.service._validate_catalog_values.text_02: '{path}: проверьте параметр справочника {name}.'
+catalogs.service._validate_catalog_values.text_03: '{path}: некорректный параметр предмета {field}.'
+catalogs.service._validate_catalog_values.text_04: '{path}: вместимость допускается только для контейнера.'
+catalogs.service.CatalogService.get_entry.text_03: Справочная запись недоступна.
+catalogs.service.CatalogService.search_entries.text_02: Некорректная страница справочника.
+catalogs.service.CatalogService.confirm_entries.text_01: Откройте актуальное сопоставление перед подтверждением.
+catalogs.service.CatalogService.confirm_entries.text_04: Выберите неповторяющиеся записи для сопоставления.
+catalogs.service.CatalogService.confirm_entries.text_05: Рассмотрение изменилось. Откройте сопоставление заново.
+catalogs.service.CatalogService.confirm_entries.text_06: Сопоставление доступно для первоначального досье.
+catalogs.service.CatalogService.confirm_entries.text_07: Запись отсутствует в текущем досье. Откройте сопоставление
+  заново.
+catalogs.service.CatalogService.confirm_entries.text_08: Вместе можно сопоставить только одинаковые названия и параметры
+  одного справочника.
+catalogs.service.CatalogService.confirm_entries.text_09: Способ сопоставления доступен только для автора.
+catalogs.service.CatalogService.confirm_entries.text_10: Персонаж импортируемого досье не указан.
+catalogs.service.CatalogService.confirm_entries.text_11: Для личного запечатывания укажите персонажа досье.
+catalogs.stage_text.parse_stage_text.text_01: 'Каждая строка: код | название | описание. Сохраняйте код существующей
+  стадии.'
+catalogs.technique_access.require_access.text_01: Эта техника недоступна для изучения выбранному персонажу.
+catalogs.technique_rules.normalize_combat_values.text_01: Поддержание техники указывается как «да» или «нет».
+catalogs.technique_rules.normalize_combat_values.text_02: Укажите допустимую скорость атакующей техники.
+catalogs.technique_rules.normalize_combat_values.text_03: Скорость доступна только для атакующих техник.
+catalogs.technique_rules.normalize_combat_values.text_04: Стоимость активации должна быть неотрицательным числом.
+catalogs.technique_taxonomy.validate_classification.text_01: Укажите допустимый тип боевой техники.
+catalogs.technique_taxonomy.validate_classification.text_02: Укажите допустимый подтип боевой техники.
+catalogs.technique_taxonomy.validate_classification.text_03: Подтип боевой техники не соответствует её типу.
+characters.batch_changes.BatchChangeService.compile.text_01: Выберите снаряжение, боевые или социальные техники
+  либо статы.
+characters.batch_changes.BatchChangeService.compile.text_02: Изменения доступны для активного персонажа.
+characters.batch_commands.section_category.text_01: Неизвестный раздел. Используйте «Снаряжение:», «Боевые техники:»,
+  «Социальные техники:» или «Статы:».
+characters.batch_commands.infer_category.text_01: Укажите раздел «Боевые техники:» или «Социальные техники:». Для
+  снаряжения добавьте количество.
+characters.batch_commands.infer_category.text_02: 'Начните с раздела: «Снаряжение:», «Боевые техники:», «Социальные
+  техники:» или «Статы:».'
+characters.batch_commands._parts.text_01: После «|» укажите только одно место или компонент характеристики.
+characters.batch_commands._quantity.text_01: Укажите количество обычным числом с точностью до трёх знаков.
+characters.batch_commands._quantity.text_02: Количество должно быть положительным.
+characters.batch_commands._named_quantity.text_01: Укажите название и количество через пробел.
+characters.batch_commands._location.text_01: 'Укажите место: «с собой», «надето» или «хранилище».'
+characters.batch_commands.parse_command.text_01: После названия характеристики укажите изменение со знаком, например
+  «Ловкость +5».
+characters.batch_commands.parse_command.text_02: 'Компонент характеристики: «база», «бонус» или «временно».'
+characters.batch_commands.parse_command.text_03: Укажите действие и название через пробел.
+characters.batch_commands.parse_command.text_04: 'Укажите размещение: «Перенести Катана | надето -> с собой».'
+characters.batch_commands.parse_command.text_05: 'Действия со снаряжением: «Добавить», «Удалить», «Количество»,
+  «Перенести».'
+characters.batch_commands.parse_command.text_06: Для техники не нужны параметры после «|».
+characters.batch_commands.parse_command.text_07: Используйте «Добавить» или «Удалить».
+characters.batch_commands.parse_command.text_08: 'Действия с техникой: «Добавить», «Изучать», «Прогресс», «Удалить».'
+characters.batch_commands.parse_command.text_09: Прогресс задаётся положительным целым числом постов.
+characters.batch_commands.parse_command.text_10: У боевой техники укажите ранг E, D, C, B, A или S; у социальной
+  ранг не нужен.
+characters.batch_commands.parse_command.text_11: Укажите название техники.
+characters.batch_resolver.BatchResolver.prepare.text_01: Добавьте изменения только выбранного персонажа.
+characters.batch_resolver.BatchResolver._catalog.text_01: 'В справочнике не найдено: «{name}»'
+characters.batch_resolver.BatchResolver._catalog.text_02: Название «{name}» неоднозначно. Укажите ранг техники или
+  точное название.
+characters.batch_resolver.BatchResolver._stat.text_01: Не удалось однозначно выбрать характеристику «{name}».
+characters.batch_resolver.BatchResolver._owned.text_01: После «#» укажите номер имеющегося экземпляра.
+characters.batch_resolver.BatchResolver._owned.text_02: Этот предмет пока только добавляется заявкой. Дождитесь
+  одобрения, прежде чем менять его.
+characters.batch_resolver.BatchResolver._owned.text_03: У персонажа не найден предмет «{name}» в указанном месте.
+characters.batch_resolver.BatchResolver._owned.text_04: 'Несколько разных вариантов «{name}»: {choices}. Укажите
+  место после «|» или номер после «#».'
+characters.batch_resolver.BatchResolver._inventory.text_01: Для нескольких экземпляров используйте «Добавить» или
+  «Удалить», либо укажите номер «#».
+characters.equipment_stats._modifiers.text_01: Связи базовых предметов образуют цикл.
+characters.equipment_stats._modifiers.text_02: Базовый предмет для расчёта бонусов не найден.
+characters.equipment_stats.project_equipped_stats.text_01: В бонусах снаряжения указана неизвестная характеристика.
+characters.exports.DossierExportService.export.text_01: Выберите PDF, DOCX или TXT.
+characters.exports.DossierExportService.export.text_02: Экспорт досье временно недоступен. Попробуйте позже.
+characters.exports.DossierExportService.export.text_03: Экспорт досье превышает допустимый размер файла.
+characters.exports.DossierExportService.export.text_04: Досье изменяется. Повторите экспорт через несколько секунд.
+characters.profile_links.normalize_questionnaire_url.text_01: Укажите ссылку на анкету персонажа.
+characters.profile_links.normalize_questionnaire_url.text_02: Укажите одну HTTP-ссылку без пробелов и управляющих
+  символов.
+characters.profile_links.normalize_origin_post_urls.text_01: Укажите до {MAX_ORIGIN_POSTS} ссылок на посты о происхождении.
+characters.profile_links.normalize_origin_post_urls.text_02: Каждый пост о происхождении должен содержать HTTP-ссылку.
+characters.profile_links.normalize_origin_post_urls.text_03: Укажите ссылку на пост о происхождении.
+characters.profile_links.one_origin_post: Укажите одну ссылку на пост о происхождении.
+  персонажа.
+dossiers.approval._validate_import_details.text_01: 'features.{index}: укажите тип, описание и состояние особенности.'
+dossiers.approval._validate_import_details.text_02: 'inventory.{index}: модифицировать можно отдельный предмет с
+  количеством 1.'
+dossiers.approval._validate_import_details.text_03: 'inventory.{index}: для модифицированных вещей укажите целое
+  количество.'
+dossiers.approval._validate_import_details.text_04: 'inventory.{index}.modifications: укажите название, описание
+  и тип модификации.'
+dossiers.approval.apply_import.text_01: У пользователя уже есть игровой персонаж.
+dossiers.approval._import_inventory.text_01: Невозможно восстановить вложенность инвентаря.
+dossiers.contracts._representation_issues.text_01: Укажите число в допустимом диапазоне, не более {scale} знаков
+  после запятой; округление не применяется.
+dossiers.contracts._representation_issues.text_02: Целое число превышает допустимый диапазон.
+dossiers.editing.require_feature_removable.text_01: Особенность используется для личного запечатывания. Сначала
+  измените его основание.
+dossiers.editing.set_field.text_02: Введите целое число.
+dossiers.editing.set_field.text_03: Введите число.
+dossiers.editing.set_field.text_04: Введите конечное число.
+dossiers.editing.set_field.text_05: Введите «да» или «нет».
+dossiers.genomes.stage_code.text_01: Укажите точный код или название стадии из справочника; стадия не выбирается
+  автоматически.
+dossiers.genomes.resolve_genome_stages.text_01: '{path}: справочная запись улучшенного генома не найдена.'
+dossiers.genomes.resolve_genome_stages.text_02: '{path}: этот геном уже указан в стихиях или другой записи; оставьте
+  одно соответствие.'
+dossiers.genomes.resolve_genome_stages.text_03: '{path}: выберите улучшенный геном, а не базовую стихию.'
+dossiers.inventory_import._plan_items.text_01: Импорт создаёт больше 10 000 отдельных предметов. Разделите инвентарь.
+dossiers.inventory_import._quantities.text_01: Носитель и точка установки должны быть отдельным предметом с количеством
+  1.
+dossiers.inventory_import._quantities.text_02: Для отдельных модифицированных вещей укажите целое количество до
+  10 000.
+dossiers.inventory_import._capabilities.text_01: Не удалось установить основание и пользователя личной печати.
+dossiers.inventory_import._filling.text_01: Не удалось установить талант, разрешающий запечатывание техники.
+dossiers.inventory_import._filling.text_02: '{path}.sealed_by: личную технику должен запечатать персонаж этого досье.
+  Подтвердите автора.'
+dossiers.inventory_import.validate_materialized_inventory.text_01: Для боеприпасов пускового механизма не задан
+  или некорректен расход вместимости на один предмет. Проверьте сопоставление боеприпасов и их параметры в справочнике.
+  Решение не применено.
+dossiers.inventory_import.validate_materialized_inventory.text_02: Инвентарь нарушает ограничения хранения или установки.
+  Проверьте вместимость, слоты, разрешённого пользователя и параметры запечатывания. Решение не применено.
+dossiers.inventory_preflight._modification_authorship_issues.text_01: '{path}: укажите Ниндзюцу автора на момент
+  создания записи в подписи, например «Имя автора (Нин=3)». Неизвестное значение нельзя заменить нулём.'
+dossiers.inventory_preflight._projectile_issues.text_01: '{path}.compartment_index: для «{name}» в «{name_2}» укажите
+  отсек от 1 до {compartment_count}.'
+dossiers.inventory_preflight._projectile_issues.text_02: '{path}.name: для «{name}» в «{name_2}» откройте справочник
+  и укажите, сколько мест в пусковом механизме занимает один предмет.'
+dossiers.inventory_preflight._projectile_issues.text_03: 'inventory.{index}: для «{name}» откройте справочник и
+  подтвердите вместимость в единицах метательного оружия.'
+dossiers.inventory_preflight._projectile_issues.text_04: 'inventory.{index}: в «{name}», отсек {compartment}, занято
+  {value:f} мест при вместимости {value_2:f}. Уменьшите количество или переместите часть содержимого.'
+dossiers.parser.parse_dossier.text_01: Досье должно содержать текст не длиннее 2 000 000 символов.
+dossiers.sealing_editing.set_sealing_operations.text_01: 'Укажите название запечатывающей техники и ранг: Название
+  [B].'
+dossiers.sealing_editing.set_sealing_operations.text_02: Выберите запечатывающую технику в наполнении предмета.
+dossiers.sealing_editing.set_sealing_operations.text_03: Запечатанная техника не найдена.
+dossiers.service._check_source_append.text_01: Черновик изменился.
+dossiers.service._check_source_append.text_02: 'Добавлено максимальное количество исходников: 30.'
+dossiers.service.DossierImportService._draft.text_01: Черновик не найден. Вернитесь к загрузке досье, чтобы открыть текущий черновик или начать новый.
+dossiers.service.DossierImportService._available.text_01: У вас уже есть игровой персонаж.
+dossiers.service.DossierImportService._available.text_02: 'Досье уже ожидает рассмотрения: заявка №{pending}.'
+dossiers.service.DossierImportService._registration.text_01: Этот черновик создан до проверки анкеты. Получите одобрение
+  ссылок и начните загрузку заново.
+dossiers.service.DossierImportService.add_source.text_01: Отправьте непустой текст досье.
+dossiers.service.DossierImportService.add_source.text_02: Файл досье отсутствует.
+dossiers.service.DossierImportService.add_source.text_03: 'Не удалось прочитать досье: {exc}'
+dossiers.service.DossierImportService.parse_source.text_02: Сначала добавьте текст или файл досье.
+dossiers.service.DossierImportService.parse_source.text_03: Исходник досье недоступен. Вернитесь к загрузке и добавьте файл или текст ещё раз.
+dossiers.service.DossierImportService.select_candidate.text_01: Персонаж не найден в этом документе. Вернитесь к результатам распознавания и выберите персонажа заново.
+dossiers.service.DossierImportService._preview.text_01: Укажите имя персонажа.
+dossiers.service.DossierImportService._preview.text_02: Часть исходного текста требует проверки.
+dossiers.service.DossierImportService._preview.text_03: Добавьте исходный текст или документ.
+dossiers.service.DossierImportService.submit_import.text_02: Черновик уже отменён или отправлен.
+economy.effects.normalize_effects.text_01: Допускается не более 100 изменений за одно решение.
+economy.effects.normalize_effects.text_02: Неизвестный вид изменения.
+economy.effects.normalize_effects.text_03: Последствие содержит неподдерживаемые поля.
+economy.effects.normalize_effects.text_04: Один объект нельзя изменить дважды в одном решении.
+inventory.authorship.snapshot_authorship.text_01: Укажите Ниндзюцу автора на момент создания записи.
+inventory.changes_contract.quantity_value.text_01: Количество передаётся точной десятичной строкой.
+inventory.changes_contract.normalize_inventory.text_01: Неизвестное действие со снаряжением.
+inventory.changes_contract._normalize_changes.text_01: Разрешены только количество, размещение и состояние каталожного
+  предмета.
+inventory.changes_contract._normalize_changes.text_02: Ниндзюцу передаётся точной десятичной строкой.
+inventory.changes_contract._normalize_changes.text_03: Ниндзюцу должно быть неотрицательным числом с точностью до
+  трёх знаков.
+inventory.changes_contract._normalize_changes.text_04: Прочность передаётся точной десятичной строкой.
+inventory.changes_contract._normalize_changes.text_05: Прочность должна быть от 0 до 100 с точностью до двух знаков.
+inventory.changes_contract._validate_change_identifiers.text_01: Номер отсека слишком велик.
+inventory.changes_contract._validate_change_identifiers.text_02: Выберите существующую запись справочника.
+inventory.changes_contract._validate_change_placement.text_01: Выберите допустимое размещение или состояние предмета.
+inventory.changes_contract._validate_change_placement.text_02: Развёрнутое состояние должно быть логическим значением.
+inventory.changes_contract._validate_change_placement.text_03: Укажите название места экипировки до 64 символов.
+inventory.changes_contract._normalize_add.text_01: Новый предмет нельзя создавать из старого экземпляра или готовой
+  техники.
+inventory.changes_contract._normalize_add.text_02: Справочник и количество нового предмета задаются один раз.
+inventory.changes_contract._normalize_add.text_03: Некорректное состояние инвентаря.
+inventory.changes_contract._normalize_existing.text_01: Откройте актуальный инвентарь перед изменением предмета.
+inventory.changes_contract._normalize_existing.text_02: Списание изменяет только количество выбранного экземпляра.
+inventory.changes_contract._normalize_existing.text_03: Каждое изменяемое поле задаётся один раз.
+inventory.changes_contract._normalize_existing.text_04: Укажите изменения выбранного экземпляра.
+inventory.changes_validation.raise_inventory_integrity_error.text_01: Инвентарь нарушает ограничения хранения или
+  установки. Проверьте вместимость, слоты, действующие связи и параметры запечатывания. Решение не применено.
+missions.access.load_mission.text_01: Миссия не найдена. Вернитесь к списку миссий и проверьте, осталась ли она доступна.
+missions.access.eligible_character.text_01: Участником может стать только действующий игровой персонаж.
+missions.access.eligible_character.text_02: Учётная запись участника заблокирована.
+missions.access.require_available.text_01: Набор участников уже завершён.
+missions.access.require_available.text_02: Миссия изменилась. Откройте карточку заново.
+missions.access.authorize_review.text_01: Не найдены сведения о миссии в заявке. Если заявку нужно рассмотреть, сообщите о ней администратору.
+missions.access.authorize_review.text_02: Участник миссии не найден.
+missions.approval.normalize_review.text_01: Состав полей заявки на миссию изменять нельзя.
+missions.approval.normalize_review.text_02: Миссия, версия и исходный отчёт неизменяемы.
+missions.approval.normalize_review.text_03: Состав участников менять при рассмотрении нельзя.
+missions.approval.normalize_review.text_04: Участников и их роли менять при рассмотрении нельзя.
+missions.approval._validate_join.text_01: Миссия не открыта для участия.
+missions.approval._validate_join.text_02: Заявка на участие должна содержать одного персонажа.
+missions.approval._validate_join.text_03: Владелец участника изменился.
+missions.approval._validate_join.text_04: Персонаж больше не относится к деревне этой миссии.
+missions.approval._validate_join.text_05: Персонаж уже включён в миссию.
+missions.approval._validate_join.text_06: Все места в миссии уже заняты.
+missions.approval._validate_completion.text_01: Общий результат должен соответствовать результатам участников.
+missions.approval._validate_completion.text_02: Общая награда не совпадает с наградами участников.
+missions.approval.apply_mission.text_01: 'Миссия «{title}» завершена. Результат: {value}. Награды подтверждены администратором.'
+missions.contracts.text.text_01: '{label}: укажите текст длиной до {limit} символов.'
+missions.contracts.capacity.text_01: Количество участников должно быть от 1 до 1000.
+missions.contracts.result.text_01: Выберите результат миссии.
+missions.contracts.reward.text_01: Награда должна быть неотрицательным целым числом рё.
+missions.service.MissionService.create_mission.text_01: Выберите ранг и вид миссии.
+missions.service.MissionService.create_mission.text_02: Деревня не найдена.
+missions.service.MissionService.list_missions.text_01: Неизвестный раздел миссий.
+missions.service.MissionService._change_participant.text_01: Участник уже снят. Откройте карточку миссии заново.
+missions.service.MissionService._change_participant.text_02: Этот персонаж уже участвует в миссии.
+missions.service.MissionService._change_participant.text_03: Вы сняты с миссии «{title}» до её начала.
+missions.service.MissionService._change_participant.text_04: Вы включены в миссию «{title}».
+missions.service.MissionService.publish_mission.text_01: Выберите получателей публикации.
+missions.service.MissionService.publish_mission.text_02: Общая миссия публикуется для всех игроков.
+missions.service.MissionService.publish_mission.text_03: Миссия уже опубликована для выбранной аудитории.
+missions.service.MissionService.publish_mission.text_04: 'Открыт набор на миссию «{title}» [{mission_rank}]. Мест:
+  {max_participants}. Участие подтверждает администратор.'
+missions.service.MissionService.request_participation.text_01: Миссия не открыта для заявок на участие.
+missions.service.MissionService.request_participation.text_02: Вы уже участвуете в этой миссии.
+missions.service.MissionService.start_mission.text_01: Сначала назначьте хотя бы одного участника.
+missions.service.MissionService.start_mission.text_02: Началась миссия «{title}».
+missions.service.MissionService.submit_completion.text_01: Отчёт можно подать только по выполняющейся миссии.
+missions.service.MissionService.cancel_mission.text_01: Завершённую миссию отменить нельзя.
+missions.service.MissionService.cancel_mission.text_03: |-
+  Миссия «{title}» отменена.
+  Причина: {reason}
+missions.storage.assign.text_02: Вы включены в миссию «{title}».
+registration.access.normalize_registration.text_01: Выберите клан или один бесклановый бонус.
+registration.access.require_import_registration.text_01: Сначала получите одобрение анкеты и происхождения персонажа.
+  После этого можно загрузить досье.
+registration.access.require_import_registration.text_02: Одобренная деревня больше не доступна для регистрации.
+registration.access.require_import_registration.text_03: Одобренный клан больше не доступен в выбранной деревне.
+registration.access.registration_for_request.text_01: Не найдены данные первоначального досье. Обратитесь к администратору.
+registration.access.bind_registration_links.text_01: Ссылки досье не совпадают с одобренными анкетой и происхождением.
+  Сначала подайте исправленные ссылки.
+registration.access.require_registration_references.text_01: Деревня или клан досье не совпадают с одобренным происхождением
+  персонажа.
+registration.access.validate_registration_decision.text_01: Исходные ссылки, деревню и происхождение заявки изменять
+  нельзя. Нужна новая заявка.
+registration.access.validate_registration_decision.text_02: Проверка анкеты не может начислять игровые изменения.
+  Они проверяются вместе с досье.
+registration.access.validate_registration_decision.text_03: Эта заявка заменена более новой заявкой на регистрацию.
+registration.access.validate_registration_decision.text_05: Выбранная деревня недоступна для регистрации. Уточните у администрации, какие деревни принимают новых персонажей.
+registration.access.validate_registration_decision.text_06: Клан недоступен в выбранной деревне. Проверьте принадлежность клана и данные о происхождении.
+registration.service.require_registration_available.text_02: 'Досье уже ожидает рассмотрения: заявка №{pending}.'
+registration.service.registration_village.text_01: Выберите действующую деревню.
+registration.service.RegistrationService.submit.text_01: Некорректный ключ отправки заявки.
+registration.service.RegistrationService.submit.text_02: 'Анкета уже ожидает рассмотрения: заявка №{request_id}.'
+villages.administration.VillageAdministrationService._validate_relations.text_01: Осведомлённость уже существует.
+  Откройте её для редактирования.
+villages.administration.VillageAdministrationService._prepare.text_01: Данные деревни изменились. Откройте редактор
+  заново.
+villages.administration.VillageAdministrationService.save_change.text_01: Этот ключ сохранения уже использован для
+  другого изменения.
+workflow.apply.validate_decision.text_01: Профиль изменился после отправки заявки.
+workflow.apply.validate_decision.text_02: Перевести персонажа в другую деревню может суперадминистратор.
+workflow.apply.validate_decision.text_03: У владельца уже есть другой игровой персонаж.
+workflow.apply.validate_decision.text_04: Этот вид заявок пока недоступен.
+workflow.apply._plan_effects.text_01: Персонаж изменения не найден.
+workflow.contracts.normalize_post_url.text_01: Укажите HTTP-ссылку длиной до 1024 символов.
+workflow.contracts.normalize_post_url.text_02: Укажите корректную HTTP-ссылку без логина и пароля.
+workflow.dossier_changes.DossierChangeService.list_post_changes.text_01: Пост не найден. Вернитесь к списку постов персонажа и откройте его заново.
+workflow.dossier_changes.DossierChangeService.submit_change.text_01: Укажите основание изменений (до 10000 символов).
+workflow.dossier_changes.DossierChangeService.submit_change.text_02: Выберите принятый пост этого персонажа.
+workflow.dossier_changes.DossierChangeService.submit_change.text_03: Ссылка не соответствует выбранному посту.
+workflow.moderation.RequestModeration.save_review_draft.text_01: Заявка уже рассмотрена.
+workflow.moderation.RequestModeration.approve_request.text_01: Заявка уже отклонена или отменена.
+workflow.moderation.RequestModeration.approve_request.text_02: Предпросмотр устарел. Откройте его заново.
+workflow.moderation.RequestModeration.reject_request.text_01: Укажите причину отклонения.
+workflow.moderation.RequestModeration.reject_request.text_02: Заявка уже одобрена или отменена.
+workflow.profiles.validate_profile.text_01: Проверьте имя, возраст, рост, вес, статус и справочные ссылки профиля.
+workflow.profiles.validate_review_snapshot.text_01: Исходные данные этой заявки неизменяемы. Отправьте исправленную
+  заявку.
+workflow.profiles.validate_review_snapshot.text_02: Состав полей профильной заявки изменять нельзя.
+workflow.profiles.validate_review_snapshot.text_03: Владелец, версия и операция исходной заявки неизменяемы.
+workflow.queries.load_request_payload.text_01: Не найдены ссылки на анкету и происхождение персонажа.
+workflow.queries.find_submission_retry.text_01: Некорректный ключ отправки.
+workflow.queries.find_submission_retry.text_02: Этот ключ уже использован для другой заявки.
+workflow.queries._review_queue_query.text_01: Неизвестный статус заявки.
+workflow.queries._review_queue_query.text_02: Неизвестный вид заявки.
+workflow.queries.RequestQueries.list_review_filter_options.text_01: Неизвестный фильтр очереди.
+workflow.review_recipients.ReviewRecipients.list_notification_recipients.text_01: Укажите один контекст заявки.
+workflow.review_recipients.ReviewRecipients.list_notification_recipients.text_02: Выберите действующего персонажа
+  для заявки на миссию.
+workflow.review_recipients.ReviewRecipients.list_notification_recipients.text_04: Сначала исправьте черновик досье.
+workflow.storage.notify_reviewers.text_01: Выберите доступных получателей уведомления.
+workflow.submissions._ensure_post_available.text_01: Этот пост уже принят для персонажа.
+workflow.submissions._ensure_post_available.text_02: Этот пост уже ожидает рассмотрения.
+workflow.submissions.RequestSubmissions.submit_post.text_01: Выберите сольный или совместный пост.
+workflow.submissions.RequestSubmissions.submit_post.text_02: Отправлять посты может только игровой персонаж.
+workflow.submissions.RequestSubmissions._submit_profile.text_01: Правка содержит неподдерживаемые поля.
+workflow.submissions.RequestSubmissions.submit_adjustment.text_01: Укажите основание изменения.
+workflow.submissions.RequestSubmissions.cancel_request.text_01: Заявка уже рассмотрена, отмена недоступна.
+economy.effect_handlers.classes.ClassHandler.normalize.text_01: Новая выдача класса не может ссылаться на старую
+  запись.
+economy.effect_handlers.classes.ClassHandler.project.text_01: Выберите действующий класс со специализацией.
+economy.effect_handlers.classes.ClassHandler.project.text_02: Указанное приобретение класса отсутствует или снято.
+economy.effect_handlers.element.ElementHandler.project.text_01: Состояние стихии уже изменилось.
+economy.effect_handlers.element.ElementHandler.project.text_02: Стихия не найдена.
+economy.effect_handlers.feature.FeatureHandler.normalize.text_01: Новая особенность не может ссылаться на старую
+  запись.
+economy.effect_handlers.feature.FeatureHandler.normalize.text_02: Для особенности нужны тип, название и описание.
+economy.effect_handlers.feature.FeatureHandler.normalize.text_03: Укажите изменяемые поля особенности.
+economy.effect_handlers.feature.FeatureHandler.normalize.text_04: Неизвестный тип особенности.
+economy.effect_handlers.feature.FeatureHandler.project.text_01: Особенность отсутствует или уже снята.
+economy.effect_handlers.inventory.InventoryHandler.project.text_02: Инвентарь изменился после выбора предмета. Откройте
+  его заново.
+economy.effect_handlers.inventory.InventoryHandler.project.text_03: Выбранный экземпляр отсутствует или уже списан.
+economy.effect_handlers.inventory.InventoryHandler._remove_projection.text_02: Сначала явно снимите установку или
+  извлеките запечатанный предмет.
+economy.effect_handlers.inventory.InventoryHandler._update_projection.text_01: Изменение установки или печати требует
+  отдельной операции с её историей.
+economy.effect_handlers.inventory.InventoryHandler._update_projection.text_02: Нельзя менять определение предмета
+  с действующими модификациями или специальными связями.
+economy.effect_handlers.inventory.InventoryHandler._correct_attribution.text_01: В предмете нет запечатанной техники.
+economy.effect_handlers.inventory.InventoryHandler._correct_attribution.text_02: Выберите существующего персонажа
+  автора.
+economy.effect_handlers.inventory.InventoryHandler._template.text_01: Выберите действующий предмет из общего справочника.
+economy.effect_handlers.inventory.InventoryHandler._add_projection.text_02: Одно решение создаёт больше 10 000 отдельных
+  предметов.
+economy.effect_handlers.inventory.InventoryHandler._add_projection.text_03: Новый предмет добавляется физически;
+  запечатывание и установка требуют отдельной операции.
+economy.effect_handlers.inventory.InventoryHandler._correct_operation.text_01: В выбранном предмете нет действующей
+  подготовленной техники.
+economy.effect_handlers.inventory.InventoryHandler._correct_operation.text_02: Нужны две разные техники — та, которую
+  запечатывают, и та, которой её запечатывают.
+economy.effect_handlers.inventory.InventoryHandler._correct_operation.text_03: Выберите существующую технику запечатывания
+  с подтверждённым рангом.
+economy.effect_handlers.inventory.InventoryHandler._correct_operation.text_04: Ранг запечатывающей техники должен
+  быть не ниже ранга техники, которую запечатывают.
+economy.effect_handlers.inventory.InventoryHandler.apply.text_01: Запечатанная техника уже заменена или использована.
+economy.effect_handlers.inventory.InventoryHandler.apply.text_02: Запечатанная техника изменилась после подготовки
+  решения.
+economy.effect_handlers.reputation.ReputationHandler.project.text_01: Начальная репутация не подтверждена.
+economy.effect_handlers.stat.StatHandler.normalize.text_01: Неизвестный компонент характеристики.
+economy.effect_handlers.stat.StatHandler.project.text_01: Начальное значение характеристики не подтверждено.
+economy.effect_handlers.stat.StatHandler.project.text_02: Базовая характеристика не может стать отрицательной.
+economy.effect_handlers.stat.StatHandler.project.text_03: Итоговое значение компонента характеристики должно быть
+  от -999999999.999 до 999999999.999.
+economy.effect_handlers.technique._training_total.text_01: Итоговое число постов изучения должно быть от 0 до 2
+  147 483 647.
+economy.effect_handlers.technique.TechniqueHandler.normalize.text_01: Укажите боевую или социальную технику.
+economy.effect_handlers.technique.TechniqueHandler.normalize.text_02: Выберите справочную запись только одного вида
+  техники.
+economy.effect_handlers.technique.TechniqueHandler.normalize.text_03: Прогресс постов поддерживается только у боевых
+  техник.
+economy.effect_handlers.technique.TechniqueHandler.normalize.text_04: Количество постов прогресса допустимо только
+  при тренировке.
+economy.effect_handlers.technique.TechniqueHandler.normalize.text_05: Технику можно выдать как изученную или изучаемую.
+economy.effect_handlers.technique.TechniqueHandler.normalize.text_06: Начальное число постов боевой техники должно
+  быть целым и неотрицательным.
+economy.effect_handlers.technique.TechniqueHandler.normalize.text_07: Начальное состояние обучения задаётся только
+  при выдаче техники.
+economy.effect_handlers.technique.TechniqueHandler.project.text_01: Нельзя совмещать выдачу или снятие техники с
+  другими изменениями этой техники.
+economy.effect_handlers.technique.TechniqueHandler.project.text_02: Техника не найдена в выбранном справочнике.
+economy.effect_handlers.technique.TechniqueHandler.project.text_03: У персонажа уже есть эта техника.
+economy.effect_handlers.technique.TechniqueHandler.project.text_04: У персонажа нет этой техники.
+economy.effect_handlers.technique.TechniqueHandler.project.text_05: Прогресс имеющейся техники не подтверждён.
+economy.effect_handlers.validation.positive_id.text_01: Идентификатор должен быть положительным целым числом.
+economy.effect_handlers.validation.decimal_value.text_01: Укажите конечное число с точностью до трёх знаков.
+economy.effect_handlers.wallet.WalletHandler.normalize.text_01: Сумма в рё должна быть ненулевым целым числом.
+economy.effect_handlers.wallet.WalletHandler.project.text_01: Начальный баланс кошелька не подтверждён.
+economy.effect_handlers.wallet.WalletHandler.project.text_02: В кошельке недостаточно рё.
+documents.extract.extract_text.text_01: Размер файла должен быть от 1 байта до 10 МиБ.
+documents.extract.extract_text.text_02: TXT должен содержать обычный текст в UTF-8.
+documents.extract.extract_text.text_04: Модуль чтения документов не установлен на сервере.
+documents.extract.extract_text.text_05: Не удалось прочитать документ. Проверьте формат и целостность файла.
+documents.extract.extract_text.text_06: Текст не найден. Для сканированного PDF загрузите текстовую версию.
+documents.extract.extract_text.text_07: Документ содержит слишком много текста.
+documents.extract._extract_docx.text_01: Распакованный DOCX превышает допустимый размер.
+documents.extract._extract_docx.text_02: Зашифрованные документы не поддерживаются.
+documents.extract._extract_docx.text_04: Не удалось прочитать XML внутри DOCX.
+documents.extract._extract_table.text_01: Некорректная ширина таблицы DOCX.
+documents.extract._extract_table.text_02: Таблицы DOCX содержат слишком много ячеек.
+documents.extract._extract_table.text_03: Некорректное или слишком большое объединение ячеек DOCX.
+documents.extract._extract_table.text_05: Повреждённое вертикальное объединение ячеек DOCX.
+documents.extract._extract_pdf.text_01: Зашифрованные PDF не поддерживаются.
+documents.extract._extract_pdf.text_02: PDF должен содержать не больше 100 страниц.
+documents.extract._extract_pdf.text_04: Не удалось прочитать PDF. Проверьте целостность файла.
+files.export_cache.MinioExportCache._run.text_01: Хранилище экспорта временно недоступно. Попробуйте позже.

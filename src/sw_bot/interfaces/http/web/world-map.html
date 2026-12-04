@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14151b">
+  <meta name="color-scheme" content="dark">
+  <title>Карта мира · Shinobi Way</title>
+  <link rel="icon" type="image/svg+xml" href="/app/assets/shinobi-way-logo.svg">
+  <link rel="stylesheet" href="/app/assets/world-map.css">
+  <link rel="stylesheet" href="/app/assets/world-map-rules.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="/app/assets/world-map.js"></script>
+  <script type="module" src="/app/assets/world-map-rules.js"></script>
+</head>
+<body>
+  <div class="atlas">
+    <header class="atlas-header">
+      <div class="atlas-title">
+        <a id="profile-back" class="atlas-button back" href="/app/player" aria-label="Вернуться в личный кабинет" title="В личный кабинет" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h11"/></svg>
+        </a>
+        <button id="world-back" class="atlas-button back" type="button" aria-label="Вернуться на карту мира" title="На карту мира" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h11"/></svg>
+        </button>
+        <h1 id="atlas-title">Карта мира</h1>
+        <button id="map-guide-open" class="atlas-button" type="button" aria-haspopup="dialog">Легенда</button>
+      </div>
+      <div id="atlas-toolbar" class="atlas-toolbar" role="group" aria-label="Вид карты" hidden>
+        <div id="atlas-layers" class="atlas-layers" role="group" aria-label="Слой карты">
+          <button id="landscape" type="button" aria-pressed="true">Ландшафт</button>
+          <button id="countries" type="button" aria-pressed="false">Страны</button>
+        </div>
+        <button id="map-grid" class="atlas-button tool" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.8 4.5v9L12 21l-7.8-4.5v-9L12 3Zm0 9v9m0-9L4.2 7.5M12 12l7.8-4.5"/></svg>
+          <span>Сетка</span>
+        </button>
+        <button id="map-terrain" class="atlas-button tool" type="button" aria-pressed="false" aria-label="Рельеф в 3D" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.8 17.5 6-9 3.4 4.1 3.3-6 5.7 10.9H2.8Zm10.6-7 2.1 1.5 1.9-1.1"/></svg>
+          <span>3D</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="atlas-workspace">
+      <section class="atlas-stage" aria-label="Атлас Shinobi Way">
+        <div id="map-viewport" class="map-viewport" role="region" aria-label="Интерактивная карта" aria-describedby="map-keys" tabindex="0" hidden>
+          <canvas id="map-2d" aria-hidden="true"></canvas>
+          <canvas id="map-3d" aria-hidden="true" hidden></canvas>
+          <div id="map-markers" class="map-markers" aria-label="Деревни и сооружения на карте"></div>
+        </div>
+        <p id="map-keys" class="sr-only">Перетаскивай карту для перемещения. Стрелки двигают карту, плюс и минус меняют масштаб, Enter выбирает клетку в центре.</p>
+        <div id="map-camera" class="map-camera" hidden>
+          <div class="atlas-layers" role="group" aria-label="Управление камерой">
+            <button id="camera-orbit" type="button" aria-pressed="true">Вращать</button>
+            <button id="camera-pan" type="button" aria-pressed="false">Двигать</button>
+          </div>
+          <p id="camera-hint"></p>
+        </div>
+        <div id="map-compass" class="map-compass" aria-label="Направление на север" role="img" hidden>
+          <span>С</span>
+          <svg viewBox="0 0 32 36" aria-hidden="true">
+            <circle cx="16" cy="18" r="11"/>
+            <path d="M3 18h26M16 2l5 16-5 16-5-16 5-16Z"/>
+            <path class="compass-north" d="M16 2v16h-5l5-16Z"/>
+          </svg>
+        </div>
+        <div id="map-furniture" class="map-furniture" hidden>
+          <div id="map-scale" class="map-scale" aria-label="Масштаб">
+            <span id="scale-label"></span>
+            <span id="scale-bar" class="scale-bar" aria-hidden="true"></span>
+          </div>
+          <button id="fit-map" class="atlas-button fit-map" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/></svg>
+            <span id="fit-label">Вся карта</span>
+          </button>
+        </div>
+        <div id="map-loading" class="map-loading">
+          <p id="map-loading-text" role="status">Загружаем карту…</p>
+          <button id="map-retry" class="atlas-button" type="button" hidden>Повторить</button>
+        </div>
+        <p id="map-message" class="map-message" role="status" hidden></p>
+      </section>
+
+      <aside id="atlas-sidebar" class="atlas-sidebar" aria-label="Сведения о карте" hidden>
+        <div id="map-building-tools" class="atlas-building-tools" hidden></div>
+        <section id="map-directory" class="map-directory" aria-labelledby="directory-title">
+          <h2 id="directory-title">Деревни</h2>
+          <ul id="directory-list" class="directory-list"></ul>
+          <details id="country-legend" class="country-legend" open hidden>
+            <summary>Территории</summary>
+            <ul id="country-list" class="country-list"></ul>
+          </details>
+        </section>
+        <section id="map-detail" class="map-detail" aria-labelledby="detail-title" hidden>
+          <div class="detail-heading">
+            <h2 id="detail-title" tabindex="-1"></h2>
+            <button id="detail-close" class="atlas-button close" type="button" aria-label="Закрыть карточку" title="Закрыть карточку">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <p id="detail-summary" class="detail-summary" hidden></p>
+          <div id="map-cell-building"></div>
+          <dl id="detail-facts" class="detail-facts"></dl>
+          <div id="detail-bonuses"></div>
+          <button id="enter-village" class="atlas-button primary" type="button" hidden>Войти в деревню</button>
+          <p id="detail-message" class="detail-message" role="status" hidden></p>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <dialog id="map-building-dialog" class="atlas-building-dialog" aria-labelledby="map-building-dialog-title"></dialog>
+  <dialog id="map-guide" class="atlas-guide" aria-labelledby="map-guide-title">
+    <header class="atlas-guide-header">
+      <h2 id="map-guide-title">Легенда карты</h2>
+      <button class="atlas-button atlas-guide-close" type="button" autofocus>Закрыть</button>
+    </header>
+    <div class="atlas-guide-content">
+      <p>«Ландшафт» показывает биомы и рельеф. В режиме «Страны» цвет обозначает территорию, а её название есть в списке «Территории». Выберите клетку, чтобы узнать её свойства.</p>
+      <p>На плане деревни резиденция Каге занимает центральную клетку. Другие значки обозначают сооружения, доступные вам на карте.</p>
+      <h3>Цвета ландшафта</h3>
+      <ul class="atlas-guide-swatches"></ul>
+    </div>
+  </dialog>
+</body>
+</html>

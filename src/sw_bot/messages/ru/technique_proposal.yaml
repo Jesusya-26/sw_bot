@@ -1,0 +1,33 @@
+technique_proposal.combat: Новая боевая техника
+technique_proposal.social: Новая социальная техника
+technique_proposal.basics: Основные параметры
+technique_proposal.mechanics: Чакра и скорость
+technique_proposal.access: Авторство и доступ
+technique_proposal.upkeep_override: Своя стоимость поддержания
+technique_proposal.intro: "Техника «{name}». Заполни карточку и проверь итоговые параметры перед подтверждением."
+technique_proposal.restriction_notice: Ограничения доступа проверяет суперадминистратор.
+technique_proposal.preview_action: Проверить карточку
+technique_proposal.preview_title: Предпросмотр техники
+technique_proposal.preview_footer: "Упоминаний в досье: {count}. Запись появится в справочнике после одобрения досье."
+technique_proposal.preview_required: Открой актуальный предпросмотр, чтобы подтвердить технику.
+technique_proposal.confirm: Подтвердить технику для досье
+technique_proposal.back_card: К карточке техники
+technique_proposal.back_match: К сопоставлению со справочником
+technique_proposal.browse: Показать список
+technique_proposal.dossier_owner: "{name} (персонаж из досье)"
+technique_proposal.assign_dossier_owner: Владелец — персонаж из досье
+technique_proposal.hidden_reference: Ссылка сейчас недоступна
+technique_proposal.requires_type: Сначала выбери подходящий тип боевой техники.
+technique_proposal.unavailable: Для этой записи редактор техники недоступен.
+technique_proposal.owner_choice: Выбери одного владельца техники.
+technique_proposal.owner_missing: Владелец техники появится после создания персонажа из досье.
+technique_proposal.character_denied: Выбранный владелец или автор техники недоступен.
+technique_proposal.publish_denied: Подтвердить ограничения доступа может только суперадминистратор.
+technique_proposal.duplicate: Техника с таким названием и ограничениями уже есть. Свяжи её с записью в справочнике.
+technique_proposal.edit: Редактировать новую технику
+technique_proposal.clan: Клановое ограничение
+technique_proposal.unique: Владелец уникальной техники
+technique_proposal.element: Требуемая стихия
+technique_proposal.control: Тип контроля чакры
+technique_proposal.author: Автор техники
+technique_proposal.review_pending: Для существующей социальной техники нужно проверить ограничения доступа в справочнике.

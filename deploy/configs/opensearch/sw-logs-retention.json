@@ -1,0 +1,11 @@
+{
+  "policy": {
+    "description": "Retain new Shinobi Way OTLP log indices for 30 days.",
+    "default_state": "active",
+    "states": [
+      {"name": "active", "actions": [], "transitions": [{"state_name": "expired", "conditions": {"min_index_age": "30d"}}]},
+      {"name": "expired", "actions": [{"delete": {}}], "transitions": []}
+    ],
+    "ism_template": [{"index_patterns": ["otel-logs-sw-*"], "priority": 150}]
+  }
+}

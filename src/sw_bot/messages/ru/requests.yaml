@@ -1,0 +1,454 @@
+inventory_effects.text_01: Количество
+inventory_effects.text_02: Слот
+inventory_effects.text_03: Состояние
+inventory_effects.text_04: Прочность
+inventory_effects.text_05: Развёрнуто
+inventory_effects.text_06: Отсек
+inventory_effects.compact_effect_blocks.text_01: |2-
+
+  Операций: {count}
+inventory_effects.compact_effect_blocks.text_02: нет
+inventory_effects._value.text_02: да
+inventory_effects.InventoryEffectPresenter._catalog.text_01: запись недоступна
+inventory_effects.InventoryEffectPresenter._placement.text_01: предмет недоступен
+inventory_effects.InventoryEffectPresenter._placement.text_02: Установлено в
+inventory_effects.InventoryEffectPresenter._placement.text_03: Запечатано в
+inventory_effects.InventoryEffectPresenter._placement.text_04: В
+inventory_effects.InventoryEffectPresenter._fields.text_01: 'Размещение: '
+inventory_effects.InventoryEffectPresenter._fields.text_02: 'Техника запечатывания: '
+inventory_effects.InventoryEffectPresenter.effect.text_01: Добавить
+inventory_effects.InventoryEffectPresenter.effect.text_02: Изменить
+inventory_effects.InventoryEffectPresenter.effect.text_03: Списать
+inventory_effects.InventoryEffectPresenter.effect.text_05: Снаряжение · {value}
+inventory_effects.InventoryEffectPresenter.effect.text_06: 'Предмет: '
+inventory_effects.InventoryEffectPresenter.snapshot.text_02: ' — списано'
+review_checks._category.text_01: Справочники
+review_checks._category.text_02: Личные печати и запечатанные техники
+review_checks._category.text_03: Слоты экипировки
+review_checks._category.text_04: Другие параметры досье
+review_checks.summarize_checks.text_01: 'Требует внимания: {value} пунктов.'
+review_checks.summarize_checks.text_02: Откройте «Что исправить», чтобы увидеть конкретные поля и предметы.
+review_checks._subject.text_01: 'Профиль · '
+review_checks._subject.text_02: Параметр
+review_checks._subject.text_03: Досье
+review_checks._subject.text_04: Запись
+review_checks.render_checks_page.text_01: Список проверок изменился. Откройте первую страницу заново.
+review_checks.render_checks_page.text_02: Пункты {value}–{value_2} из {value_3}.
+review_checks.render_checks_page.text_03: Проверки пройдены.
+review_checks.render_checks_page.text_04: Проверка заявки №{request_id}
+review_editor.editor_entries.text_01: Раздел не найден.
+review_editor.editor_entries.text_04: Бои
+review_editor.editor_entries.text_05: '{value} · вид не указан'
+review_editor.editor_entries.text_06: Запись {value}
+review_editor._group.text_01: Техника запечатывания снаряжения
+review_editor._group.text_02: Разрешённое содержимое печати
+review_editor._group.text_03: Вместимость печати
+review_editor._group.text_04: Основание и ограничения печати
+review_editor._group.text_05: Техника, создающая печать
+review_editor._group.text_06: Запечатанная техника
+review_editor._group.text_07: Места для механизмов
+review_editor._group.text_08: Модификации
+review_editor._group.text_09: Размещение
+review_editor._group.text_10: Название и количество
+review_editor._group.text_11: Свойства предмета
+review_editor._group.text_12: Чакра
+review_editor._group.text_13: Изучение
+review_editor._group.text_14: Описание техники
+review_editor._group.text_15: Поля записи
+review_groups._make_group.text_01: Справочные соответствия
+review_groups._make_group.text_02: Проверка данных
+review_groups._make_group.text_03: Запечатывающая техника
+review_groups.path_subject.text_01: Модификация
+form_batch_changes.text_05: |-
+  Добавить Аэродинамический сюрикен 5
+  Добавить Кунай 2 | хранилище
+  Удалить Кунай 2 | с собой
+  Количество Бинты 10 | с собой
+  Перенести Катана | с собой -> хранилище
+
+  Без указания места предметы добавляются «с собой». Доступные места: с собой, надето, хранилище. Для сложного или неоднозначного экземпляра используйте #ID, который бот укажет в замечании.
+form_batch_changes.text_06: |-
+  Добавить Нити чакры [E]
+  Изучать Огненный шар [C]
+  Прогресс Огненный шар [C] 2
+  Удалить Нити чакры [E]
+
+  «Добавить» означает уже известную технику; «Изучать» начинает изучение с нуля. «Прогресс» добавляет посты к имеющейся технике. Название и ранг должны совпадать с каталогом.
+form_batch_changes.text_07: |-
+  Добавить Бесшумный шаг
+  Удалить Бесшумный шаг
+
+  Указывайте полное название социальной техники из общего каталога. Команды добавления и удаления применяются к досье персонажа.
+form_batch_changes.text_08: |-
+  Ловкость +5
+  Ниндзюцу +1 | бонус
+  Ловкость -5 | временно
+  Райтон +1 | база
+
+  Обязательно укажите знак + или -. Без уточнения изменяется база. После | можно указать: база, бонус, временно. Используйте названия характеристик и контролей чакры.
+changes.intro: |-
+  Отправьте изменения одним сообщением — одна команда на строку, до 30 команд. Снаряжение, техники и статы можно менять вместе.
+
+  Снаряжение:
+  Добавить Аэродинамический сюрикен 5
+
+  Статы:
+  Ловкость +5
+  Ниндзюцу +1 | бонус
+
+  Все команды и примеры — в «Помощи». Другие изменения, включая анкету, классы и рё, доступны через «Заполнить по кнопкам». После предпросмотра заявка отправляется администратору. Пост можно приложить по желанию.
+form_batch_changes._input.text_02: Предпросмотр и отправка
+form_batch_changes._input.text_03: Убрать последнее изменение
+form_batch_changes._input.text_04: Заполнить по кнопкам
+form_batch_changes._input.text_06: |+
+  В черновике: {value} изм. Можно добавить ещё одним сообщением.
+
+form_batch_changes._input.text_07: Изменить досье
+form_batch_changes._input.text_08: |+
+  Одна команда на строку, до 30 команд и 12000 символов. Названия можно писать без учёта регистра.
+
+form_batch_changes._input.text_09: |2-
+
+
+  Отправьте весь пакет сообщением. Он будет показан перед добавлением в заявку.
+form_batch_changes._input.text_10: Выбрать раздел
+form_batch_changes._input.text_11: Отмена пакета
+form_batch_changes._input.text_12: 'Изменить досье · '
+form_batch_changes._help.text_01: |+
+  Можно смешивать разделы в одном сообщении. Заголовок действует до следующего заголовка. Названия берутся из общего каталога; регистр не важен. До 30 команд, до 12000 символов. Пустые строки и заголовки не считаются командами.
+
+form_batch_changes._help.text_02: |2-
+
+
+  Снаряжение с количеством, статы со знаком и боевые техники с рангом можно указывать без заголовков. Для техники без ранга укажите раздел. При ошибке исправьте и отправьте сообщение целиком.
+form_batch_changes._help.text_03: Назад к вводу
+form_batch_changes._help.text_04: Помощь · изменения досье
+form_batch_changes._issues.text_01: Страница замечаний устарела. Отправьте команды заново.
+form_batch_changes._issues.text_02: Изменения не добавлены. Исправьте замечания и отправьте все команды заново одним
+  сообщением.
+form_batch_changes._issues.text_03: Строка {line_number}
+form_batch_changes._issues.text_04: Сообщение
+form_batch_changes._issues.text_05: ← Замечания
+form_batch_changes._issues.text_06: Замечания →
+form_batch_changes._issues.text_08: Исправить команды
+form_batch_changes._issues.text_09: Не добавлять
+form_batch_changes._issues.text_10: Проверка команд · {value}/{pages}
+form_batch_changes._issues.text_11: Проверка команд
+form_batch_changes._compile.text_01: |+
+  Данные изменились. Проверьте обновлённые изменения ещё раз.
+
+form_batch_changes._compile.text_02: |+
+  Команд: {line_count}. Изменений: {value}.
+
+form_batch_changes._compile.text_03: |2-
+
+
+  Изменения будут добавлены к черновику заявки. До одобрения данные персонажа не изменятся.
+form_batch_changes._compile.text_04: Добавить в заявку
+form_batch_changes._compile.text_08: Предпросмотр изменений
+form_batch_changes.choose_batch.text_01: Предпросмотр устарел. Отправьте команды заново.
+form_batch_changes.choose_batch.text_02: Форма устарела. Откройте «Изменить досье» заново.
+form_changes.change_category_menu.text_06: Классы и стихии
+form_changes.change_category_menu.text_07: Особенности
+form_changes.change_category_menu.text_08: Рё и репутация
+form_changes.change_category_menu.text_10: Ранг, клан и статус
+form_changes.change_category_menu.text_11: Продолжить заявку · {value} изм.
+form_changes.change_category_menu.text_12: Выберите, что изменить. Изменения применяются после проверки администратором.
+  Пост можно приложить по желанию.
+form_changes.choose_change_kind.text_03: Рё
+form_changes.choose_change_kind.text_05: Выберите раздел.
+form_changes.choose_change_kind.text_06: Назад к категориям
+form_changes.handle_export_callback.text_01: Экспорт досье
+form_changes.handle_export_callback.text_02: Выберите формат. PDF сохраняет оформление, DOCX подходит для редактирования, TXT содержит только текст.
+form_changes.handle_export_callback.text_04: В файле сохранена актуальная версия досье персонажа. Скачайте его, чтобы открыть отдельно.
+form_effects.text_01: 'Отправьте число со знаком: + для увеличения, − для уменьшения.'
+form_effects.text_03: Отправьте целое число постов изучения.
+form_effects.text_04: Отправьте начальное количество постов изучения. «—» — если оно неизвестно.
+form_effects.effect_menu.text_01: Ввести сообщением
+form_effects.effect_menu.text_04: |
+  Добавленные изменения:
+form_effects.effect_menu.text_05: Изменений пока нет. Выберите раздел досье.
+form_effects.effect_menu.text_06: Изменения досье
+form_effects.effect_question.text_01: Что изменить?
+form_effects.effect_question.text_03: Прогресс изучения
+form_effects.effect_question.text_04: Убрать технику
+form_effects.effect_question.text_06: ' · получение {value}'
+form_effects.effect_question.select_value: Выберите значение для поля «{field}».
+form_effects.effect_question.text_07: Выберите имеющуюся запись персонажа.
+form_effects.effect_question.text_08: Подходящих записей у персонажа нет. Отмените ввод, чтобы выбрать другой вид
+  изменения.
+form_effects.effect_question.text_09: Введите и отправьте новое значение.
+form_effects._choice_effect_kind.text_02: |2-
+
+
+  Отправьте основание изменений сообщением.
+form_effects._message_adjust_reason.text_01: Пост необязателен. Можно отправить заявку без поста, выбрать принятый
+  или приложить ссылку.
+form_effects._message_adjust_reason.text_02: Без поста
+form_effects._message_adjust_reason.text_03: Принятый пост
+form_effects._message_adjust_reason.text_04: Приложить ссылку
+form_effects._message_adjust_reason.text_05: Основание изменений
+form_effects._change_confirmation.text_01: |+
+  Проверьте изменения и отправьте заявку на рассмотрение.
+
+form_effects._change_confirmation.text_02: |2
+
+
+  Основание:
+form_effects._change_confirmation.text_03: "\n\nПост: "
+form_effects._change_confirmation.text_04: Отправить заявку
+form_effects._change_confirmation.text_05: Отправка изменений
+form_effects.choose_change_basis.text_01: Пост
+form_effects.choose_change_basis.text_02: Отправьте ссылку на пост.
+form_effects.choose_change_basis.text_05: Выберите принятый пост.
+form_effects.choose_change_basis.text_06: Принятых постов пока нет. Можно отправить заявку без поста.
+form_effects.choose_change_basis.text_07: Пост персонажа
+form_effects.handle_effect_callback.text_01: Изменения недоступны
+form_effects.handle_effect_callback.text_02: Для нового персонажа исправьте первоначальные значения через «Исправить
+  поля». Изменения доступны после создания персонажа.
+form_effects.handle_effect_callback.text_03: К рассмотрению
+form_posts.show_posts.text_01: Добавить пост
+form_posts.show_posts.text_06: Посты персонажа
+form_posts.show_posts.text_07: Выберите принятый пост, чтобы посмотреть связанные изменения. Посты на проверке доступны
+  в заявках.
+form_posts.show_posts.text_08: Принятых постов пока нет. Добавьте пост или откройте заявки на проверке.
+form_posts.handle_post_callback.text_01: Предложить изменения досье
+form_posts.handle_post_callback.text_02: Заявка №{request_id} · {value}
+form_posts.handle_post_callback.text_03: К постам
+form_posts.handle_post_callback.text_05: Связанные заявки приведены ниже.
+form_posts.handle_post_callback.text_06: Связанных заявок на изменения пока нет.
+form_review.review_card.text_01: Рассмотрение заявки №{request_id}
+form_review._review_content.text_01: 'Пост: {value}'
+form_review._review_content.text_08: |2
+
+
+  Предложенные изменения:
+form_review._review_content.text_09: |2
+
+
+  Итоговые изменения:
+form_review._review_content.text_11: |2-
+
+
+  Статус заявки: {value}.
+form_review._review_content.text_12: |2
+
+
+  Одобрение пока недоступно:
+form_review._review_content.text_13: |2-
+
+
+  Проверьте результат и выберите решение.
+form_review._review_controls.text_01: Отклонить
+form_review._review_controls.text_02: Изменить итог
+form_review._review_controls.text_03: Анкета и происхождение
+form_review._review_controls.text_04: Досье по разделам
+form_review._review_controls.text_05: Исходник
+form_review._review_controls.text_08: Добавить / удалить запись
+form_review._review_controls.text_09: Возможности и наполнение предметов
+form_review._review_controls.text_10: Одобрить показанный результат
+form_review._review_controls.text_11: Что исправить
+form_review._review_controls.text_12: Заявка
+form_review._review_controls.text_14: К очереди
+form_review.review_entries.text_02: 'Удалить: {title}'
+form_review.review_entries.text_03: 'Записей: {value}. Добавьте недостающую или удалите ошибочную.'
+form_review.review_entries.text_04: Записей пока нет. Нажмите «Добавить запись», чтобы заполнить раздел.
+form_review.review_fields.text_02: Выберите поле для исправления.
+form_review.review_fields.text_03: Поля заявки №{request_id}
+form_review.fix_review_issue.text_01: Список проверок изменился. Откройте «Что исправить» заново.
+form_review.fix_review_issue.text_03: Справочная проверка изменилась. Откройте «Что исправить» заново.
+form_review.review_extensions.text_01: Это действие доступно для первоначального досье.
+form_review._review_extension_items.text_01: Предметов пока нет
+form_review._review_extension_items.text_02: Сначала добавьте предмет через «Добавить / удалить запись», затем откройте
+  его возможности.
+form_review._review_extension_items.text_06: Выберите предмет для настройки возможностей и наполнения.
+form_review._review_extension_items.text_07: Предметы досье
+form_review._choice_review_extension_item.text_02: Выберите возможность или наполнение. Параметры заполняются через
+  «Исправить поля».
+form_review._choice_review_extension.text_01: Форма устарела. Откройте возможности предмета заново.
+form_review._choice_review_field.text_01: Исправление поля
+form_review._choice_review_field.text_02: Отправьте исправленное значение. «—» очищает необязательное поле.
+form_review._choice_review_collection.text_01: Предмет {value}
+form_review._choice_review_collection.text_02: Выберите предмет для изменения модификаций.
+form_review._choice_review_collection.text_03: Предметов пока нет. Сначала добавьте предмет в разделе «Инвентарь».
+form_review._choice_review_entry.text_02: Введите название записи. Затем заполните параметры через «Исправить
+  поля». Неизвестные значения останутся неуказанными.
+form_review._message_review_stat.text_01: 'Введите три значения: база; бонус; временно. Для неуказанного используйте
+  «—».'
+form_review._field_error.text_01: Введите
+form_review._field_error.text_02: Укажите
+form_review._field_error.text_03: Поле
+form_review._field_error.text_04: Значение не подходит для выбранного поля. Проверьте формат и допустимые варианты.
+form_review._message_reject_reason.text_01: Рассмотрение изменилось. Откройте заявку заново.
+form_review._message_reject_reason.text_02: Заявка №{request_id} отклонена
+form_review._message_reject_reason.text_03: 'Причина: {text}'
+form_review.handle_review_callback.text_01: Характеристика изменилась. Откройте запись заново.
+form_review.handle_review_callback.text_02: Выбор характеристики
+form_review.handle_review_callback.text_03: Заявка №{request_id} одобрена
+form_review.handle_review_callback.text_04: Решение сохранено. Заявку можно открыть через меню заявок.
+form_review.handle_review_callback.text_06: Отклонение заявки №{request_id}
+form_review.handle_review_callback.text_07: Укажите причину отклонения. Автор заявки увидит её вместе с решением.
+form_review.handle_review_callback.text_10: Записи досье
+queue_filters.text_01: Тип заявки
+queue_filters.text_04: Миссия
+queue_filters._show_filters.text_01: Сбросить фильтры
+queue_filters._show_filters.text_03: Фильтры заявок
+queue_filters._show_filters.text_04: Выберите дополнительный фильтр.
+queue_filters.handle_queue_callback.text_01: Неизвестный фильтр.
+queue_filters.handle_queue_callback.text_02: Фильтр недоступен. Откройте список заново.
+queue_filters.handle_queue_callback.text_05: К фильтрам
+queue_filters.handle_queue_callback.text_07: Доступных значений нет.
+request_dossier._import_snapshot.text_01: В этой заявке нет сохранённого досье импорта.
+request_dossier._load_dossier.text_01: Отправленное досье
+request_dossier._load_dossier.text_03: 'Статус заявки: {value}.'
+request_dossier._load_dossier.text_04: Рассмотренное досье
+request_dossier._load_dossier.text_06: ' Сохранённой версии рассмотрения нет. Показано отправленное досье.'
+request_dossier._section_text.text_01: Прочее
+request_dossier._section_text.text_02: Нераспознанных фрагментов нет.
+request_dossier.handle_request_dossier_callback.text_01: Черновик недоступен. Откройте загрузку досье заново.
+request_dossier.handle_request_dossier_callback.text_02: Черновик досье
+request_dossier.handle_request_dossier_callback.text_04: '{title} · Заявка №{request_id}'
+request_dossier.handle_request_dossier_callback.text_09: Выберите раздел сохранённого досье.
+request_recipients.recipient_label.text_01: Администратор
+request_recipients.recipient_label.text_02: ' (без @username)'
+request_recipients.show_recipient_picker.text_01: Выберите, кому отправить уведомление. Доступ к заявке останется
+  по прежним правам.
+request_recipients.show_recipient_picker.text_02: суперадминистратор
+request_recipients.show_recipient_picker.text_03: администратор деревни
+request_recipients.show_recipient_picker.text_04: Доступных получателей пока нет. Можно оставить отправку по умолчанию.
+request_recipients.show_recipient_picker.text_07: Указать @username
+request_recipients.show_recipient_picker.text_08: 'По умолчанию: админы деревни'
+request_recipients.show_recipient_picker.text_09: Сохранить выбор
+request_recipients._return_to_confirmation.text_01: Выберите хотя бы одного доступного администратора или верните
+  отправку по умолчанию.
+request_recipients.choose_recipients.text_02: Отправьте @username через пробел или запятую. Можно выбрать только
+  администраторов из показанного списка.
+request_recipients.choose_recipients.text_04: Этот администратор больше недоступен. Откройте выбор заново.
+request_recipients.message_recipient_names.text_01: Укажите @username из списка администраторов вашей деревни и
+  суперадминистраторов.
+review_batches.show_issue_groups.text_02: |-
+  Замечаний: {value} · групп: {value_2}.
+
+  Откройте группу. Одинаковые поля можно исправить вместе: выбрать записи, задать значение и подтвердить результат.
+review_batches.show_issue_groups.text_04: Что исправить · заявка №{request_id}
+review_batches.open_issue_group.text_01: Исправить вместе · {value}
+review_batches.open_issue_group.text_02: К группам замечаний
+review_batches._selection.text_01: Для этой группы используйте отдельные исправления.
+review_batches._selection.text_04: Выбрать все
+review_batches._selection.text_05: Сбросить выбор
+review_batches._selection.text_06: Задать значение
+review_batches._selection.text_07: |-
+  Поле: {title}. Выбрано: {value} из {value_2}.
+  Выберите только записи с одинаковым исправлением.
+review_batches._selection.text_08: Пакетное исправление
+review_batches.choose_batch_selection.text_01: Запись больше не входит в эту группу.
+review_batches.choose_batch_selection.text_02: Сначала выберите хотя бы одну запись.
+review_batches.choose_batch_selection.text_03: |-
+  Поле: {title}. Записей: {value}.
+  Задайте одно значение для выбранных записей.
+review_batches.choose_batch_selection.text_04: 'Напишите технику, которой запечатано содержимое выбранных предметов,
+  и её ранг: Название [B]. Талант разрешает необычный носитель, но не заменяет запечатывающую технику. Бот проверит
+  название по справочникам заявки.'
+review_batches.choose_batch_selection.text_05: Общее значение
+review_batches.choose_batch_selection.text_07: ' Введите и отправьте новое значение.'
+review_batches._selected.text_01: Выбор записей устарел. Откройте группу заново.
+review_batches._confirmation.text_01: 'Поле: {title}. Записей: {value}.'
+review_batches._confirmation.text_02: Изменится только черновик рассмотрения.
+review_batches._confirmation.text_03: Будет указана реальная запечатывающая техника. Основание в таланте и свойства
+  носителей не изменятся.
+review_batches._confirmation.text_04: Применить к {value}
+review_batches._confirmation.text_05: Изменить выбор
+review_batches._confirmation.text_06: Предыдущие изменения
+review_batches._confirmation.text_07: Следующие изменения
+review_batches._confirmation.text_08: Подтверждение исправления
+review_batches._require_page.text_01: Страница изменилась. Откройте список заново.
+review_editing._page.text_01: Список изменился. Откройте раздел заново.
+review_editing.show_editor.text_02: Выберите раздел. Проблемные записи показаны первыми.
+review_editing.show_editor.text_03: К разделам
+review_editing.show_editor.text_04: Выберите запись.
+review_editing.show_editor.text_05: В этом разделе записей пока нет.
+review_editing.show_editor.text_06: Запись не найдена. Откройте раздел заново.
+review_editing.show_editor.text_07: Выберите поле или группу параметров. ⚠ — требуется для одобрения.
+review_editing._entry_menu.text_01: Группа полей изменилась. Откройте запись заново.
+review_editing._entry_menu.text_02: К записи
+review_editing._entry_menu.text_03: К записям раздела
+review_editing._modification_menu.text_02: Модификация не найдена. Откройте запись заново.
+review_editing._modification_menu.text_03: К модификациям
+review_editing.choose_editor.text_01: Поле изменилось. Откройте запись заново.
+review_editing.edit_field.text_03: |-
+  Поле: {label}.
+  Отправьте исправленное значение. «—» очищает необязательное поле.
+review_editing.edit_field.text_04: Не указано
+review_editing.edit_stat.text_03: Временно
+review_editing.edit_stat.text_04: |2-
+
+
+  Отправьте три значения через «;»: база; бонус; временно.
+  Например: 60; +2; —. Символ «—» очищает компонент, оставляя его неуказанным.
+review_editing.edit_stat.text_05: Изменить характеристику
+review_editing.offer_missing_extension.text_01: 'В досье указан эффект предмета, но его параметры ещё не заполнены.
+  Добавьте нужный блок и уточните его через «Исправить поля». Это свойство конкретного экземпляра: создавать ещё
+  один предмет в каталоге не нужно. Для хранения запечатанного снаряжения нужна соответствующая техника.'
+review_editing._start_sealing_operation.text_02: 'Напишите технику, которой запечатано содержимое, и её ранг: Название
+  [B]. Талант разрешает необычный носитель, но не заменяет запечатывающую технику.'
+review_editing.offer_technique_conflict.text_01: |-
+  В предмете одновременно указаны два несовместимых эффекта.
+
+  Ремесленная техника — постоянный эффект, половина силы оригинала.
+  Запечатанная техника — одно применение.
+
+  Выберите, что действительно находится в предмете. Перед сохранением бот покажет изменение.
+review_editing.offer_technique_conflict.text_02: Оставить ремесленную технику
+review_editing.offer_technique_conflict.text_03: Оставить запечатанную технику
+review_editing.choose_item_resolution.text_01: 'Эта форма устарела. Укажите запечатывающую технику: талант не заменяет
+  её.'
+review_editing.choose_item_resolution.text_02: 'Запечатывающая техника: {name} [{rank}]. Талант и параметры носителя
+  сохраняются. Справочную запись нужно подтвердить отдельно.'
+review_editing.choose_item_resolution.text_03: Останется постоянная ремесленная техника с половиной силы. Запечатанная
+  техника и её дублирующая запись будут удалены из черновика.
+review_editing.choose_item_resolution.text_04: Останется одноразовая запечатанная техника. Ремесленные эффекты будут
+  удалены из черновика.
+review_editing.choose_item_resolution.text_05: Выберите основание или эффект заново.
+review_editing.choose_item_resolution.text_06: Исправление сохранено
+review_editing.choose_item_resolution.text_07: Изменён черновик рассмотрения. Проверьте оставшиеся замечания.
+review_editing.choose_item_resolution.text_10: |2-
+
+
+  Исходный документ сохраняется. При необходимости отдельно исправьте название предмета.
+review_editing.choose_item_resolution.text_11: Подтвердить исправление
+changes.summary.title: Черновик изменений
+changes.summary.character: 'Персонаж · {name}'
+changes.summary.reason_prompt: Кратко опишите причину изменений. Администратор увидит её вместе с заявкой.
+changes.summary.reason: 'Причина · {reason}'
+changes.summary.edit_reason: Изменить причину
+changes.summary.more: Добавить ещё текстом
+changes.summary.remove: Убрать правку
+changes.summary.remove_prompt: Выберите правку, которую хотите убрать из черновика.
+changes.summary.attach: Приложить пост
+changes.summary.detach: Убрать пост
+changes.summary.basis_prompt: Выберите принятый пост или пришлите ссылку.
+changes.summary.post: 'Пост · {url}'
+changes.summary.back: К сводке изменений
+changes.summary.refreshed: Досье изменилось. Проверьте обновлённую сводку перед отправкой.
+changes.summary.retry_existing: У персонажа уже есть черновик. Отправьте его или удалите, затем вернитесь к заявке.
+changes.summary.retry: Исправить и отправить снова
+changes.target.title: Импортировать целевое досье
+changes.target.prompt: |-
+  Пришлите желаемое досье текстом или файлом TXT, DOCX, PDF с текстовым слоем (до 10 МиБ).
+  Можно скачать текущие данные, внести нужные изменения и прислать файл обратно.
+  Разделы, которых нет в источнике, остаются без правок. Бот покажет разницу перед отправкой.
+changes.target.template: Скачать шаблон из текущего досье
+changes.target.template_caption: Измените нужные значения и пришлите этот файл обратно.
+changes.target.replace: Заменить целевое досье
+changes.target.resume: Продолжить импорт правок
+changes.target.same: Целевое досье совпадает с текущим по переданным данным.
+changes.target.review_stale: Досье изменилось после отправки. Попросите игрока пересчитать изменения и отправить новую заявку.
+navigation.main.more: Ещё
+navigation.main.more_hint: Здесь можно открыть справку по игре или посмотреть возможности SHINOBIPASS.
+navigation.main.more_requests_hint: Здесь можно проверить свои заявки, открыть справку по игре или посмотреть возможности SHINOBIPASS.
+navigation.character.sections_hint: Выберите раздел досье, чтобы посмотреть данные персонажа.
+navigation.character.more_hint: Откройте игровые посты или галерею, скачайте досье в PDF либо выберите другой формат.
+navigation.character.pdf: Скачать PDF
+queue.next_request: Следующая заявка
+changes.profile.more: Изменить ещё поле
+missions.my_pending_join: Моя заявка на участие · На рассмотрении

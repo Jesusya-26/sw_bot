@@ -1,0 +1,46 @@
+storage:
+  endpoint: minio:9000
+  bucket: shinobi-dossiers
+  access_key: "!env(MINIO_ACCESS_KEY)"
+  secret_key: "!env(MINIO_SECRET_KEY)"
+  secure: false
+  region: us-east-1
+  prefix: documents
+api:
+  uvicorn:
+    host: 0.0.0.0
+    port: 8080
+    reload: false
+    forwarded_allow_ips:
+      - 127.0.0.1
+  debug: false
+  cors:
+    allow_origins: []
+    allow_methods: []
+    allow_headers: []
+    allow_credentials: false
+db:
+  master:
+    host: database
+    port: 5432
+    database: "!env(DB_NAME)"
+    user: "!env(DB_USER)"
+    password: "!env(DB_PASSWORD)"
+    pool_size: 2
+observability:
+  logging:
+    root_logger_level: INFO
+    stderr_level: INFO
+    stderr_format: json
+    files:
+      - filename: /app/logs/api.jsonl
+        level: INFO
+    exporter:
+      endpoint: http://otel:4317
+      level: INFO
+      tls_insecure: true
+  prometheus:
+    host: 0.0.0.0
+    port: 9090
+  jaeger:
+    endpoint: http://otel:4318/v1/traces

@@ -1,0 +1,593 @@
+display_names.text_01: ЧП
+display_names.text_02: КО
+display_names.text_03: ОП
+display_names.text_04: НИН
+display_names.text_05: ТАЙ
+display_names.text_06: ГЕН
+display_names.text_07: КЕН
+display_values.text_01: Оружие
+display_values.text_02: Боеприпасы
+display_values.text_03: Доспехи
+display_values.text_04: Одежда
+display_values.text_05: Медицина
+display_values.text_06: Инструменты
+display_values.text_07: Контейнер
+display_values.text_08: Свиток
+display_values.text_09: Фуиндзюцу
+display_values.text_10: Взрывная печать
+display_values.text_11: Обычное хранение
+display_values.text_12: Запечатывание
+display_values.text_13: Единицы веса
+display_values.text_14: Места боеприпасов
+display_values.text_15: Обычная чакра
+display_values.text_16: Инь
+display_values.text_17: Ян
+display_values.text_18: Базовая стихия
+display_values.text_19: Улучшенный геном
+display_values.text_20: Талант
+display_values.text_21: Навык
+display_values.text_22: Контроль чакры
+display_values.text_23: База
+display_values.text_24: Бонус
+display_values.text_25: Временное
+display_values.text_26: Корпус
+display_values.text_27: Голова
+display_values.text_28: Конечность
+display_values.text_29: Подвижность
+display_values.text_30: Улучшение подвижности
+display_values.text_31: Механизм
+display_values.text_32: Чакроядро
+display_values.text_33: Дополнительная конечность
+display_values.text_34: Любое
+display_values.text_35: Маленький
+display_values.text_36: Средний
+display_values.text_37: Большой
+display_values.text_38: Клан
+display_values.text_39: Семья
+display_values.text_40: Культ
+display_values.text_41: Сообщество
+display_values.text_42: Лидер
+display_values.text_43: Участник
+display_values.text_44: Капитан
+display_values.text_45: Наставник
+display_values.text_46: Ученик
+display_values.text_47: Неактивен
+display_values.text_48: Запланировано
+display_values.text_49: В процессе
+display_values.text_50: Завершено
+display_values.text_51: Провалено
+display_values.text_52: Строится
+display_values.text_53: Закрыто
+display_values.text_54: Успех
+display_values.text_55: Неудача
+display_values.text_56: Смешанный результат
+display_values.text_57: Неизвестно
+display_values.text_58: Победа
+display_values.text_59: Поражение
+display_values.text_60: Ничья
+display_values.text_61: Расформирована
+display_values.text_62: Дерево
+display_values.text_64: Сталь
+display_values.text_65: Железо
+display_values.text_66: Металл
+display_values.text_67: Чакропроводящий металл
+display_values.text_73: Крупный
+display_values.text_75: Без клана
+display_values.text_76: Хранится внутри
+display_values.text_77: Установлено
+display_values.text_78: Запечатано
+dossier_pages.category_navigation.text_01: ← Предыдущий раздел
+dossier_pages.category_navigation.text_02: Следующий раздел →
+dossier_pages.dossier_page.text_01: Назад
+dossier_pages.dossier_page.text_02: Далее
+dossier_view.text_01: Основная информация
+dossier_view.text_02: Кошелёк и инвентарь
+dossier_view.text_03: Боевые техники
+dossier_view.text_04: Социальные техники
+dossier_view.text_05: Статы
+dossier_view.text_06: Статистика
+dossier_view.text_07: Особенности
+dossier_view._text.text_01: не указано
+dossier_view._names.text_01: ' (снят)'
+dossier_view._overview.text_01: Имя
+dossier_view._overview.text_02: Деревня
+dossier_view._overview.text_03: Ранг
+dossier_view._overview.text_04: Возраст
+dossier_view._overview.text_05: Рост, см
+dossier_view._overview.text_06: Вес, кг
+dossier_view._overview.text_08: Анкета
+dossier_view._overview.text_09: Заметки
+dossier_view._overview.text_10: 'Пост о происхождении:'
+dossier_view._overview.text_11: 'Класс: {value}'
+dossier_view._overview.text_12: 'Стихии: {value}'
+dossier_view._overview.text_13: 'Улучшенный геном: {value}'
+dossier_view._features.text_01: ' (не действует)'
+dossier_view._features.text_02: Уникальные таланты
+dossier_view._features.text_03: Травмы
+dossier_view._features.text_04: Клановые особенности
+dossier_view._features.text_05: Другие особенности
+dossier_view._techniques.text_01: 'Изучается: {value} поста'
+dossier_view._techniques.text_02: Изучается
+dossier_view._combat_details.text_01: 'Вид: {value}'
+dossier_view._combat_details.text_02: 'Описание: {value}'
+dossier_view._combat_details.text_03: 'Контроль чакры: {control}'
+dossier_view._combat_details.text_04: 'Затраты чакры: активация — {value}; поддержание — {value_2}'
+dossier_view._combat_details.text_05: 'Скорость: {value}'
+dossier_view._combat_details.text_06: 'Справочник: найдена'
+dossier_view._combat_details.text_07: В справочнике не найдена.
+dossier_view._combat_details.text_08: Найдено несколько вариантов в справочнике; требуется сопоставление.
+dossier_view._stats.text_01: Таланты
+dossier_view._stats.text_02: Навыки
+dossier_view._stats.text_04: Другие характеристики
+dossier_view._stats.text_05: 'В скобках: постоянный бонус; временное изменение и снаряжение подписаны.'
+dossier_view._stat_line.text_01: Характеристика
+dossier_view._stat_line.text_02: временно {shown}
+dossier_view._stat_line.text_03: снаряжение {shown}
+dossier_view._item_notes.text_01: 'Автор: {author}'
+dossier_view._poison_note.text_01: 'Яд: тип не указан'
+dossier_view._inventory.append.text_01: '{indent}Запечатано в «{value}»'
+dossier_view._inventory.text_01: С собой
+dossier_view._inventory.text_02: Надето
+dossier_view._inventory.text_03: В хранилище
+dossier_view._inventory.text_04: Расположение не указано
+dossier_view._equipment.text_01: 'Кошелёк: {value} рё'
+dossier_view._statistics.text_01: 'Репутация:'
+dossier_view._statistics.text_02: 'Репутация: не указана'
+dossier_view._statistics.text_03: не указана
+dossier_view._statistics.text_04: 'Команда: {team_text}'
+dossier_view._statistics.text_05: победы
+dossier_view._statistics.text_06: поражения
+dossier_view._statistics.text_07: ничьи
+dossier_view._statistics.text_08: 'Бои: '
+dossier_view._statistics.text_09: 'Миссии:'
+dossier_view._statistics.text_10: '• {value}: выполнено {value_2} | провалено {value_3}'
+dossier_view.render_dossier_category.text_01: Данных пока нет.
+inventory_display.text_01: (?:(?P<kind>запечатанной|ремесленной)\s+)?техникой\s*«(?P<name>[^»]+)»
+inventory_display._technique_attribution.text_01: 'Автор: {author}'
+inventory_display._technique_attribution.text_02: Автор
+inventory_display._technique_attribution.text_03: Автор запечатывания
+inventory_display.inventory_author.text_01: '{value} (Нин = {value_2})'
+inventory_display.inventory_techniques.text_01: 'Владелец техники: {owner}'
+inventory_display.inventory_techniques.text_02: 'Владелец техники: {owner}'
+inventory_display.inventory_techniques.text_03: 'Владелец техники: {owner}'
+inventory_display.inventory_technique_contents.text_01: ремесленная, постоянно, ½ силы
+inventory_display.inventory_technique_contents.text_02: создание хранилища
+inventory_display.inventory_technique_contents.text_03: число применений не указано
+inventory_display.inventory_technique_contents.text_04: одно применение
+inventory_display.inventory_technique_contents.text_05: 'осталось применений: {remaining}'
+inventory_display.inventory_technique_contents.text_06: запечатанная, {uses}
+inventory_display.inventory_technique_contents.text_07: '    Техника запечатывания: {value}'
+inventory_display.inventory_usage_text.text_01: вес
+inventory_display.inventory_usage_text.text_02: запечатывание
+inventory_display.inventory_usage_text.text_03: боеприпасы
+inventory_display.inventory_usage_text.text_04: запечатанные боеприпасы
+inventory_display.inventory_usage_text.text_05: слоты
+inventory_display.inventory_usage_text.text_07: персонажи
+inventory_display.inventory_usage_text.text_08: ' (отсек {compartment_index})'
+inventory_display.sealed_technique_usage_text.text_01: ' (отсек {compartment_index})'
+inventory_display.load_fraction.text_01: ', часть неизвестна'
+inventory_display.inventory_carried_heading.text_01: С собой (
+inventory_display.inventory_burden_text.text_01: скорость вдвое ниже
+inventory_display.inventory_burden_text.text_02: движение невозможно
+inventory_display.inventory_burden_text.text_03: 'Перегруз: {consequence}'
+presentation.text_01: Профиль
+presentation.text_02: Характеристики
+presentation.text_03: Развитие
+presentation.text_05: Репутация
+presentation.text_06: Техники
+presentation.text_07: Инвентарь
+presentation.text_08: Кошелёк
+presentation.text_10: На рассмотрении
+presentation.text_11: Одобрена
+presentation.text_12: Отклонена
+presentation.text_13: Отменена
+presentation.text_14: Активен
+presentation.text_15: Погиб
+presentation.text_16: В архиве
+presentation.text_17: Изучена
+presentation.text_19: Запечатана
+presentation.text_23: Новое
+presentation.text_24: Хорошее
+presentation.text_25: Изношено
+presentation.text_26: Повреждено
+presentation.text_27: Сломано
+presentation.text_28: Боевая
+presentation.text_29: Социальная
+presentation.text_30: Атакующая
+presentation.text_31: Защитная
+presentation.text_32: Вспомогательная
+presentation.text_33: Особая
+presentation.text_34: Тактическая
+presentation.text_35: Гибкая
+presentation.text_36: Уникальный талант
+presentation.text_37: Травма
+presentation.text_38: Печать
+presentation.text_39: Проклятие
+presentation.text_40: Благословение
+presentation.text_41: Титул
+presentation.text_42: Другое
+presentation.text_43: Техника
+presentation.text_44: Яд
+presentation.text_45: Зачарование
+presentation.text_46: Ремесло
+presentation.text_47: Повреждение
+presentation.text_49: Конохагакуре
+presentation.text_50: Сунагакуре
+presentation.text_51: Шигакуре
+presentation.text_52: Киригакуре
+presentation.text_53: Ивагакуре
+presentation.text_54: Кумогакуре
+presentation.text_55: Без деревни
+presentation.text_56: Ученик академии
+presentation.text_57: Генин
+presentation.text_58: Чунин
+presentation.text_59: Джонин
+presentation.text_60: Каге
+presentation.text_61: Одиночный пост
+presentation.text_62: Совместный пост
+presentation.text_65: Лист бумаги
+presentation.text_66: Средний свиток
+presentation.text_67: Большой свиток
+presentation.text_68: Владелец досье
+presentation.text_69: Ограниченная
+presentation.text_70: Без ограничения
+presentation.text_71: Медицинская
+presentation.text_72: Сенсорная
+presentation.text_73: Досье и профиль
+presentation.text_74: Подтверждение анкеты и происхождения
+presentation.text_75: Игровой пост
+presentation.text_76: Изменения персонажа
+presentation.text_84: Статус
+presentation.text_86: Пост о происхождении
+presentation.main_keyboard.text_01: Мой персонаж
+presentation.main_keyboard.text_02: Моя деревня
+presentation.main_keyboard.text_03: Мои заявки
+presentation.main_keyboard.text_04: Помощь
+presentation.main_keyboard.text_05: Администрирование
+presentation._stats.text_05: 'Итого: {value}'
+presentation._development.text_01: Классы
+presentation._development.text_02: Стихии
+presentation._features.text_02: '  Тип: {value}'
+presentation._techniques.text_01: '  Состояние: {value}'
+presentation._techniques.text_02: '  Постов изучения: {value}'
+presentation._techniques.text_04: '  Вид: {classification}'
+presentation._techniques.text_05: '  Скорость: {value}'
+presentation._techniques.text_06: '  Контроль чакры: {chakra_control_name}'
+presentation._modification_properties.text_01: Место установки
+presentation._modification_properties.text_02: Скорость атаки
+presentation._modification_properties.text_03: Примечания
+presentation._modification_properties.text_04: Вид яда
+presentation._modification_properties.text_06: Класс оружия
+presentation._modification_properties.text_07: Очки прочности
+presentation._modification_properties.text_09: Занимаемые слоты
+presentation._modification_properties.text_10: Продолжительность действия
+presentation._modification_properties.text_11: Сила действия
+presentation._modification_properties.text_12: Постоянное действие
+presentation._modification_properties.text_13: Множитель силы
+presentation._inventory_extensions.text_02: 'Отсек: {value}'
+presentation._inventory_extensions.text_03: 'Места для механизмов: {value}/{capacity}'
+presentation._inventory_extensions.text_04: 'Места для механизмов: {capacity}'
+presentation._inventory_extensions.text_08: 'Место установки: {part}'
+presentation._inventory_extensions.text_09: 'Материал: {value}'
+presentation._inventory_extensions.text_10: 'Стоимость установки: {value}'
+presentation._personal_sealing.text_01: Личное запечатывание
+presentation._personal_sealing.text_02: Основание
+presentation._personal_sealing.text_03: Пользователь
+presentation._personal_sealing.text_04: Аналог носителя
+presentation._personal_sealing.text_05: Предел техники
+presentation._personal_sealing.text_06: Специализация
+presentation._personal_sealing.text_11: '  Размер носителя: {value}'
+presentation._personal_sealing.text_12: '  Пользователь: {value}'
+presentation._personal_sealing.text_13: без ограничения
+presentation._personal_sealing.text_14: '  Вместимость: {capacity}'
+presentation._personal_sealing.text_15: '  Отсеков: {value}'
+presentation._personal_sealing.text_16: '  Максимум персонажей: {value}'
+presentation._personal_sealing.text_17: снаряжение
+presentation._personal_sealing.text_18: артефакты
+presentation._personal_sealing.text_19: живые персонажи
+presentation._personal_sealing.text_20: тела
+presentation._personal_sealing.text_22: '  Разрешено: '
+presentation._personal_sealing.text_23: '  Стазис: {value}'
+presentation._inventory_measures.text_01: 'Вес единицы: {value}'
+presentation._inventory_measures.text_02: ' мест боеприпасов'
+presentation._inventory_measures.text_03: Физическая вместимость
+presentation._inventory_measures.text_04: Вместимость запечатывания
+presentation._inventory.append.text_01: '{indent}  Шаблон: {catalog_name}'
+presentation._inventory.append.text_02: '{indent}  Расположение: {value}'
+presentation._inventory.append.text_06: Цена, рё
+presentation._inventory.append.text_07: Размер упаковки
+presentation._inventory.append.text_10: '{indent}    Автор: {author}'
+presentation._wallet.text_01: 'Баланс: {value} рё'
+presentation._statistics.text_01: 'Бои: победы — {value}; поражения — {value_2}; ничьи — {value_3}'
+presentation._statistics.text_02: 'Миссии {value}: выполнено {value_2}; провалено {value_3}'
+presentation.render_import.text_01: 'Нераспознанные фрагменты: {value}'
+presentation.render_import.text_02: 'Ещё фрагментов: {value}. Они сохранены вместе с исходником.'
+presentation.render_import.text_03: 'Проверка:'
+presentation.render_import.text_04: Предпросмотр досье
+presentation.render_request.text_01: Игровая заявка
+presentation.render_request.text_02: 'Статус: {status}'
+presentation.render_request.text_03: 'Материал:'
+presentation.render_request.text_04: Вид поста
+presentation.render_request.text_05: Ссылка
+presentation.render_request.text_07: Название
+presentation.render_request.text_08: 'Исходников: {value}'
+presentation.render_request.text_09: 'Решение администратора:'
+presentation.render_request.text_10: Досье персонажа создано.
+presentation.render_request.text_11: Заявка №{request_id}
+presentation.request_attribution.text_01: ник не указан
+presentation.request_attribution.text_02: '%d.%m.%Y %H:%M МСК'
+presentation.request_attribution.text_04: |-
+  Отправитель: {sender}
+  Подана: {date}
+presentation.render_import_overview.text_01: 'Имя: {value}'
+presentation.render_import_overview.text_02: 'Деревня: {value}'
+presentation.render_import_overview.text_03: 'Ранг: {value}'
+presentation.render_import_overview.text_04: 'Возраст: {value}'
+presentation.render_import_overview.text_05: 'Класс: {value}'
+presentation.render_import_overview.text_06: 'Стихии: {value}'
+presentation.render_import_overview.text_07: 'Улучшенный геном: {value}'
+presentation.render_import_overview.text_08: Полное досье доступно по разделам ниже.
+form_inventory.text_11: Предмет из каталога
+form_inventory.text_14: Техника запечатывания
+form_inventory.text_15: Отсек хранилища
+form_inventory.InventoryForm.open.text_01: Выберите действие. Название, описание и базовые параметры берутся из
+  общего каталога.
+form_inventory.InventoryForm.open.text_03: Перенести
+form_inventory.InventoryForm.catalog.text_02: Выберите существующую запись. Если предмета нет, администратор сначала
+  добавляет его в общий каталог.
+form_inventory.InventoryForm.catalog.text_03: Выберите технику, которой подготовлена запечатанная техника.
+form_inventory.InventoryForm.catalog_value.text_02: Сколько добавить? Отправьте положительное число.
+form_inventory.InventoryForm.owned.text_01: Выберите свои предметы. Одинаковые экземпляры в одном месте сгруппированы.
+form_inventory.InventoryForm.owned.text_02: В инвентаре нет предметов.
+form_inventory.InventoryForm.selected.text_01: Инвентарь изменился. Откройте выбор предмета заново.
+form_inventory.InventoryForm.selected.text_02: Выбранные экземпляры больше недоступны.
+form_inventory.InventoryForm.owned_value.text_01: 'Сколько списать? Доступно: {value}.'
+form_inventory.InventoryForm.owned_value.text_02: |2-
+
+  Что изменить?
+form_inventory.InventoryForm.field_value.text_02: Укажите состояние.
+form_inventory.InventoryForm.field_value.text_03: Отправьте новое количество.
+form_inventory.InventoryForm.field_value.text_04: Прочность от 0 до 100; «—» — не указана.
+form_inventory.InventoryForm.placement.text_01: Куда перенести? Будет перемещено всё выбранное количество вместе
+  с содержимым и модификациями.
+form_inventory.InventoryForm.placement.text_02: Где разместить предмет?
+form_inventory.InventoryForm.placement.text_03: Внутри предмета
+form_inventory.InventoryForm.parents.text_01: Назад к размещению
+form_inventory.InventoryForm.parents.text_02: Выберите физическое хранилище. Запечатывание и установка механизмов
+  оформляются отдельными операциями.
+form_inventory.InventoryForm.parents.text_03: Подходящих физических хранилищ нет.
+form_inventory.InventoryForm.parent_value.text_01: Хранилище больше недоступно. Выберите его заново.
+form_inventory.InventoryForm.parent_value.text_02: Введите номер отсека от 1 до {count}.
+form_inventory.InventoryForm.text_value.text_01: Укажите существующий номер отсека.
+form_inventory.InventoryForm.text_value.text_02: Прочность должна быть от 0 до 100.
+form_inventory.InventoryForm.text_value.text_03: Укажите положительное количество.
+form_inventory.InventoryForm.text_value.text_04: Для группы используйте «Списать», чтобы уменьшить количество, или
+  «Добавить» для новых предметов.
+form_inventory.InventoryForm.writeoff.text_01: Нельзя списать больше имеющегося количества.
+form_inventory.InventoryForm.finish.text_01: Этот экземпляр уже есть в заявке. Уберите предыдущее изменение перед
+  списанием.
+form_inventory.InventoryForm.finish.text_02: Инвентарь изменился. Соберите изменения заново.
+form_inventory.InventoryForm.finish.text_03: В одной заявке допускается до 100 изменений. Уменьшите выбранное количество.
+form_inventory.placement_label.text_04: ', отсек {compartment_index}'
+form_inventory.placement_label.text_05: Место не указано
+form_inventory.page_choices.text_01: Предыдущие
+form_inventory.page_choices.text_02: Следующие
+form_inventory.decimal.text_01: Укажите число меньше миллиарда, не более трёх знаков после запятой.
+form_profiles.profile_fields.text_02: |
+  Предлагаемые изменения:
+form_profiles.profile_fields.text_03: Изменений пока нет. Выберите поле, чтобы добавить правку.
+form_profiles.profile_fields.text_04: Правки профиля
+form_profiles.profile_fields.text_05: Правки статуса
+form_profiles._choice_post_type.text_01: Ссылка на пост
+form_profiles._choice_post_type.text_02: Отправьте ссылку на игровой пост, начинающуюся с http:// или https://.
+form_profiles._choice_profile_field.text_01: Проверьте изменения перед отправкой.
+form_profiles._choice_profile_field.text_02: |2
+
+
+  До:
+form_profiles._choice_profile_field.text_03: |2
+
+
+  После:
+form_profiles._choice_profile_field.text_05: Отправка правок
+form_profiles._choice_profile_field.text_06: Выберите новый статус.
+form_profiles._choice_profile_field.text_07: Статус персонажа
+form_profiles._choice_profile_field.text_08: |+
+  Сейчас: {value}
+
+form_profiles._choice_profile_field.text_09: Отправьте одну ссылку на пост о происхождении.
+form_profiles._choice_profile_field.text_10: Отправьте одну HTTP-ссылку.
+form_profiles._choice_profile_field.text_11: Отправьте новое значение.
+form_profiles._choice_profile_field.text_12: ' «—» очищает необязательное поле.'
+form_profiles._choice_profile_confirm.text_01: Черновик изменений сохранён
+form_profiles._choice_profile_confirm.text_02: Можно продолжить подготовку заявки на изменения досье.
+form_profiles._choice_profile_confirm.text_03: Продолжить изменения
+form_profiles._message_post_url.text_01: |
+  Ссылка:
+form_profiles._message_post_url.text_02: |2-
+
+
+  Проверьте ссылку и отправьте пост на рассмотрение.
+form_profiles._message_post_url.text_03: Отправить пост
+form_profiles._message_post_url.text_04: Добавить изменения досье
+form_profiles._message_post_url.text_05: Отправка поста
+form_profiles.handle_character_callback.text_02: Одиночный
+form_profiles.handle_character_callback.text_03: Совместный
+form_profiles.handle_character_callback.text_04: Новый пост
+form_profiles.handle_character_callback.post_type_hint: Выберите сольный или совместный пост. На следующем шаге понадобится ссылка на публикацию.
+changes.post.use_draft: Взять изменения из черновика
+changes.section.profile: Изменить профиль
+changes.section.status: Изменить статус
+changes.section.class: Изменить классы
+changes.section.element: Изменить стихии
+changes.section.inventory: Изменить снаряжение
+changes.section.wallet: Изменить баланс рё
+changes.section.technique: Изменить техники
+changes.section.stat: Изменить характеристики
+changes.section.reputation: Изменить репутацию
+changes.section.feature: Изменить особенности
+changes.inventory.done: К сводке изменений
+admin_contract.LABELS.text_02: Код
+admin_contract.LABELS.text_06: Подвид техники
+admin_contract.LABELS.text_07: Чакра при активации
+admin_contract.LABELS.text_08: Индивидуальная стоимость активации
+admin_contract.LABELS.text_09: 'Доступ: клан'
+admin_contract.LABELS.text_10: 'Доступ: персонаж'
+admin_contract.LABELS.text_11: Необходимая стихия или улучшенный геном
+admin_contract.LABELS.text_12: Ограничения доступа проверены
+admin_contract.LABELS.text_13: Чакра за поддержание
+admin_contract.LABELS.text_14: Дополнительное поддержание
+admin_contract.LABELS.text_16: Бонусы и ограничения
+admin_contract.LABELS.text_17: Есть контроль чакры
+admin_contract.LABELS.text_18: Базовый предмет
+admin_contract.LABELS.text_19: Нанесённый яд или печать
+admin_contract.LABELS.text_20: Вид дополнения
+admin_contract.LABELS.text_21: Чакропроводящий материал
+admin_contract.LABELS.text_22: Уровень контроля чакры
+admin_contract.LABELS.text_23: Вид контроля чакры
+admin_contract.LABELS.text_24: Автор
+admin_contract.LABELS.text_25: Категория
+admin_contract.LABELS.text_27: Вес единицы
+admin_contract.LABELS.text_29: Количество за указанную цену
+admin_contract.LABELS.text_30: Объединять в стопки
+admin_contract.LABELS.text_32: Вместимость
+admin_contract.LABELS.text_33: Размер для запечатывания
+admin_contract.LABELS.text_34: Артефакт
+admin_contract.LABELS.text_35: Мест в механизме на единицу
+admin_contract.LABELS.text_37: Доступен в каталоге
+admin_contract.LABELS.text_38: Способ хранения
+admin_contract.LABELS.text_39: Единица вместимости
+admin_contract.LABELS.text_40: Ограничение вместимости
+admin_contract.LABELS.text_41: Боеприпасы без ограничения
+admin_contract.LABELS.text_42: Количество отсеков
+admin_contract.LABELS.text_44: Разрешено снаряжение
+admin_contract.LABELS.text_45: Разрешены артефакты
+admin_contract.LABELS.text_46: Разрешены живые персонажи
+admin_contract.LABELS.text_47: Разрешены тела
+admin_contract.LABELS.text_48: Разрешены техники
+admin_contract.LABELS.text_49: Поддерживает стазис
+admin_contract.LABELS.text_50: Подготовлен к запечатыванию
+admin_contract.LABELS.text_51: Максимальный ранг техники
+admin_contract.LABELS.text_52: Специализация печати
+admin_contract.LABELS.text_53: Можно разрезать
+admin_contract.LABELS.text_54: Максимум персонажей
+admin_contract.LABELS.text_55: Код особого правила
+admin_contract.LABELS.text_56: Вид компонента
+admin_contract.LABELS.text_58: Единиц на установку
+admin_contract.LABELS.text_60: Материал
+admin_contract.LABELS.text_62: Бонусы характеристик при ношении
+admin_contract.LABELS.text_64: Действия в ближнем бою
+admin_contract.LABELS.text_65: Бонус подвижности
+admin_contract.LABELS.text_66: Бонус действий
+admin_contract.LABELS.text_67: Максимум на марионетку
+admin_contract.LABELS.text_68: Необходимый компонент (ID)
+admin_contract.LABELS.text_69: Материал как у корпуса
+admin_contract.LABELS.text_70: Скорость снаряда
+admin_contract.LABELS.text_71: Обездвиживает при развёртывании
+admin_contract.LABELS.text_72: Деревня
+admin_contract.LABELS.text_74: Вид происхождения
+admin_contract.LABELS.text_75: Способности и условия (JSON)
+admin_contract.LABELS.text_76: Связанные стихии (JSON)
+admin_contract.LABELS.text_77: Ссылка на источник
+admin_contract.LABELS.text_78: SHA256 источника
+admin_contract.LABELS.text_79: Додзюцу
+admin_contract.LABELS.text_80: Стадии
+admin_contract.CHOICE_LABELS.text_01: Атакующие
+admin_contract.CHOICE_LABELS.text_02: Защитные
+admin_contract.CHOICE_LABELS.text_03: Вспомогательные
+admin_contract.CHOICE_LABELS.text_04: Специальные вспомогательные
+admin_contract.CHOICE_LABELS.text_11: Контейнеры
+admin_contract.CHOICE_LABELS.text_12: Свитки
+admin_contract.CHOICE_LABELS.text_15: Тактические
+admin_contract.CHOICE_LABELS.text_16: Гибкие
+admin_contract.CHOICE_LABELS.text_23: Лист
+admin_contract.CHOICE_LABELS.text_28: Медицинские
+admin_contract.CHOICE_LABELS.text_29: Сенсорные
+admin_contract.CHOICE_LABELS.text_43: Простая чакра
+element_controls.BASE_CONTROL_LABELS.text_04: Футон
+element_controls.BASE_CONTROL_LABELS.text_05: Райтон
+element_controls.BASE_CONTROL_LABELS.text_06: Дотон
+element_controls.BASE_CONTROL_LABELS.text_07: Катон
+element_controls.BASE_CONTROL_LABELS.text_08: Суйтон
+technique_rules.ATTACK_SPEED_LABELS.text_01: Низкая
+technique_rules.ATTACK_SPEED_LABELS.text_02: Средняя
+technique_rules.ATTACK_SPEED_LABELS.text_03: Быстрая
+technique_rules.ATTACK_SPEED_LABELS.text_04: Супербыстрая
+technique_taxonomy.TYPE_LABELS.text_04: Специальная вспомогательная
+technique_taxonomy.SUBTYPE_LABELS.text_01: Клонирование
+technique_taxonomy.SUBTYPE_LABELS.text_02: Режимы
+technique_taxonomy.SUBTYPE_LABELS.text_03: Сокрытие
+technique_taxonomy.SUBTYPE_LABELS.text_04: Приёмы
+technique_taxonomy.SUBTYPE_LABELS.text_05: Призыв
+technique_taxonomy.SUBTYPE_LABELS.text_06: Гендзюцу
+technique_taxonomy.SUBTYPE_LABELS.text_07: Изменение ландшафта
+technique_taxonomy.SUBTYPE_LABELS.text_08: Техники кукловода
+technique_taxonomy.SUBTYPE_LABELS.text_09: Сенсорика
+technique_taxonomy.SUBTYPE_LABELS.text_10: Лечение
+editing.LABELS.text_01: Название в справочнике
+editing.LABELS.text_02: Вес одного экземпляра
+editing.LABELS.text_03: Способ размещения
+editing.LABELS.text_04: Номер отсека
+editing.LABELS.text_10: Кто запечатал
+editing.LABELS.text_11: Талант, разрешающий запечатывание
+editing.LABELS.text_12: Разрешённый пользователь
+editing.LABELS.text_13: Размер носителя
+editing.LABELS.text_14: Аналог бумажного носителя
+editing.LABELS.text_24: Специализация запечатывания
+editing.LABELS.text_26: Вместимость установки, слотов
+editing.LABELS.text_36: Биография
+editing.LABELS.text_40: Базовое значение
+editing.LABELS.text_42: Временное изменение
+editing.LABELS.text_43: Код характеристики
+editing.LABELS.text_44: Тип особенности
+editing.LABELS.text_47: Значение
+editing.LABELS.text_49: Тип боевой техники
+editing.LABELS.text_50: Подтип боевой техники
+editing.LABELS.text_52: Чакра на активацию
+editing.LABELS.text_53: Чакра на поддержание
+editing.LABELS.text_55: Скорость атакующей техники
+editing.LABELS.text_60: Постов изучения
+editing.LABELS.text_61: Стадия додзюцу
+editing.LABELS.text_67: Складывается в стопку
+editing.LABELS.text_70: Расположение
+editing.LABELS.text_71: Слот экипировки
+editing.LABELS.text_74: Тип модификации
+editing.LABELS.text_76: Кошелёк, рё
+editing.LABELS.text_77: Победы
+editing.LABELS.text_78: Поражения
+editing.LABELS.text_79: Ничьи
+editing.LABELS.text_80: Выполнено
+editing.STAT_LABELS.text_02: Харизма
+editing.STAT_LABELS.text_03: Ловкость
+editing.STAT_LABELS.text_04: Восприятие
+editing.STAT_LABELS.text_05: Интеллект
+editing.STAT_LABELS.text_06: Ниндзюцу
+editing.STAT_LABELS.text_07: Тайдзюцу
+editing.STAT_LABELS.text_09: Кендзюцу
+editing.STAT_LABELS.text_10: Стойкость
+contracts.STATUSES.text_02: Выполняется
+contracts.STATUSES.text_03: Завершена
+contracts.STATUSES.text_04: Провалена
+contracts.RESULTS.text_02: Провал
+contracts.RESULTS.text_03: Частичный успех
+contracts.RESULTS.text_04: Не указан
+contracts.KINDS.text_01: Обычная
+contracts.KINDS.text_02: Событие
+administration_fields.FIELD_LABELS.text_04: Лидер деревни
+administration_fields.FIELD_LABELS.text_06: Базовое число ферм
+administration_fields.FIELD_LABELS.text_07: Базовое число шахт
+administration_fields.FIELD_LABELS.text_08: Тип здания
+administration_fields.FIELD_LABELS.text_10: Клетка X
+administration_fields.FIELD_LABELS.text_11: Клетка Y
+administration_fields.FIELD_LABELS.text_13: Заголовок
+administration_fields.FIELD_LABELS.text_14: Текст
+administration_fields.FIELD_LABELS.text_15: Вид документа
+administration_fields.FIELD_LABELS.text_16: Закрытый доступ
+administration_fields.FIELD_LABELS.text_17: Удаление
+administration_fields.FIELD_LABELS.text_20: Роль
+administration_fields.FIELD_LABELS.text_21: Целевая деревня
+administration_fields.FIELD_LABELS.text_23: Изменение казны
+administration_fields.FIELD_LABELS.text_24: Баланс казны
+administration_fields.FIELD_LABELS.text_29: Ключ сохранения
+administration_fields.FIELD_LABELS.text_30: Позиция списка
+administration_fields.FIELD_LABELS.text_31: Размер страницы

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-10-18T18:23:17.549934+00:00",
+  "sources": [
+    {
+      "article_path": "Socialnye-tehniki-08-25",
+      "url": "https://telegra.ph/Socialnye-tehniki-08-25",
+      "title": "Социальные техники",
+      "raw_sha256": "64c7989957c7e75a5564589409eea484fe88b49ead533c74babfefec6a0a35c8",
+      "content_sha256": "349f194f6046bf6e9c6012e8c251fa6e273861d6a94b2ed9b921a7dd8c2bfdb9",
+      "raw_file": "Socialnye-tehniki-08-25.json",
+      "text_file": "Socialnye-tehniki-08-25.txt"
+    },
+    {
+      "article_path": "Oruzhejnaya-08-29",
+      "url": "https://telegra.ph/Oruzhejnaya-08-29",
+      "title": "Оружейная",
+      "raw_sha256": "6c7f04009ee5f39466c03beaee802bd7cc4b518e64cfa2c00abd4ab2d63f8835",
+      "content_sha256": "39eb9da61d11e15855837d5b1605a73dc1b1fc05f35f13d980621d99d95ace83",
+      "raw_file": "Oruzhejnaya-08-29.json",
+      "text_file": "Oruzhejnaya-08-29.txt"
+    },
+    {
+      "article_path": "Arsenal-08-29-3",
+      "url": "https://telegra.ph/Arsenal-08-29-3",
+      "title": "Арсенал",
+      "raw_sha256": "2b7f6384c7c8fa096e34a3e7761f626ad3b9018f4d6bdcd497e0615b41a5fca7",
+      "content_sha256": "3d6f7a3cfa56076965bef25e52ef3d5005d6ca5c913e6d9631c8ed96f1235256",
+      "raw_file": "Arsenal-08-29-3.json",
+      "text_file": "Arsenal-08-29-3.txt"
+    }
+  ]
+}

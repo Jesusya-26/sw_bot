@@ -1,0 +1,127 @@
+name: sw-local
+
+x-backend: &backend
+  image: sw-bot-local:dev
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  environment: &backend-environment
+    CONFIG_PATH: /app/config.local.yaml
+    DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in deploy/.env.local}
+    MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:?Set MINIO_ACCESS_KEY in deploy/.env.local}
+    MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY in deploy/.env.local}
+  volumes:
+    - ./configs/local.bot.yaml:/app/config.local.yaml:ro
+    - ../data/catalogs:/app/data/catalogs:ro
+
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: sw_db
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in deploy/.env.local}
+    ports:
+      - "127.0.0.1:55447:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sw_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  minio:
+    image: sw-local-minio:source
+    build:
+      context: ./minio
+      target: server
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in deploy/.env.local}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in deploy/.env.local}
+      MINIO_REGION_NAME: us-east-1
+    ports:
+      - "127.0.0.1:19000:9000"
+      - "127.0.0.1:19001:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/minio/health/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 10s
+
+  minio-init:
+    image: sw-local-minio-init:source
+    build:
+      context: ./minio
+      target: provisioner
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in deploy/.env.local}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in deploy/.env.local}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:?Set MINIO_ACCESS_KEY in deploy/.env.local}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY in deploy/.env.local}
+    depends_on:
+      minio:
+        condition: service_healthy
+
+  migrator:
+    <<: *backend
+    profiles: [tools, bot, editor]
+    depends_on:
+      database:
+        condition: service_healthy
+    command: ["alembic", "-c", "alembic.ini", "upgrade", "head"]
+
+  catalog:
+    <<: *backend
+    profiles: [tools]
+    volumes:
+      - ./configs/local.bot.yaml:/app/config.local.yaml:ro
+      - ../data/catalogs:/app/data/catalogs:ro
+      - ../reports:/app/reports
+    depends_on:
+      database:
+        condition: service_healthy
+    command: ["sw-catalog-import", "--help"]
+
+  bot:
+    <<: *backend
+    profiles: [bot]
+    environment:
+      <<: *backend-environment
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      DOSSIER_EDITOR_URL: ${DOSSIER_EDITOR_URL:-}
+      WORLD_MAP_ENABLED: ${WORLD_MAP_ENABLED:-1}
+    depends_on:
+      database:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      migrator:
+        condition: service_completed_successfully
+    command: ["sw-bot", "launch"]
+
+  editor:
+    <<: *backend
+    profiles: [editor]
+    environment:
+      <<: *backend-environment
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      WORLD_MAP_ENABLED: ${WORLD_MAP_ENABLED:-1}
+      WORLD_MAP_3D_ENABLED: ${WORLD_MAP_3D_ENABLED:-1}
+    ports:
+      - "127.0.0.1:58080:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      migrator:
+        condition: service_completed_successfully
+    command: ["sw-api", "launch"]
+
+volumes:
+  postgres-data:
+  minio-data:
