@@ -47,8 +47,9 @@
   border-right: 1px solid var(--admin-border);
   background: #181920;
 }
-.admin-brand { padding: 5px 12px 22px; display: flex; align-items: center; min-height: 67px; }
+.admin-brand { padding: 5px 12px 22px; display: flex; align-items: center; gap: 9px; min-height: 67px; }
 .admin-brand img { display: block; width: 70px; height: auto; }
+.admin-brand .app-version { color: var(--admin-muted); font-size: .75rem; white-space: nowrap; }
 #admin-navigation { display: grid; gap: 13px; }
 .admin-nav-group { display: grid; gap: 4px; list-style: none; padding: 0; margin: 0; }
 .admin-nav-group + .admin-nav-group { border-top: 1px solid var(--admin-border); padding-top: 13px; }
@@ -684,3 +685,37 @@
 
 .admin-dossier-editbar p { margin: 0; }
 .admin-dossier-editor { padding-block: 4px 12px; }
+.admin-dossier-text-editor :is(.dossier-proposal, .dossier-proposal-results, .dossier-proposal-group) {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.admin-dossier-text-editor :is(.player-notice, .player-form-error, .dossier-proposal-results):empty { display: none; }
+.admin-dossier-text-editor .player-form-error { color: var(--dossier-accent-text); }
+.admin-dossier-text-editor .dossier-raw-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.admin-dossier-text-editor .dossier-raw-toolbar .player-field { flex: 1 1 215px; }
+.admin-dossier-text-editor :is(.dossier-raw-text, .dossier-target-text) {
+  resize: vertical;
+  font: .9rem/1.5 ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.admin-dossier-text-editor :is(h3, h4) { margin: 0; }
+.admin-dossier-text-editor .dossier-proposal-change {
+  padding: 10px;
+  border: 1px solid var(--dossier-line);
+  border-radius: 8px;
+}
+.admin-dossier-text-editor .dossier-proposal-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.admin-dossier-text-editor .dossier-proposal-values > div { min-width: 0; }
+.admin-dossier-text-editor .dossier-proposal-values dt { color: var(--dossier-muted); font-size: .83rem; }
+.admin-dossier-text-editor .dossier-proposal-values dd { margin: 3px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }

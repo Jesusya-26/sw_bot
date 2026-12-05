@@ -8,11 +8,17 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
-from sw_bot.interfaces.cli.catalog import main
+try:
+    from sw_bot.interfaces.cli.catalog import main
+except ModuleNotFoundError as error:
+    if error.name != "sw_bot.interfaces.cli.catalog":
+        raise
+    raise unittest.SkipTest("requires the local catalog CLI") from error
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@unittest.skipUnless((ROOT / "data/catalogs/sources/manifest.json").is_file(), "requires local catalog source files")
 class CatalogPreparationCliTests(unittest.TestCase):
     def output_path(self):
         folder = ROOT / "dist/catalog-preview-tests"

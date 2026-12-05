@@ -13,6 +13,10 @@
 /.codebase-memory
 /.agents
 /.codex
+/.codex-presentation-v2
+/.impeccable
+/artifacts
+/presentation-*.tar.gz
 /.tmp
 /logs
 /reports

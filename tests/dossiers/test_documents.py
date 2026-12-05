@@ -103,7 +103,7 @@ class DocumentExtractionTests(unittest.TestCase):
             extract_text(buffer.getvalue(), "x.docx"), "ИМЯ: Куби\nРост: 170 см\nКошелёк\t4398\nПоследний раздел"
         )
 
-    def test_pdf_text_layer_is_read_but_blank_encrypted_and_long_pdf_are_rejected(self):
+    def pdf_with_text(self, commands):
         from pypdf import PdfWriter
         from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
@@ -114,17 +114,34 @@ class DocumentExtractionTests(unittest.TestCase):
                 NameObject("/Type"): NameObject("/Font"),
                 NameObject("/Subtype"): NameObject("/Type1"),
                 NameObject("/BaseFont"): NameObject("/Helvetica"),
+                NameObject("/Encoding"): NameObject("/WinAnsiEncoding"),
             }
         )
         page[NameObject("/Resources")] = DictionaryObject(
             {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})}
         )
         content = DecodedStreamObject()
-        content.set_data(b"BT /F1 12 Tf 10 100 Td (Name: Kubi) Tj ET")
+        content.set_data(commands)
         page[NameObject("/Contents")] = content
         buffer = BytesIO()
         writer.write(buffer)
-        self.assertEqual(extract_text(buffer.getvalue(), "x.pdf"), "Name: Kubi")
+        return buffer.getvalue()
+
+    def test_pdf_rejoins_separately_positioned_words_and_bullets(self):
+        pdf = self.pdf_with_text(
+            b"BT /F1 12 Tf 10 150 Td (Name:) Tj 0 -20 Td ET\n"
+            b"BT /F1 12 Tf 48 150 Td (Kubi) Tj ET\n"
+            b"BT /F1 12 Tf 10 130 Td (\\225) Tj 0 -20 Td ET\n"
+            b"BT /F1 12 Tf 22 130 Td (Kunai) Tj ET"
+        )
+        lines = [" ".join(line.split()) for line in extract_text(pdf, "x.pdf").splitlines()]
+        self.assertEqual(lines, ["Name: Kubi", "• Kunai"])
+
+    def test_pdf_text_layer_is_read_but_blank_encrypted_and_long_pdf_are_rejected(self):
+        from pypdf import PdfWriter
+
+        pdf = self.pdf_with_text(b"BT /F1 12 Tf 10 100 Td (Name: Kubi) Tj ET")
+        self.assertEqual(extract_text(pdf, "x.pdf"), "Name: Kubi")
         for variant in ("blank", "encrypted", "too_many_pages"):
             invalid = PdfWriter()
             for _ in range(101 if variant == "too_many_pages" else 1):

@@ -1,5 +1,5 @@
 technique_access.denied: '«{name}» недоступна для изучения: {reason}.'
-technique_access.clan_reason: 'требуется принадлежность к клану «{name}»'
+technique_access.clan_reason: 'требуется принадлежность к клану или роли «{name}»'
 technique_access.owner_reason: это личная техника другого персонажа
 technique_access.element_reason: 'персонаж не владеет стихией «{name}»'
 technique_access.control_reason: 'для контроля «{name}» нужна соответствующая стихия или улучшенный геном'

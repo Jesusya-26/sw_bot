@@ -20,6 +20,9 @@ ROOT = Path(__file__).parents[2]
 
 
 @unittest.skipUnless(CONFIG, "requires migrated PostgreSQL configuration")
+@unittest.skipUnless(
+    (ROOT / "data/catalogs/combat-techniques/normalized.json").is_file(), "requires the local combat catalog"
+)
 class CombatImportPostgresTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         from sqlalchemy import URL

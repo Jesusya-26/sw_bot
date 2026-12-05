@@ -34,6 +34,16 @@ async def materialize_inventory(context: ImportContext, snapshot: Mapping[str, A
     inventory = snapshot["inventory"]
     plan = _plan_items(context, inventory)
     parent_indices = {item["key"]: index for index, item in enumerate(inventory)}
+    puppet_modules = {}
+    for puppet in snapshot.get("puppets", ()):
+        puppet_id = await add(
+            context.connection,
+            m.DossierPuppet,
+            character_id=context.character_id,
+            name=puppet["name"],
+            description="",
+        )
+        puppet_modules.update(dict.fromkeys(puppet["module_keys"], puppet_id))
 
     item_ids: dict[str, int] = {}
     while plan:
@@ -59,6 +69,12 @@ async def materialize_inventory(context: ImportContext, snapshot: Mapping[str, A
                     source_request_id=context.request_id,
                 )
                 item_ids[item["key"]] = item_id
+                if puppet_id := puppet_modules.get(item["key"]):
+                    await context.connection.execute(
+                        sa.insert(m.DossierPuppetModule).values(
+                            inventory_item_id=item_id, character_id=context.character_id, puppet_id=puppet_id
+                        )
+                    )
                 await _capabilities(context, item, item_id, index)
                 await _modifications(context, snapshot, item, item_id, index)
                 await _placement(context, parent_indices, item, item_id, parent_id)

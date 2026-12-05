@@ -16,6 +16,7 @@ ROOT = Path(__file__).parents[2]
 
 
 @unittest.skipUnless(DSN, "requires a disposable migrated PostgreSQL")
+@unittest.skipUnless((ROOT / "data/catalogs/sources/manifest.json").is_file(), "requires local catalog source files")
 class CatalogImportPostgresTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         try:

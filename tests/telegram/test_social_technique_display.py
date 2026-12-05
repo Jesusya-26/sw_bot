@@ -1,6 +1,7 @@
 """Keep social cards faithful to source rules without repeating their headings."""
 
 import unittest
+from pathlib import Path
 
 from aiogram.utils.text_decorations import html_decoration
 
@@ -8,8 +9,11 @@ from sw_bot.interfaces.telegram.social_technique_display import render_social_te
 from sw_bot.interfaces.telegram.style import formatted_parts
 from sw_bot.modules.catalogs.social_source_bundle import load_social_source_bundle
 
+SOURCE_MANIFEST = Path(__file__).resolve().parents[2] / "data/catalogs/sources/manifest.json"
+
 
 class SocialTechniqueDisplayTests(unittest.TestCase):
+    @unittest.skipUnless(SOURCE_MANIFEST.is_file(), "requires local catalog source files")
     def test_verified_source_keeps_heading_and_inline_bold(self):
         entry = next(entry for entry in load_social_source_bundle()["entries"] if entry["name"] == "Подготовка")
         rendered = render_social_technique({"name": entry["name"], **entry["fields"]}, title="• Подготовка")
@@ -20,6 +24,7 @@ class SocialTechniqueDisplayTests(unittest.TestCase):
         self.assertIn("<b>одну технику, требующую подготовки</b>", html)
         self.assertIn("<b>Подготовка — (Защитная)</b>", html)
 
+    @unittest.skipUnless(SOURCE_MANIFEST.is_file(), "requires local catalog source files")
     def test_examples_bold_only_the_source_heading(self):
         entry = next(entry for entry in load_social_source_bundle()["entries"] if entry["name"] == "Взять на слабо")
         rendered = render_social_technique({"name": entry["name"], **entry["fields"]}, title="• Взять на слабо")

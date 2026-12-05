@@ -51,11 +51,14 @@ class RegistrationJourneyTests(unittest.IsolatedAsyncioTestCase):
     async def open(self):
         self.assertTrue(await forms.handle_form_callback(self.message, self.services, 104, "register", []))
 
-    async def choose_origin(self, label):
+    async def open_origin(self):
         await self.open()
         await self.click("Указать ссылку на анкету")
         await self.enter("https://t.me/c/12345/100")
         await self.click("Коноха")
+
+    async def choose_origin(self, label):
+        await self.open_origin()
         await self.click(label)
         if label == "Бесклановый без бонуса":
             await self.enter("https://t.me/c/12345/200")
@@ -76,6 +79,24 @@ class RegistrationJourneyTests(unittest.IsolatedAsyncioTestCase):
         await self.click("Архив персонажей")
         self.assertTrue(any("Старый герой" in button.text for button in self.buttons()))
         self.assertEqual(await self.services.requests.list_my_requests(telegram_id=104), [])
+
+    async def test_registration_selects_a_role_without_a_clanless_bonus(self):
+        with self.manager.engine.begin() as connection:
+            connection.execute(
+                sa.insert(db.Clan).values(clan_id=90, name="Шестирукий паук", affiliation_kind="role", role_capacity=1)
+            )
+            connection.execute(sa.insert(db.Clan).values(clan_id=91, village_id=7, name="Местный клан"))
+        await self.open_origin()
+        self.assertIn("Происхождение", self.message.answer.call_args.args[0])
+        labels = {button.text for button in self.buttons()}
+        self.assertTrue({"Местный клан", "Шестирукий паук", "Бесклановый без бонуса"} <= labels)
+        await self.click("Шестирукий паук")
+        await self.enter("https://t.me/c/12345/200")
+        self.assertIn("Роль: Шестирукий паук", self.message.answer.call_args.args[0])
+        await self.click("Отправить на проверку")
+        request = (await self.services.requests.list_my_requests(telegram_id=104))[0]
+        self.assertEqual(90, request.payload["clan_id"])
+        self.assertIsNone(request.payload["clanless_bonus_kind"])
 
     async def test_clanless_without_bonus_submits_one_origin_post(self):
         await self.choose_origin("Бесклановый без бонуса")
@@ -115,6 +136,30 @@ class RegistrationJourneyTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(ConflictError):
             await forms.handle_form_callback(self.message, self.services, 104, action, parts)
         self.assertEqual(len(await self.services.requests.list_my_requests(telegram_id=104)), 1)
+
+    async def test_clan_correction_is_confirmed_from_the_pending_dossier_card(self):
+        with self.manager.engine.begin() as connection:
+            connection.execute(sa.insert(db.Clan).values(clan_id=88, village_id=7, name="Ушинатта"))
+        await self.choose_origin("Бесклановый без бонуса")
+        await self.click("Отправить на проверку")
+        origin = (await self.services.requests.list_my_requests(telegram_id=104))[0]
+        await self.services.moderation.approve_request(telegram_id=102, request_id=origin.request_id)
+        dossier = self.services.dossiers
+        draft = await dossier.start_import(telegram_id=104)
+        draft = await dossier.add_source(
+            telegram_id=104, draft_id=draft.draft_id, text="Имя: Новый герой\nРанг: Генин\nКлан: Ушинатта"
+        )
+        draft = await dossier.parse_source(telegram_id=104, draft_id=draft.draft_id)
+        request = await dossier.submit_import(telegram_id=104, draft_id=draft.draft_id)
+        await form_review.review_card(self.message, self.services, 103, request.request_id)
+        button = next(button for button in self.buttons() if button.text == "Подтвердить исправление клана")
+        _, action, *parts = button.callback_data.split(":")
+        self.assertTrue(await forms.handle_form_callback(self.message, self.services, 103, action, parts))
+        review = await self.services.moderation.get_review_card(telegram_id=103, request_id=request.request_id)
+        self.assertTrue(review.can_approve, review.issues)
+        self.assertTrue(any(button.callback_data.startswith("sw:approve:") for button in self.buttons()))
+        with self.assertRaises(ConflictError):
+            await forms.handle_form_callback(self.message, self.services, 103, action, parts)
 
     async def test_pending_registration_cannot_be_opened_as_a_second_submission(self):
         await self.choose_origin("Бесклановый без бонуса")

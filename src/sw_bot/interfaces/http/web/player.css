@@ -58,6 +58,7 @@
 }
 .player-brand { display: grid; gap: 12px; justify-items: start; padding: 4px 12px 23px; font-weight: 650; }
 .player-brand img { width: 70px; height: auto; }
+.player-brand .app-version { color: var(--player-muted); font-size: .75rem; font-weight: 400; white-space: nowrap; }
 #player-nav { display: grid; gap: 6px; }
 #player-nav a {
   display: flex;

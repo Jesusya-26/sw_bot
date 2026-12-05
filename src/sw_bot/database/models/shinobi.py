@@ -65,7 +65,12 @@ class Clan(DeclarativeBase):
     __table_args__ = (
         sa.UniqueConstraint("village_id", "name", name="clans_village_name_key"),
         sa.CheckConstraint(
-            "affiliation_kind IN ('clan','family','cult','community','none')", name="clans_affiliation_kind_valid"
+            "affiliation_kind IN ('clan','family','cult','community','none','role')",
+            name="clans_affiliation_kind_valid",
+        ),
+        sa.CheckConstraint(
+            "role_capacity IS NULL OR (affiliation_kind = 'role' AND role_capacity > 0)",
+            name="clans_role_capacity_valid",
         ),
         {"schema": SCHEMA_CORE},
     )
@@ -75,7 +80,9 @@ class Clan(DeclarativeBase):
     name = sa.Column(sa.String(128), nullable=False)
     description = sa.Column(sa.Text(), nullable=True)
     affiliation_kind = sa.Column(sa.String(16), nullable=False, server_default=sa.text("'clan'"))
+    role_capacity = sa.Column(sa.Integer(), nullable=True)
     bonuses = sa.Column(sa.Text(), nullable=True)
+    hidden_mechanics = sa.Column(sa.Text(), nullable=True)
     abilities = sa.Column(JSONB, nullable=False, server_default=sa.text("'[]'::jsonb"))
     related_elements = sa.Column(JSONB, nullable=False, server_default=sa.text("'[]'::jsonb"))
     source_url = sa.Column(sa.String(1024), nullable=True)
@@ -102,6 +109,10 @@ class Element(DeclarativeBase):
     __table_args__ = (
         sa.UniqueConstraint("code", name="elements_code_key"),
         sa.CheckConstraint("NOT is_dojutsu OR kind = 'kekkei_genkai'", name="elements_dojutsu_is_kekkei_genkai"),
+        sa.CheckConstraint(
+            "hidden_mechanics IS NULL OR kind = 'kekkei_genkai' OR is_dojutsu",
+            name="elements_hidden_mechanics_genome_only",
+        ),
         sa.CheckConstraint("shinobi.element_stages_valid(stages)", name="elements_stages_valid").ddl_if(
             dialect="postgresql"
         ),
@@ -114,6 +125,7 @@ class Element(DeclarativeBase):
     kind = sa.Column(element_kind_enum, nullable=False)
     description = sa.Column(sa.Text(), nullable=True)
     bonuses = sa.Column(sa.Text(), nullable=True)
+    hidden_mechanics = sa.Column(sa.Text(), nullable=True)
     has_chakra_control = sa.Column(sa.Boolean(), nullable=False, server_default=sa.text("true"))
     is_active = sa.Column(sa.Boolean(), nullable=False, server_default=sa.text("true"))
     abilities = sa.Column(JSONB, nullable=False, server_default=sa.text("'[]'::jsonb"))

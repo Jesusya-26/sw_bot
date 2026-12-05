@@ -20,6 +20,7 @@ from sw_bot.database.models import (
 from sw_bot.messages import text as copy_text
 from sw_bot.modules.catalogs.review_retention import retain_resolutions
 from sw_bot.modules.catalogs.service import validate_resolutions
+from sw_bot.modules.dossiers.approval import import_clan_correction
 from sw_bot.modules.economy.effects import normalize_effects
 from sw_bot.modules.workflow.access import WorkflowRow, load_character_context, load_request_context
 from sw_bot.modules.workflow.apply import apply_decision, inspect_effects, preview_effects, validate_decision
@@ -158,6 +159,24 @@ class RequestModeration:
             if resolutions is not None:
                 payload["resolutions"] = validate_resolutions(resolutions)
             await _authorize_review_targets(conn, actor, payload["effects"])
+            return await _save_review_payload(conn, actor, row, draft, payload)
+
+    async def confirm_import_clan(self, *, telegram_id: int, request_id: int, expected_revision: int) -> DraftDTO:
+        """Record the scoped reviewer's confirmation without altering the approved registration."""
+        async with self._operations.by_telegram_id(telegram_id) as operation:
+            conn, actor = operation.connection, operation.actor
+            row = await load_request_context(conn, actor, request_id, review=True, lock=True)
+            if (
+                row["status"] != "pending"
+                or row["request_type"] != "character_profile"
+                or row["subject_character_id"] is not None
+            ):
+                raise ConflictError(copy_text("registration.dossier_confirm_clan_unavailable"))
+            draft = await load_review_draft(conn, actor, row, lock=True)
+            if expected_revision != draft["revision"]:
+                raise ConflictError(copy_text("state.load_draft.text_02"))
+            payload = deepcopy(draft["payload"])
+            payload["registration_clan_correction"] = await import_clan_correction(conn, actor, row, payload)
             return await _save_review_payload(conn, actor, row, draft, payload)
 
     async def preview_decision(self, *, telegram_id: int, request_id: int) -> DecisionPreview:

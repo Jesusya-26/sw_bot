@@ -370,6 +370,7 @@ class DossierSnapshot:
     reputations: tuple[dict[str, Any], ...] = ()
     techniques: tuple[dict[str, Any], ...] = ()
     inventory: tuple[dict[str, Any], ...] = ()
+    puppets: tuple[dict[str, Any], ...] = ()
     wallet_ryo: int | None = None
     battle_statistics: dict[str, int | None] | None = None
     mission_statistics: tuple[dict[str, Any], ...] = ()
@@ -405,6 +406,19 @@ class DossierSnapshot:
             if any(not isinstance(entry, str) or not entry.strip() for entry in entries):
                 raise ValueError(f"{name}: expected nonempty text entries")
             payload[name] = tuple(entry.strip() for entry in entries)
+        puppets = []
+        for index, row in enumerate(_array(value.get("puppets", []), "puppets")):
+            path = f"puppets.{index}"
+            if version != 2 or not isinstance(row, dict) or set(row) != {"name", "module_keys"}:
+                raise ValueError(f"{path}: invalid puppet")
+            name = row["name"]
+            keys = _array(row["module_keys"], path + ".module_keys")
+            if not isinstance(name, str) or not name.strip() or len(name.strip()) > 256 or "\x00" in name:
+                raise ValueError(f"{path}: invalid name")
+            if any(not isinstance(key, str) or not key for key in keys):
+                raise ValueError(f"{path}: invalid module key")
+            puppets.append({"name": name.strip(), "module_keys": list(keys)})
+        payload["puppets"] = tuple(puppets)
         wallet = value.get("wallet_ryo")
         if wallet is not None and (
             not isinstance(wallet, int) or isinstance(wallet, bool) or wallet < 0 or wallet > 9_223_372_036_854_775_807
@@ -438,6 +452,8 @@ class DossierSnapshot:
             if name == "schema_version":
                 continue
             value = getattr(self, name)
+            if name == "puppets" and not value:
+                continue
             result[name] = deepcopy(list(value) if isinstance(value, tuple) else value)
         return result
 
@@ -450,6 +466,19 @@ def validate_snapshot(snapshot: DossierSnapshot, for_approval: bool = False) -> 
     def add(code: str, path: str, message: str, blocking: bool = True) -> None:
         """Append one semantic issue using a path within the validated snapshot."""
         issues.append(ImportIssue(code, path, message, blocking))
+
+    if snapshot.puppets:
+        roots = {item["key"] for item in snapshot.inventory if not item["parent_key"]}
+        assigned = set()
+        for index, puppet in enumerate(snapshot.puppets):
+            for key in puppet["module_keys"]:
+                if key not in roots or key in assigned:
+                    add(
+                        "invalid_puppet_module",
+                        f"puppets.{index}",
+                        "Модуль должен быть отдельной позицией одной марионетки.",
+                    )
+                assigned.add(key)
 
     if for_approval:
         for name in ("name", "village", "rank"):

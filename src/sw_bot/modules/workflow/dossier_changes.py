@@ -1,4 +1,4 @@
-"""Owner proposals share moderation without inheriting administrator privileges."""
+"""Preview dossier proposals and submit them to the shared moderation queue."""
 
 from dataclasses import asdict
 from decimal import Decimal
@@ -14,7 +14,7 @@ from sw_bot.modules.conversations.service import consume_telegram_draft
 from sw_bot.modules.dossiers.target_text import HEADINGS, PROFILE
 from sw_bot.modules.economy.effects import positive_id
 from sw_bot.modules.workflow.access import load_character_context, load_request_context
-from sw_bot.modules.workflow.contracts import RequestDTO, normalize_post_batch, normalize_post_url
+from sw_bot.modules.workflow.contracts import RequestDTO, normalize_post_batch, normalize_post_url, stored_post_identity
 from sw_bot.modules.workflow.proposals import project_proposal
 from sw_bot.modules.workflow.queries import find_submission_retry, load_request_view
 from sw_bot.modules.workflow.section_edits import (
@@ -41,6 +41,7 @@ from sw_bot.modules.workflow.target_dossier import (
     render_target,
     target_data,
 )
+from sw_bot.modules.workflow.target_puppets import target_puppet_preview
 
 
 async def _basis(connection, character_id, post_id, url):
@@ -52,11 +53,18 @@ async def _basis(connection, character_id, post_id, url):
         raise ApplicationValidationError(
             copy_text("workflow.dossier_changes.DossierChangeService.submit_change.text_02")
         )
-    if url and url != post["normalized_url"]:
+    if url and url != stored_post_identity(post["normalized_url"]):
         raise ApplicationValidationError(
             copy_text("workflow.dossier_changes.DossierChangeService.submit_change.text_03")
         )
     return post["normalized_url"]
+
+
+async def _target_character(connection, actor, character_id, *, administrative=False, raw=False, lock=False):
+    """Resolve the current role and subject for every target editing operation."""
+    if administrative or raw:
+        return await _workspace_character(connection, actor, character_id, administrative=administrative, lock=lock)
+    return await owned_character(connection, actor, character_id, lock=lock)
 
 
 class DossierChangeService:
@@ -67,20 +75,31 @@ class DossierChangeService:
         self._operations = operations
         self._normalize_export = normalize_export
 
-    async def get_target_text(self, *, telegram_id, character_id):
-        """Return the player's current editable values with stable record identifiers."""
+    async def get_target_text(self, *, telegram_id, character_id, administrative=False):
+        """Return current editable values with stable record identifiers."""
         async with self._operations.by_telegram_id(telegram_id) as operation:
-            character = await owned_character(operation.connection, operation.actor, character_id)
+            character = await _target_character(
+                operation.connection, operation.actor, character_id, administrative=administrative
+            )
             data = await target_data(operation.connection, operation.actor, character, HEADINGS)
             return render_target(character, data)
 
-    async def preview_target(self, *, telegram_id, character_id, text, player_export=None):
+    async def preview_target(self, *, telegram_id, character_id, text, player_export=None, administrative=False):
         """Compare a desired dossier with the current active character without writing changes."""
         async with self._operations.by_telegram_id(telegram_id) as operation:
-            resolve = _workspace_character if player_export else owned_character
-            character = await resolve(operation.connection, operation.actor, character_id)
+            character = await _target_character(
+                operation.connection,
+                operation.actor,
+                character_id,
+                administrative=administrative,
+                raw=bool(player_export),
+            )
             return await compare_target(
-                operation, character, text, TargetExport(self._normalize_export, player_export, raw_owner_effects)
+                operation,
+                character,
+                text,
+                TargetExport(self._normalize_export, player_export, raw_owner_effects),
+                administrative=administrative,
             )
 
     async def submit_target(
@@ -99,6 +118,7 @@ class DossierChangeService:
         player_export=None,
         post_urls=(),
         post_type="solo",
+        administrative=False,
     ):
         """Rebuild the confirmed diff under a character lock and create one moderated request."""
         if not isinstance(reason, str) or not reason.strip() or len(reason) > 10000:
@@ -111,12 +131,16 @@ class DossierChangeService:
         )
         async with self._operations.by_telegram_id(telegram_id, lock_user=True) as operation:
             connection, actor = operation.connection, operation.actor
-            resolve = _workspace_character if player_export else owned_character
-            character = await resolve(connection, actor, character_id, lock=True)
+            character = await _target_character(
+                connection, actor, character_id, administrative=administrative, raw=bool(player_export), lock=True
+            )
+            workflow = "raw-dossier" if player_export else "target"
+            if administrative:
+                workflow = "staff-raw" if player_export else "staff-target"
             key = await _workspace_submission_key(
                 connection,
                 actor,
-                "raw-dossier" if player_export else "target",
+                workflow,
                 submission_key or uuid4(),
                 {
                     "character": character_id,
@@ -137,6 +161,7 @@ class DossierChangeService:
                 text,
                 TargetExport(self._normalize_export, player_export, raw_owner_effects),
                 lock=True,
+                administrative=administrative,
             )
             if preview["proof"] != proof:
                 raise ConflictError("Досье изменилось. Сравни его ещё раз перед отправкой.")
@@ -153,10 +178,18 @@ class DossierChangeService:
                         "before": str(before) if isinstance(before, Decimal) else before,
                         "after": str(after) if isinstance(after, Decimal) else after,
                     }
-            game_changes = [row for row in preview["changes"] if row["effect"]["kind"] != "profile"]
             target = {"target_dossier": True, "target_game_proof": preview["game_proof"], **new_posts}
+            if administrative:
+                target["target_owner_user_id"] = character["user_id"]
             if profile:
                 target.update(target_profile=profile, expected_profile_version=character["profile_version"])
+            puppets = preview.get("puppets", [])
+            if puppets:
+                target["target_puppets"] = puppets
+            differences = preview.get("display_changes") or [
+                {"label": PROFILE[field], **change} for field, change in profile.items()
+            ]
+            differences = [*differences, *(target_puppet_preview(puppet) for puppet in puppets)]
             if telegram_draft is not None:
                 await consume_telegram_draft(connection, actor.user_id, telegram_draft)
             return await _persist_proposal(
@@ -169,10 +202,8 @@ class DossierChangeService:
                 basis_url=basis_url,
                 recipient_user_ids=recipient_user_ids,
                 target=target,
-                differences=preview.get("display_changes")
-                or [{"label": PROFILE[field], **change} for field, change in profile.items()]
-                or None,
-                effects=[row["effect"] for row in game_changes],
+                differences=differences or None,
+                effects=[effect for effect in preview["effects"] if effect["kind"] != "profile"],
             )
 
     async def player_section(self, *, telegram_id, character_id, section, administrative=False):

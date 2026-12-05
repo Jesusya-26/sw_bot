@@ -12,7 +12,7 @@ from sw_bot.modules.characters.profile_links import (
     normalize_origin_post_urls,
     normalize_questionnaire_url,
 )
-from sw_bot.modules.workflow.contracts import normalize_post_url
+from sw_bot.modules.workflow.contracts import parse_post_links, post_links
 from sw_bot.shared.errors.common import AccessDeniedError
 
 from .change_input import effect_menu
@@ -105,7 +105,7 @@ async def _choice_post_confirm(message, services, telegram_id, state, value):
     request = await services.posts.submit_post(
         telegram_id=telegram_id,
         character_id=data["character_id"],
-        url=data["url"],
+        url=post_links(data),
         post_type=data["post_type"],
         submission_key=f"telegram:{state.draft_id}",
         recipient_user_ids=data.get("recipient_user_ids"),
@@ -233,14 +233,16 @@ async def _choice_profile_confirm(message, services, telegram_id, state, value):
 
 
 async def _message_post_url(message, services, telegram_id, state, text):
-    """Validate the submitted post link and advance the confirmation flow."""
+    """Validate pasted post links and advance the confirmation flow."""
     data = deepcopy(state.payload)
-    data["url"] = normalize_post_url(text)
+    data["post_urls"] = parse_post_links(text, data["post_type"])
     await _post_confirmation(message, services, telegram_id, state, data)
 
 
 async def _post_confirmation(message, services, telegram_id, state, data):
     """Offer independent post submission and reuse when a matching draft has effects."""
+    if not data.get("post_urls") and data.get("url"):
+        data["post_urls"] = parse_post_links(data["url"], data["post_type"])
     saved = await services.conversations.get_character_draft(
         telegram_id=telegram_id, character_id=data["character_id"], mode="proposal"
     )
@@ -257,7 +259,7 @@ async def _post_confirmation(message, services, telegram_id, state, data):
         "post_confirm",
         data,
         copy_text("form_profiles._message_post_url.text_01")
-        + data["url"]
+        + "\n".join(post_links(data))
         + copy_text("form_profiles._message_post_url.text_02"),
         values,
         state,
@@ -288,7 +290,7 @@ async def _message_profile_text(message, services, telegram_id, state, text):
     await profile_fields(message, services, telegram_id, changed)
 
 
-async def handle_character_callback(message, services, telegram_id, action, parts, *, return_to=None):
+async def handle_character_callback(message, services, telegram_id, action, parts, *, return_to=None, field=None):
     """Dispatch character editing, profile and post form callbacks."""
     if action in {"profile", "status", "adjust", "postnew"} and len(parts) == 1:
         character_id = number(parts[0])
@@ -316,7 +318,7 @@ async def handle_character_callback(message, services, telegram_id, action, part
             if payload.get("effects"):
                 await effect_menu(message, services, telegram_id, payload)
                 return True
-            if payload.get("url"):
+            if post_links(payload):
                 await _post_confirmation(message, services, telegram_id, None, payload)
                 return True
             await choose_state(
@@ -340,7 +342,10 @@ async def handle_character_callback(message, services, telegram_id, action, part
             )
             payload["_has_proposal"] = proposal is not None
             state = await state_set(services, telegram_id, "profile_field", {"changes": {}, **payload})
-            await profile_fields(message, services, telegram_id, state)
+            if field == "clan_id" and action == "status":
+                await _choice_profile_field(message, services, telegram_id, state, field)
+            else:
+                await profile_fields(message, services, telegram_id, state)
     else:
         return False
     return True

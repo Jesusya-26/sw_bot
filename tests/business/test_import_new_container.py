@@ -8,6 +8,7 @@ import sqlalchemy as sa
 from sw_bot.application.operations import OperationFactory
 from sw_bot.database import models as m
 from sw_bot.modules.dossiers.service import DossierImportService
+from sw_bot.modules.inventory.dossier_puppets import DossierPuppets
 from sw_bot.modules.workflow.service import WorkflowService
 from tests.business.documents import MemoryDocumentStore
 from tests.business.registration import seed_approved_registration
@@ -44,6 +45,47 @@ class NewContainerImportTests(unittest.IsolatedAsyncioTestCase):
                     is_container=False,
                 )
             )
+
+    async def test_import_materializes_named_puppets_outside_the_item_catalog(self):
+        with self.manager.engine.begin() as conn:
+            conn.execute(
+                sa.insert(m.PuppetComponentProfile).values(item_template_id=1, component_kind="other", slot_cost=3)
+            )
+        draft = await self.dossiers.start_import(telegram_id=101)
+        await self.dossiers.add_source(
+            telegram_id=101,
+            draft_id=draft.draft_id,
+            text="Имя: Игрок\nДеревня: Коноха\nРанг: Генин\nСнаряжение\n"
+            "Марионетка «Ястреб»:\n• Бинт ×2\nМарионется «Запасная»:\n• Бинт\nМарионетка «Пустая»:\n"
+            "С собой:\n• Бинт ×1",
+        )
+        await self.dossiers.parse_source(telegram_id=101, draft_id=draft.draft_id)
+        request = await self.dossiers.submit_import(telegram_id=101, draft_id=draft.draft_id)
+        preview = await self.workflow.preview_decision(telegram_id=102, request_id=request.request_id)
+        self.assertTrue(preview.can_approve, preview.issues)
+        await self.workflow.approve_request(telegram_id=102, request_id=request.request_id)
+        state = await DossierPuppets(OperationFactory(self.manager)).list(101)
+        self.assertEqual(
+            [("Ястреб", 6), ("Запасная", 3), ("Пустая", 0)], [(p["name"], p["slots"]) for p in state["puppets"]]
+        )
+        self.assertEqual([3], [module["slots"] for module in state["available"]])
+        with self.manager.engine.connect() as conn:
+            self.assertEqual(["Бинт"], list(conn.scalars(sa.select(m.ItemTemplate.name))))
+
+    async def test_plain_inventory_item_cannot_be_approved_as_a_puppet_module(self):
+        draft = await self.dossiers.start_import(telegram_id=101)
+        await self.dossiers.add_source(
+            telegram_id=101,
+            draft_id=draft.draft_id,
+            text="Имя: Игрок\nДеревня: Коноха\nРанг: Генин\nМарионетка «Ястреб»:\n• Бинт ×1",
+        )
+        await self.dossiers.parse_source(telegram_id=101, draft_id=draft.draft_id)
+        request = await self.dossiers.submit_import(telegram_id=101, draft_id=draft.draft_id)
+        preview = await self.workflow.preview_decision(telegram_id=102, request_id=request.request_id)
+        self.assertFalse(preview.can_approve)
+        self.assertTrue(any("стоимостью в слотах" in issue for issue in preview.issues))
+        with self.manager.engine.connect() as conn:
+            self.assertEqual(0, conn.scalar(sa.select(sa.func.count()).select_from(m.DossierPuppet)))
 
     async def test_confirmation_preserves_explicit_physical_capacity_and_stored_child(self):
         draft = await self.dossiers.start_import(telegram_id=101)

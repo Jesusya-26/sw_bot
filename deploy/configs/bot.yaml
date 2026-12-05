@@ -21,7 +21,7 @@ db:
     database: "!env(DB_NAME)"
     user: "!env(DB_USER)"
     password: "!env(DB_PASSWORD)"
-    pool_size: 2
+    pool_size: 8
 observability:
   logging:
     root_logger_level: INFO

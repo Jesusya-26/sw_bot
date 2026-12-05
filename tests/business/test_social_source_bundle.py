@@ -9,6 +9,7 @@ from sw_bot.modules.catalogs.social_source_styles import SOCIAL_SOURCE_STYLES
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@unittest.skipUnless((ROOT / "data/catalogs/sources/manifest.json").is_file(), "requires local catalog source files")
 class SocialSourceBundleTests(unittest.TestCase):
     def test_packaged_style_registry_cannot_drift_from_the_pinned_source(self):
         self.assertEqual(build_social_source_styles(ROOT), SOCIAL_SOURCE_STYLES)

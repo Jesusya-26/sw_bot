@@ -22,6 +22,7 @@ from sw_bot.modules.conversations.service import ConversationService
 from sw_bot.modules.dossiers.service import DossierImportService
 from sw_bot.modules.economy.wallet_transfers import WalletTransfers
 from sw_bot.modules.identity.service import IdentityService
+from sw_bot.modules.inventory.dossier_puppets import DossierPuppets
 from sw_bot.modules.inventory.service import InventoryChangeService
 from sw_bot.modules.missions.service import MissionService
 from sw_bot.modules.notifications.service import NotificationService
@@ -56,6 +57,7 @@ class ApplicationServices:
     dossier_changes: DossierChangeService
     missions: MissionService
     inventory_changes: InventoryChangeService
+    dossier_puppets: DossierPuppets
     attachments: AttachmentService
     batch_changes: BatchChangeService
     registration: RegistrationService
@@ -120,6 +122,7 @@ def create_services(
         dossier_changes=DossierChangeService(operations, normalize_export=_normalize_target_export),
         missions=MissionService(operations),
         inventory_changes=InventoryChangeService(operations),
+        dossier_puppets=DossierPuppets(operations),
         attachments=AttachmentService(operations, documents),
         batch_changes=BatchChangeService(operations),
         registration=RegistrationService(operations),

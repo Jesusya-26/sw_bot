@@ -27,7 +27,14 @@ from sw_bot.database.models.inventory import InventoryItem, ItemModification, It
 from sw_bot.database.models.inventory_effects import RequestInventoryEffect
 from sw_bot.database.models.inventory_instances import InstanceSealingProfile, ItemMountHost, ItemMountInstallation
 from sw_bot.database.models.inventory_profiles import ContainerProfile, PuppetComponentProfile
-from sw_bot.database.models.puppets import PuppetAssembly, PuppetChakraCore, PuppetInstallation, PuppetPart
+from sw_bot.database.models.puppets import (
+    DossierPuppet,
+    DossierPuppetModule,
+    PuppetAssembly,
+    PuppetChakraCore,
+    PuppetInstallation,
+    PuppetPart,
+)
 from sw_bot.database.models.shinobi import (
     Character,
     CharacterBattleStatistic,

@@ -118,7 +118,7 @@ class WorkflowService:
         *,
         telegram_id: int,
         character_id: int,
-        url: str,
+        url: str | list[str],
         post_type: str,
         submission_key: str | None = None,
         posted_at: datetime | None = None,
@@ -229,6 +229,12 @@ class WorkflowService:
             resolutions=resolutions,
             expected_revision=expected_revision,
             expected_version=expected_version,
+        )
+
+    async def confirm_import_clan(self, *, telegram_id: int, request_id: int, expected_revision: int) -> DraftDTO:
+        """Record an explicit clan correction in an initial dossier review."""
+        return await self.moderation.confirm_import_clan(
+            telegram_id=telegram_id, request_id=request_id, expected_revision=expected_revision
         )
 
     async def preview_decision(self, *, telegram_id: int, request_id: int) -> DecisionPreview:

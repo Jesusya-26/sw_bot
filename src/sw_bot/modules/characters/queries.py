@@ -236,7 +236,12 @@ class CharacterReadService:
         return await self.list_visible(telegram_id=telegram_id, cursor=cursor, archived=True)
 
     async def get_dossier(
-        self, *, telegram_id: int, character_id: int, sections: tuple[str, ...] | None = None
+        self,
+        *,
+        telegram_id: int,
+        character_id: int,
+        sections: tuple[str, ...] | None = None,
+        administrative: bool = False,
     ) -> DossierView:
         """Read a private dossier after checking current ownership and village scope.
 
@@ -257,7 +262,7 @@ class CharacterReadService:
             )
             if character is None:
                 raise CharacterNotFoundError(character_id)
-            await require_character_access(connection, operation.actor, character)
+            await require_character_access(connection, operation.actor, character, admin=administrative)
             projection = DossierProjection(connection, operation.actor, character)
             return DossierView(
                 character_id=character_id,

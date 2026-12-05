@@ -1,10 +1,12 @@
 """Serve Mini App page templates and public assets from the packaged web directory."""
 
+from html import escape
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 
+from sw_bot import __version__
 from sw_bot.interfaces.documents.dossier import FONT_DIRECTORY
 from sw_bot.interfaces.http.web_http import PRIVATE
 
@@ -55,6 +57,7 @@ ASSET_TYPES = {
     "player-dossier-view.css": "text/css",
     "player-dossier-view.js": "text/javascript",
     "player-dossier-work.js": "text/javascript",
+    "player-puppets.js": "text/javascript",
     "player-section-editor.js": "text/javascript",
     "player-ui.js": "text/javascript",
     "player-forms.js": "text/javascript",
@@ -84,7 +87,7 @@ ASSET_TYPES = {
 FONTS = {"GolosText-Variable.ttf", "Manrope-Variable.ttf", "NotoSerif-Regular.ttf", "NotoSerif-Bold.ttf"}
 
 
-def mini_app_page(filename: str, *, model_viewer: bool = False) -> FileResponse:
+def mini_app_page(filename: str, *, model_viewer: bool = False) -> HTMLResponse:
     """Return a data-free shell and its Content Security Policy.
 
     Model Viewer pages additionally need WebAssembly, blob connections, and the
@@ -98,9 +101,9 @@ def mini_app_page(filename: str, *, model_viewer: bool = False) -> FileResponse:
         f"img-src 'self' blob:; font-src 'self'; connect-src {connect}; "
         "frame-ancestors https://web.telegram.org; base-uri 'none'; form-action 'none'"
     )
-    return FileResponse(
-        WEB / filename,
-        media_type="text/html",
+    markup = (WEB / filename).read_text(encoding="utf-8")
+    return HTMLResponse(
+        markup.replace("{{bot_version}}", escape(__version__)),
         headers={**PRIVATE, "Content-Security-Policy": policy, "Referrer-Policy": "no-referrer"},
     )
 

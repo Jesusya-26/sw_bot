@@ -374,6 +374,12 @@ function updateProfileFields() {
   };
   showFor("container_profile.paper_grade", "container_profile.storage_kind", "sealing");
   showFor("puppet_component_profile.agility", "puppet_component_profile.component_kind", "mobility");
+  if (state.kind === "element" && !fieldValue("fields.hidden_mechanics")) {
+    showFor("fields.hidden_mechanics", "fields.kind", "kekkei_genkai");
+  } else {
+    const mechanics = document.querySelector('[data-field-path="fields.hidden_mechanics"]');
+    if (mechanics) mechanics.hidden = false;
+  }
 }
 
 function updateActivation() {
@@ -415,12 +421,14 @@ function fieldEditor(spec) {
       const value = choice ? (["reference", "integer"].includes(spec.type) ? String(choice.value) : choice.value) : spec.nullable ? null : undefined;
       setField(spec, value);
       if (spec.path === "fields.rank") updateActivation();
-      if (spec.path.endsWith(".storage_kind") || spec.path.endsWith(".component_kind")) updateProfileFields();
+      if (spec.path === "fields.kind" || spec.path.endsWith(".storage_kind") || spec.path.endsWith(".component_kind")) {
+        updateProfileFields();
+      }
     });
     content.append(select);
   } else if (["integer", "decimal", "text"].includes(spec.type)) {
     const name = spec.path.split(".")[1];
-    const multiline = ["description", "bonuses"].includes(name);
+    const multiline = ["description", "bonuses", "hidden_mechanics"].includes(name);
     const input = element(multiline ? "textarea" : "input");
     field.classList.toggle("catalog-wide", multiline);
     if (spec.type === "integer") input.inputMode = "numeric";

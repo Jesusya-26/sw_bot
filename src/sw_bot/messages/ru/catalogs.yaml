@@ -1,5 +1,5 @@
 catalog_admin_ui.text_03: Снаряжение
-catalog_admin_ui.text_04: Кланы и родословные
+catalog_admin_ui.text_04: Происхождение
 catalog_admin_ui.text_05: Стихии и геномы
 catalog_admin_ui.require_admin.text_01: Управление общими справочниками доступно только суперадминистратору.
 catalog_batch_sources._object.text_01: 'Поле JSON указано дважды: {key}.'

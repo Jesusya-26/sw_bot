@@ -10,7 +10,7 @@ from sw_bot.interfaces.telegram.text import in_workspace
 from sw_bot.messages import text as copy_text
 from sw_bot.modules.catalogs.element_controls import control_stat_label
 from sw_bot.modules.characters.stat_groups import STAT_GROUPS, stat_group
-from sw_bot.modules.workflow.contracts import normalize_post_url
+from sw_bot.modules.workflow.contracts import normalize_post_url, post_links
 
 from .change_input import effect_menu, open_batch
 from .change_summary_view import show_change_summary, summary_back
@@ -353,7 +353,7 @@ async def _choice_adjust_confirm(message, services, telegram_id, state, value):
         request = await services.posts.submit_post(
             telegram_id=telegram_id,
             character_id=data["character_id"],
-            url=data["url"],
+            url=post_links(data),
             post_type=data["post_type"],
             requested_changes=data["effects"],
             comment=data["description"],

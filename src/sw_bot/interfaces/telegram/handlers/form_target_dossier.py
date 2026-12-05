@@ -10,14 +10,14 @@ from sw_bot.interfaces.telegram.controls import number
 from sw_bot.messages import text as copy_text
 from sw_bot.shared.errors.common import AccessDeniedError
 
-from .change_summary_view import show_change_summary
+from .change_summary_view import show_change_summary, target_admin_mode
 from .form_common import choose_state
 from .navigation import request_card
 from .source_uploads import download_dossier_source
 
 
 async def resume_target(message, services, telegram_id, action, parts):
-    """Open an owned character's target editor from its card or a decision."""
+    """Open an authorized character's target editor from its card or a decision."""
     if action != "targetresume" or len(parts) != 1:
         return False
     await target_prompt(message, services, telegram_id, {"character_id": number(parts[0])}, None)
@@ -25,20 +25,28 @@ async def resume_target(message, services, telegram_id, action, parts):
 
 
 async def target_prompt(message, services, telegram_id, payload, previous):
-    """Open the target input for the player's current character."""
+    """Open the target input for the owner or a currently scoped administrator."""
     character_id = payload["character_id"]
-    current = await services.character_queries.get_current(telegram_id=telegram_id)
-    if current is None or current.character_id != character_id:
+    administrative = await target_admin_mode(services, telegram_id, character_id)
+    if administrative is None:
         raise AccessDeniedError(character_id, "target_dossier")
-    data = payload
-    if payload.get("mode") != "target":
+    if payload.get("mode") == "target":
+        data = {**payload, "administrative": administrative}
+    else:
         saved = await services.conversations.get_character_draft(
             telegram_id=telegram_id, character_id=character_id, mode="target"
         )
         if saved and saved.payload.get("target_text"):
-            await show_change_summary(message, services, telegram_id, saved.payload, previous, recover=True)
+            await show_change_summary(
+                message,
+                services,
+                telegram_id,
+                {**saved.payload, "administrative": administrative},
+                previous,
+                recover=True,
+            )
             return
-        data = {"character_id": character_id, "mode": "target"}
+        data = {"character_id": character_id, "mode": "target", "administrative": administrative}
     values = [(copy_text("changes.target.template"), "template")]
     if data.get("target_text"):
         values.append((copy_text("changes.summary.back"), "back"))
@@ -63,7 +71,9 @@ async def choose_target(message, services, telegram_id, state, value):
     if value != "template":
         raise ConflictError(copy_text("application._cancel_input.text_01"))
     text = await services.dossier_changes.get_target_text(
-        telegram_id=telegram_id, character_id=state.payload["character_id"]
+        telegram_id=telegram_id,
+        character_id=state.payload["character_id"],
+        administrative=state.payload.get("administrative", False),
     )
     await message.answer_document(
         BufferedInputFile(text.encode("utf-8"), filename="dossier-target.txt"),
@@ -100,6 +110,7 @@ async def submit_target(message, services, telegram_id, state):
             basis_url=data.get("basis_url"),
             recipient_user_ids=data.get("recipient_user_ids"),
             telegram_draft=(state.draft_id, state.revision),
+            administrative=data.get("administrative", False),
         )
     except ConflictError:
         await show_change_summary(message, services, telegram_id, data, state, refreshed=True)

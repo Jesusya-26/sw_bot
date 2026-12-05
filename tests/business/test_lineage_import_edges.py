@@ -5,7 +5,12 @@ from pathlib import Path
 from unittest.mock import AsyncMock, patch
 from uuid import uuid4
 
-from sw_bot.interfaces.cli import lineages
+try:
+    import sw_bot.interfaces.cli.lineages as lineages
+except ModuleNotFoundError as error:
+    if error.name != "sw_bot.interfaces.cli.lineages":
+        raise
+    raise unittest.SkipTest("requires the local lineages CLI") from error
 
 
 class LineageImportOutputTests(unittest.TestCase):

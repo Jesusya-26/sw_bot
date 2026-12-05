@@ -132,7 +132,11 @@ function coverFacts(character, appearance) {
     const value = raw && typeof raw === "object" ? raw.name : raw;
     if (!Object.hasOwn(coverLabels, field) || value === null || value === undefined || value === "") continue;
     const row = node("div");
-    row.append(node("dt", coverLabels[field]), node("dd", display(value)));
+    const detail = node("dd", display(value));
+    if (character.presentation_mode && field === "clan") {
+      detail.replaceChildren(spoiler(node("span", display(value)), true));
+    }
+    row.append(node("dt", coverLabels[field]), detail);
     facts.append(row);
   }
   return facts;
@@ -156,7 +160,25 @@ function coverScreen(character, loadImage) {
   return cover;
 }
 
-function renderGroup(group, {title = true, skip = []} = {}) {
+function spoiler(content, inline = false) {
+  const mask = node(inline ? "span" : "div", "", "dossier-spoiler");
+  const reveal = button("Раскрыть скрытые данные", "dossier-spoiler-reveal");
+  content.classList.add("dossier-spoiler-content");
+  content.inert = true;
+  mask.append(content, reveal);
+  reveal.addEventListener("click", () => {
+    const hadFocus = document.activeElement === reveal;
+    content.inert = false;
+    mask.replaceWith(content);
+    if (hadFocus) {
+      if (!content.matches("summary, a[href], button, [tabindex]")) content.tabIndex = -1;
+      content.focus({preventScroll: true});
+    }
+  });
+  return mask;
+}
+
+function renderGroup(group, {title = true, skip = [], presenting = false} = {}) {
   const result = node("div", "", "dossier-view-group");
   if (title && group.title) result.append(node("h4", group.title));
   const entries = (group.entries || []).filter((entry) => !skip.includes(entry.label));
@@ -169,6 +191,7 @@ function renderGroup(group, {title = true, skip = []} = {}) {
       const text = entry.label === "Вместимость" ? formatLoad(entry.value) : display(entry.value, entry.numeric);
       const link = externalLink(text, entry.href);
       if (link) value.append(link);
+      else if (presenting && entry.label === "Клан") value.append(spoiler(node("span", text), true));
       else value.textContent = text;
       row.append(label, value);
       data.append(row);
@@ -196,14 +219,15 @@ const equipmentCategories = [
   ["other", "Без указанного места"],
 ];
 
-function renderStat(group) {
+function renderStat(group, presenting = false) {
   const card = node("div", "", "dossier-stat");
   const summary = node("div", "", "dossier-stat-heading");
   summary.append(node("h5", group.title));
-  summary.append(node("strong", display(group.summary, true)));
+  const total = node("strong", display(group.summary, true));
+  summary.append(presenting ? spoiler(total, true) : total);
   card.append(summary);
   const details = renderGroup(group, {title: false, skip: ["Итого"]});
-  if (details.childElementCount) card.append(details);
+  if (details.childElementCount) card.append(presenting ? spoiler(details) : details);
   return card;
 }
 
@@ -234,13 +258,15 @@ function renderEquipment(group) {
   return card;
 }
 
-function renderWallet(groups, context) {
+function renderWallet(groups, context, presenting = false) {
   const entries = groups.flatMap((group) => group.entries || []);
   const balances = node("dl", "", "dossier-wallet-balances");
   const amounts = entries.map(({label, value}) => {
     const card = node("div");
-    const amount = node("dd", display(value, true));
-    card.append(node("dt", label), amount);
+    const amount = node("span", display(value, true));
+    const valueCell = node("dd");
+    valueCell.append(presenting ? spoiler(amount, true) : amount);
+    card.append(node("dt", label), valueCell);
     balances.append(card);
     return amount;
   });
@@ -320,7 +346,7 @@ function renderWallet(groups, context) {
   return wallet;
 }
 
-function categorized(section, container, context) {
+function categorized(section, container, context, presenting) {
   const stats = section.key === "stats";
   const categories = stats ? statCategories : equipmentCategories;
   const valid = new Set(categories.map(([key]) => key));
@@ -333,18 +359,25 @@ function categorized(section, container, context) {
     block.dataset.category = category;
     const title = node("h4", label);
     if (category === "carried" && load) {
-      title.append(node("span", formatLoad(load.summary), "dossier-carried-load"));
+      const amount = node("span", formatLoad(load.summary), "dossier-carried-load");
+      title.append(presenting ? spoiler(amount, true) : amount);
     }
     block.append(title);
-    const grid = category === "wallet" ? renderWallet(items, context)
+    const grid = category === "wallet" ? renderWallet(items, context, presenting)
       : node("div", "", stats ? "dossier-stat-grid" : "dossier-item-list");
-    if (category !== "wallet") grid.append(...items.map(stats ? renderStat : renderEquipment));
+    if (category !== "wallet") {
+      grid.append(...items.map((item) => {
+        if (stats) return renderStat(item, presenting);
+        const equipment = renderEquipment(item);
+        return presenting ? spoiler(equipment) : equipment;
+      }));
+    }
     block.append(grid);
     container.append(block);
   }
 }
 
-function renderStatistics(groups, container) {
+function renderStatistics(groups, container, presenting) {
   for (const [category, title] of [
     ["battles", "Бои"], ["missions", "Миссии"], ["teams", "Команды"], ["reputation", "Репутация"],
   ]) {
@@ -401,15 +434,20 @@ function renderStatistics(groups, container) {
         teams: "Нет активных команд.", reputation: "Репутация ещё не записана."};
       block.append(node("p", messages[category], "dossier-view-empty"));
     }
+    if (presenting && entries.length) {
+      const body = node("div");
+      body.append(...[...block.children].slice(1));
+      block.append(spoiler(body));
+    }
     container.append(block);
   }
 }
 
-function sectionGroups(section, context) {
+function sectionGroups(section, context, presenting = false) {
   const groups = node("div", "", "dossier-view-groups");
   groups.dataset.section = section.key;
-  if (["stats", "equipment"].includes(section.key)) categorized(section, groups, context);
-  else if (section.key === "statistics") renderStatistics(section.groups || [], groups);
+  if (["stats", "equipment"].includes(section.key)) categorized(section, groups, context, presenting);
+  else if (section.key === "statistics") renderStatistics(section.groups || [], groups, presenting);
   else {
     const development = section.groups?.filter((group) => group.category === "development") || [];
     const stageGroup = development.find((group) => group.key === "genomes" || group.title === "Геномы")
@@ -425,11 +463,11 @@ function sectionGroups(section, context) {
         ).filter(Boolean);
         if (tags.length) heading.append(node("span", tags.join(" · "), "dossier-technique-subtype"));
         grouped.prepend(heading);
-        groups.append(grouped);
+        groups.append(presenting ? spoiler(grouped) : grouped);
         continue;
       }
       if (section.key === "overview" && group.category === "profile") {
-        const facts = renderGroup(group, {skip: profileLinks});
+        const facts = renderGroup(group, {skip: profileLinks, presenting});
         if (facts.querySelector("dl")) groups.append(facts);
         const links = group.entries.filter((entry) => profileLinks.includes(entry.label));
         if (links.length) groups.append(renderGroup({title: "Анкета и происхождение", entries: links}));
@@ -447,7 +485,17 @@ function sectionGroups(section, context) {
         edit.prepend(heading);
         rendered.append(region);
       }
-      if (rendered.childElementCount) groups.append(rendered);
+      if (rendered.childElementCount) {
+        if (presenting && section.key === "overview" && group.category === "development") {
+          const value = rendered.querySelector(".dossier-view-prose");
+          if (value) {
+            const body = node("div");
+            value.replaceWith(spoiler(body));
+            body.append(value);
+          }
+          groups.append(rendered);
+        } else groups.append(presenting ? spoiler(rendered) : rendered);
+      }
     }
   }
   if (!groups.childElementCount) groups.append(node("p", "Сведений пока нет.", "dossier-view-empty"));
@@ -562,9 +610,9 @@ function mountEditor(header, section, context, editLabel, toggleValues) {
   return region;
 }
 
-function appendSection(panel, heading, section, context) {
-  const values = sectionGroups(section, context);
-  if (!editableSections.has(section.key)) {
+function appendSection(panel, heading, section, context, presenting) {
+  const values = sectionGroups(section, context, presenting);
+  if (!context || !editableSections.has(section.key)) {
     panel.append(heading, values);
     return;
   }
@@ -578,9 +626,14 @@ function appendSection(panel, heading, section, context) {
     if (section.key === "equipment") values.hidden = open && contents.length === values.childElementCount;
   });
   panel.append(header, values, region);
+  if (section.key === "equipment") {
+    const puppets = node("a", "Марионетки", "player-control");
+    puppets.href = "#puppets";
+    header.append(puppets);
+  }
 }
 
-function renderBlock(block, sections, loadImage, index, context) {
+function renderBlock(block, sections, loadImage, index, context, presenting) {
   const section = block.kind === "section" ? sections.get(block.section) : null;
   if (block.kind === "section" && !section) return null;
   const title = block.title || section?.title || (block.kind === "image" ? "Иллюстрация" : "Заметка");
@@ -589,7 +642,7 @@ function renderBlock(block, sections, loadImage, index, context) {
   heading.id = "dossier-block-" + (index + 1);
   heading.tabIndex = -1;
   panel.setAttribute("aria-labelledby", heading.id);
-  if (section) appendSection(panel, heading, section, context);
+  if (section) appendSection(panel, heading, section, context, presenting);
   else panel.append(heading);
   if (block.kind === "image") {
     const figure = node("figure", "", "dossier-view-figure");
@@ -599,7 +652,10 @@ function renderBlock(block, sections, loadImage, index, context) {
         if (!available) figure.append(node("p", "Изображение недоступно.", "dossier-view-empty"));
       });
   }
-  if (!section && block.body) panel.append(node("p", block.body, "dossier-view-prose"));
+  if (!section && block.body) {
+    const text = node("p", block.body, "dossier-view-prose");
+    panel.append(presenting ? spoiler(text) : text);
+  }
   const contents = node("a", "К оглавлению ↑", "dossier-contents-link");
   contents.href = "#dossier-contents-toggle";
   contents.addEventListener("click", (event) => {
@@ -695,6 +751,24 @@ export async function mountDossier(context) {
     context.actions.append(routeLink("Мои заявки", "requests", "player-button"));
     return;
   }
+  const presenting = Boolean(character.presentation_mode);
+  const presentation = button(presenting ? "Отключить спойлеры" : "Скрыть игровые данные", "player-button");
+  presentation.addEventListener("click", async () => {
+    presentation.disabled = true;
+    try {
+      await context.json("/dossier/presentation", {
+        method: "POST", body: JSON.stringify({enabled: !presenting}),
+      });
+      if (context.active()) context.navigate("dossier");
+    } catch (failure) {
+      presentation.disabled = false;
+      if (context.active() && !context.handleAuth(failure)) empty(context.content, failure.message);
+    }
+  });
+  context.actions.append(presentation);
+  if (presenting) {
+    context.content.append(node("p", "Нажми на скрытое поле, чтобы раскрыть его.", "player-notice"));
+  }
 
   const appearanceLink = node("a", "Оформление досье", "player-button");
   appearanceLink.href = "/app/dossier?character=" + encodeURIComponent(character.id) + "&from=player";
@@ -739,8 +813,12 @@ export async function mountDossier(context) {
     ...context, characterId: character.id, onDossierDraft: updateDraftCount,
     openProfile: (region, active) => context.openProfile(region, active, character, updateDraftCount),
   };
-  const visible = (character.appearance?.blocks ?? defaultBlocks(sections)).filter((block) => block.visible);
-  const blocks = visible.map((block, index) => renderBlock(block, sections, loadImage, index, editContext)).filter(Boolean);
+  const visible = (character.appearance?.blocks ?? defaultBlocks(sections)).filter(
+    (block) => block.visible,
+  );
+  const blocks = visible.map(
+    (block, index) => renderBlock(block, sections, loadImage, index, editContext, presenting),
+  ).filter(Boolean);
   if (blocks.length) {
     const pages = node("div", "", "dossier-view-pages dossier-view-paper");
     pages.append(...blocks.map(({panel}) => panel));
@@ -748,7 +826,9 @@ export async function mountDossier(context) {
   }
   const shown = new Set(visible.filter(({kind}) => kind === "section").map(({section}) => section));
   const other = [...sections.values()].filter(({key}) => !shown.has(key)).map(
-    ({key}, index) => renderBlock({kind: "section", section: key}, sections, loadImage, visible.length + index, editContext),
+    ({key}, index) => renderBlock(
+      {kind: "section", section: key}, sections, loadImage, visible.length + index, editContext, presenting,
+    ),
   );
   if (other.length) column.append(otherSections(other, context.route?.section));
   if (blocks.length || other.length) {

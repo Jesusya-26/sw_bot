@@ -144,9 +144,23 @@ def _extract_pdf(content: bytes, *, strip_page_numbers: bool = False) -> str:
         size = 0
         for number, page in enumerate(reader.pages, 1):
             text = page.extract_text() or ""
-            size += len(text)
-            if size > MAX_TEXT_CHARACTERS:
+            remaining = MAX_TEXT_CHARACTERS - size
+            if len(text) > remaining:
                 raise DocumentExtractionError(copy_text("documents.extract.extract_text.text_07"))
+            # Some PDFs emit each word on its own line, including list markers.
+            bare_bullets = sum(line.strip() == "•" for line in text.splitlines())
+            if bare_bullets:
+                try:
+                    positioned = page.extract_text(extraction_mode="layout", layout_mode_space_vertically=False)
+                except (PyPdfError, ValueError):
+                    positioned = ""
+                if (
+                    0 < len(positioned) <= remaining
+                    and sum(line.strip() == "•" for line in positioned.splitlines()) < bare_bullets
+                    and "".join(positioned.split()) == "".join(text.split())
+                ):
+                    text = positioned
+            size += len(text)
             if strip_page_numbers:
                 first, separator, body = text.lstrip().partition("\n")
                 if separator and first.strip() == str(number):

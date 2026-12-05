@@ -32,6 +32,7 @@ class TelegramUser(DeclarativeBase):
     is_blocked = sa.Column(sa.Boolean(), nullable=False, server_default=sa.text("false"))
     is_superadmin = sa.Column(sa.Boolean(), nullable=False, server_default=sa.text("false"))
     is_questionnaire_reviewer = sa.Column(sa.Boolean(), nullable=False, server_default=sa.text("false"))
+    is_presentation_mode = sa.Column(sa.Boolean(), nullable=False, server_default=sa.text("false"))
     created_at = created_at_column()
     updated_at = updated_at_column()
 

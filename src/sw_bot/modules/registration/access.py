@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field, fields
 
 import sqlalchemy as sa
+from sqlalchemy.sql.functions import count
 
 from sw_bot.application.errors import ApplicationValidationError
 from sw_bot.database import models as db
@@ -167,6 +168,38 @@ def require_registration_references(registration: RegistrationState, *, village_
         raise ApplicationValidationError(copy_text("registration.access.require_registration_references.text_01"))
 
 
+async def require_clan_for_village(connection, clan_id, village_id):
+    """Check that the chosen clan is global or belongs to the character's village."""
+    if clan_id is None:
+        return
+    clan = await one(connection, db.Clan, db.Clan.clan_id == clan_id)
+    if clan is None or clan["village_id"] not in {None, village_id}:
+        raise ApplicationValidationError(copy_text("registration.clan_wrong_village"))
+
+
+async def require_role_slot(connection, clan_id, *, lock=False):
+    """Check role capacity and serialize placement when called from a decision."""
+    if clan_id is None:
+        return
+    query = sa.select(db.Clan.name, db.Clan.role_capacity).where(
+        db.Clan.clan_id == clan_id, db.Clan.role_capacity.is_not(None)
+    )
+    if lock:
+        query = query.with_for_update()
+    role = (await connection.execute(query)).mappings().one_or_none()
+    if role is None:
+        return
+    occupied = (
+        await connection.execute(
+            sa.select(count())
+            .select_from(db.Character)
+            .where(db.Character.clan_id == clan_id, db.Character.status == "active")
+        )
+    ).scalar_one()
+    if occupied >= role["role_capacity"]:
+        raise ApplicationValidationError(copy_text("registration.role_full", name=role["name"]))
+
+
 async def validate_registration_decision(connection, row, payload):
     """Validate only entry documents; registration never creates character effects."""
     detail = await one(
@@ -202,4 +235,8 @@ async def validate_registration_decision(connection, row, payload):
         clan = await one(connection, db.Clan, db.Clan.clan_id == normalized["clan_id"])
         if clan is None or clan["village_id"] not in {None, normalized["village_id"]}:
             issues.append(copy_text("registration.access.validate_registration_decision.text_06"))
+        try:
+            await require_role_slot(connection, normalized["clan_id"])
+        except ApplicationValidationError as exc:
+            issues.append(exc.public_message)
     return issues

@@ -19,7 +19,7 @@ The API binds to port 8080 inside Compose. Publish the Mini App through an HTTPS
 
 ## Operations
 
-Grafana is available at [localhost:3000](http://127.0.0.1:3000). Provisioning creates dashboards for Linux, PostgreSQL, MinIO, API and Mini App, Telegram bot, and the telemetry pipeline. Prometheus and Jaeger default to loopback ports 9090 and 16686. Use an SSH tunnel or an authenticated reverse proxy for remote access. The PostgreSQL, MinIO, telemetry ingest, and OpenSearch ports stay inside Compose. MinIO's unauthenticated metrics endpoint is reachable on the container network. Keep the MinIO service port internal or restrict that endpoint at your proxy.
+Grafana is available at [localhost:3000](http://127.0.0.1:3000). Provisioning creates dashboards for Linux, PostgreSQL, MinIO, API and Mini App, Telegram bot, and the telemetry pipeline. Prometheus and Jaeger default to loopback ports 9090 and 16686. On the `shinobi.jesusya.org` host, Nginx exposes Grafana at `/grafana/` and Prometheus at `/prometheus/` over HTTPS with HTTP Basic authentication; Grafana also requires its own login. The Nginx location rules are in [nginx.monitoring.locations](nginx.monitoring.locations). The PostgreSQL, MinIO, telemetry ingest, and OpenSearch ports stay inside Compose. MinIO's unauthenticated metrics endpoint is reachable on the container network. Keep the MinIO service port internal or restrict that endpoint at your proxy.
 
 Prometheus scrapes the API, bot, Linux host, PostgreSQL, MinIO and telemetry components. The Linux dashboard shows the machine running Docker Engine, which is the Linux VM under Docker Desktop. Prometheus retains up to 30 days or 8 GB, whichever limit is reached first. [Scrape configuration](configs/prometheus.yml)
 

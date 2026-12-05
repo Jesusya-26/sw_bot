@@ -30,6 +30,7 @@ from sw_bot.modules.dossiers.target_text import (
     read_target,
     reference,
     reject,
+    split_target_puppets,
     stat_values,
     uncell,
 )
@@ -40,6 +41,7 @@ from sw_bot.modules.workflow.access import load_character_context
 from sw_bot.modules.workflow.profiles import profile_snapshot
 from sw_bot.modules.workflow.proposals import project_proposal
 from sw_bot.modules.workflow.section_fields import STAT_FIELDS
+from sw_bot.modules.workflow.target_puppets import resolve_target_puppets, target_puppet_preview
 
 ID_FIELDS = {
     "stats": "stat_type_id",
@@ -613,7 +615,7 @@ def _merge_owner_effects(effects, owner_effects):
             effects.append(owner_effect)
 
 
-async def _project_target(connection, actor, character_id, effects, lock):
+async def _project_target(connection, actor, character_id, effects, *, lock=False, administrative=False):
     """Pin existing item changes to the current inventory state before projection."""
     if not effects:
         return []
@@ -623,24 +625,33 @@ async def _project_target(connection, actor, character_id, effects, lock):
         for effect in concrete_items:
             effect.setdefault("expected_state", inventory["state_token"])
     _, changes = await project_proposal(
-        connection, actor, character_id, [{**effect, "character_id": character_id} for effect in effects], lock=lock
+        connection,
+        actor,
+        character_id,
+        [{**effect, "character_id": character_id} for effect in effects],
+        lock=lock,
+        administrative=administrative,
     )
     return changes
 
 
-async def compare_target(operation, character, text, export, *, lock=False):
+async def compare_target(operation, character, text, export, *, lock=False, administrative=False):
     """Normalize edited text and bind the projected changes to saved character data."""
     connection, actor = operation.connection, operation.actor
     character_id = character["character_id"]
-    source, display_changes, owners, whole = await _normalize_target_source(connection, actor, character, text, export)
-    sections, complete = read_target(source, character_id)
+    source, blocks = (text, []) if export.player else split_target_puppets(text)
+    source, display_changes, owners, whole = await _normalize_target_source(
+        connection, actor, character, source, export
+    )
+    sections, complete = read_target(source, character_id, allow_empty=bool(blocks))
     data = await target_data(connection, actor, character, sections, projected=whole)
     profile = _profile_changes(character, sections["profile"]) if "profile" in sections else []
     effects = await _target_effects(connection, character, data, sections, complete)
     if owners:
         _merge_owner_effects(effects, await export.resolve_owners(connection, actor, character, owners))
-    changes = await _project_target(connection, actor, character_id, effects, lock)
+    changes = await _project_target(connection, actor, character_id, effects, lock=lock, administrative=administrative)
     game_proof = await target_game_proof(connection, changes)
+    puppets = await resolve_target_puppets(connection, character["user_id"], blocks)
     proof = digest(
         [
             actor.user_id,
@@ -651,10 +662,19 @@ async def compare_target(operation, character, text, export, *, lock=False):
             game_proof,
         ]
     )
+    if puppets:
+        proof = digest([proof, puppets])
+    if administrative:
+        proof = digest(["staff", character["user_id"], proof])
+    puppet_changes = [
+        {"effect": {"kind": "puppet", "character_id": character_id}, **target_puppet_preview(puppet)}
+        for puppet in puppets
+    ]
     return {
         "effects": [row["effect"] for row in profile + changes],
-        "changes": profile + changes,
+        "changes": profile + changes + puppet_changes,
         "proof": proof,
         "game_proof": game_proof,
+        **({"puppets": puppets} if puppets else {}),
         **({"display_changes": display_changes} if display_changes is not None else {}),
     }

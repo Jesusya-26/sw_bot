@@ -20,6 +20,8 @@ from opentelemetry.sdk._logs import (
 from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
 from opentelemetry.util.types import Attributes
 
+from sw_bot import __version__
+
 from .config import ExporterConfig, FileLogger, LoggingConfig, LoggingLevel, StderrFormat
 from .otel_agent import get_resource
 
@@ -28,7 +30,7 @@ def configure_logging(
     config: LoggingConfig,
     tracing_enabled: bool,
     service_name: str = "SWBot",
-    service_version: str = "1.0.0",
+    service_version: str = __version__,
 ) -> structlog.stdlib.BoundLogger:
     """Install structured logging processors and the enabled sinks on the process root logger."""
     common = [

@@ -19,7 +19,11 @@ async def registration_description(services, telegram_id, data):
     ]
     if data.get("clan_id") is not None:
         clan = await services.catalogs.get_entry(telegram_id=telegram_id, kind="clan", entry_id=data["clan_id"])
-        lines.append(copy_text("registration.registration_description.text_03", name=clan["name"]))
+        lines.append(
+            copy_text("registration.description_role", name=clan["name"])
+            if clan.get("affiliation_kind") == "role"
+            else copy_text("registration.registration_description.text_03", name=clan["name"])
+        )
     else:
         bonus = data.get("clanless_bonus_kind")
         lines.append(copy_text("registration.registration_description.text_04"))

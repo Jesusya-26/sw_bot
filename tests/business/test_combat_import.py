@@ -46,6 +46,10 @@ class CombatAccessTests(unittest.TestCase):
                 self.assertEqual(expected, accessible(technique, owner))
 
 
+@unittest.skipUnless(
+    (Path(__file__).parents[2] / "data/catalogs/combat-techniques/normalized.json").is_file(),
+    "requires the local combat catalog",
+)
 class CombatBundleTests(unittest.TestCase):
     def test_bundle_keeps_all_occurrences_once_and_loads_custom_costs(self):
         try:

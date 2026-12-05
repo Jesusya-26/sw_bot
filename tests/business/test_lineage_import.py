@@ -12,6 +12,7 @@ from sw_bot.database import models as db
 from tests.business.test_catalog_administration import CatalogAdministrationFixture
 
 
+@unittest.skipUnless(Path("data/catalogs/clans.json").is_file(), "requires the local lineage catalog")
 class LineageImportTests(CatalogAdministrationFixture, unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         super().setUp()

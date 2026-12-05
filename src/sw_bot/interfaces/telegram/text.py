@@ -73,7 +73,8 @@ async def send_text(
         options = {"workspace_view": workspace_view} if workspace_view is not None else {}
         render(text, keyboard, current_screen(), **options)
         return
-    parts = formatted_parts(text or copy_text("text.send_text.text_01"))
+    content = text or copy_text("text.send_text.text_01")
+    parts = formatted_parts(content, limit=4096 if getattr(content, "spoiler_spans", ()) else 3500)
     first_output = claim_inline_output(message)
     screen = current_screen()
     if screen is not None and (screen.images or message_scope(message) == screen.scope):

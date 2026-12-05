@@ -41,10 +41,11 @@ class CanonicalInventoryUpgradePostgresTests(unittest.IsolatedAsyncioTestCase):
     async def upgrade(self, module):
         engine = self.engine()
         try:
-            async with engine.begin() as connection:
+            async with engine.connect() as connection:
 
                 def run(sync):
-                    with Operations.context(MigrationContext.configure(sync)):
+                    context = MigrationContext.configure(sync)
+                    with context.begin_transaction(), Operations.context(context):
                         module.upgrade()
 
                 await connection.run_sync(run)

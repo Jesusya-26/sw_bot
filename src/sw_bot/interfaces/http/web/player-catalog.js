@@ -4,7 +4,7 @@ const kinds = {
   item: "Снаряжение",
   combat: "Боевые техники",
   social: "Социальные техники",
-  clan: "Кланы",
+  clan: "Происхождение",
   element: "Стихии и способности",
 };
 
@@ -30,6 +30,9 @@ function renderEntry(entry) {
   if (entry.description) article.append(node("p", entry.description, "player-reference-copy"));
   if (entry.bonuses) {
     article.append(node("h3", "Бонусы"), node("p", entry.bonuses, "player-reference-copy"));
+  }
+  if (entry.hidden_mechanics) {
+    article.append(node("h3", "Скрытые механики"), node("p", entry.hidden_mechanics, "player-reference-copy"));
   }
   if (entry.stages.length) {
     article.append(node("h3", "Стадии"));

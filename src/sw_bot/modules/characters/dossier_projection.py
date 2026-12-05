@@ -10,6 +10,7 @@ from sw_bot.modules.catalogs.technique_access import visibility as technique_vis
 from sw_bot.modules.catalogs.technique_views import linked_combat_view
 
 from .equipment_stats import load_worn_items, project_equipped_stats
+from .hidden_mechanics import public_definition, visible_mechanics
 from .inherited_features import project_inherited_features
 from .inventory_view import load_inventory
 
@@ -78,6 +79,7 @@ class DossierProjection:  # pylint: disable=too-few-public-methods
                     db.Element.is_dojutsu,
                     db.Element.stages,
                     db.Element.bonuses,
+                    db.Element.hidden_mechanics,
                     db.Element.abilities,
                     db.Element.source_url,
                     db.Element.source_sha256,
@@ -97,7 +99,7 @@ class DossierProjection:  # pylint: disable=too-few-public-methods
             .order_by(db.CharacterClass.character_class_id)
         )
         elements, genomes = [], []
-        feature_fields = {"abilities", "bonuses", "source_url", "source_sha256"}
+        feature_fields = {"abilities", "bonuses", "hidden_mechanics", "source_url", "source_sha256"}
         for source in await self._elements():
             element = {key: value for key, value in source.items() if key not in feature_fields}
             stage = next(
@@ -123,7 +125,16 @@ class DossierProjection:  # pylint: disable=too-few-public-methods
                 .mappings()
                 .one_or_none()
             )
-        features.extend(project_inherited_features(clan, await self._elements()))
+
+        async def authorized(kind, definition):
+            return {
+                **public_definition(definition),
+                "hidden_mechanics": await visible_mechanics(self.connection, self.actor, kind, definition),
+            }
+
+        clan = await authorized("clan", clan) if clan is not None else None
+        elements = [await authorized("element", element) for element in await self._elements()]
+        features.extend(project_inherited_features(clan, elements))
         return features
 
     async def _reputation(self):

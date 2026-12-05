@@ -14,7 +14,6 @@ from sw_bot.application.identity import Actor
 from sw_bot.application.operations import OperationFactory
 from sw_bot.application.policies import require_owner, require_village_admin
 from sw_bot.database.models import (
-    CharacterPost,
     CharacterProfileRequestDetail,
     PostRequestDetail,
     Request,
@@ -22,6 +21,7 @@ from sw_bot.database.models import (
 )
 from sw_bot.messages import text as copy_text
 from sw_bot.modules.economy.effects import normalize_effects
+from sw_bot.modules.registration.access import require_clan_for_village
 from sw_bot.modules.shinobipass.access import require_membership
 from sw_bot.modules.workflow.access import WorkflowRow, load_character_context, load_request_context
 from sw_bot.modules.workflow.contracts import (
@@ -30,6 +30,7 @@ from sw_bot.modules.workflow.contracts import (
     normalize_post_batch,
     normalize_post_url,
     post_links,
+    stored_post_identity,
 )
 from sw_bot.modules.workflow.profiles import (
     ADMIN_PROFILE_FIELDS,
@@ -40,7 +41,7 @@ from sw_bot.modules.workflow.profiles import (
 )
 from sw_bot.modules.workflow.proposals import project_proposal
 from sw_bot.modules.workflow.queries import find_submission_retry, load_request_view
-from sw_bot.modules.workflow.storage import add, close_reviews, notify_reviewers, utcnow
+from sw_bot.modules.workflow.storage import accepted_post_identities, add, close_reviews, notify_reviewers, utcnow
 from sw_bot.shared.errors.common import AccessDeniedError
 
 
@@ -112,15 +113,7 @@ async def create_request_header(
 
 async def _ensure_posts_available(connection: AsyncConnection, character_id: int, urls: list[str]) -> None:
     """Reject collisions with accepted posts or any link in a pending submission."""
-    accepted = set(
-        (
-            await connection.execute(
-                sa.select(CharacterPost.normalized_url).where(
-                    CharacterPost.character_id == character_id, CharacterPost.normalized_url.in_(urls)
-                )
-            )
-        ).scalars()
-    )
+    accepted = await accepted_post_identities(connection, character_id)
     pending = (
         await connection.execute(
             sa.select(PostRequestDetail.url, RequestPayload.snapshot)
@@ -134,7 +127,9 @@ async def _ensure_posts_available(connection: AsyncConnection, character_id: int
             )
         )
     ).all()
-    queued = {link for url, snapshot in pending for link in post_links({**(snapshot or {}), "url": url})}
+    queued = {
+        stored_post_identity(link) for url, snapshot in pending for link in post_links({**(snapshot or {}), "url": url})
+    }
     for number, url in enumerate(urls, 1):
         if url in accepted or url in queued:
             if len(urls) > 1:
@@ -147,15 +142,18 @@ async def _ensure_posts_available(connection: AsyncConnection, character_id: int
             raise ConflictError(message)
 
 
-async def _store_post_proposal(connection, actor, character_id, request_id, requested_changes):
-    """Record normalized author changes while the owned character remains locked."""
-    _, changes = await project_proposal(connection, actor, character_id, requested_changes, lock=True)
+async def _store_post_proposal(connection, actor, character_id, request_id, urls, requested_changes):
+    """Record a link batch and any author changes under the same request."""
+    snapshot = {"post_urls": urls} if len(urls) > 1 else {}
+    if requested_changes:
+        _, changes = await project_proposal(connection, actor, character_id, requested_changes, lock=True)
+        snapshot["effects"] = [change["effect"] for change in changes]
     await add(
         connection,
         RequestPayload,
         request_id=request_id,
         schema_version=1,
-        snapshot={"effects": [change["effect"] for change in changes]},
+        snapshot=snapshot,
     )
 
 
@@ -220,7 +218,7 @@ class RequestSubmissions:
         *,
         telegram_id: int,
         character_id: int,
-        url: str,
+        url: str | list[str],
         post_type: str,
         submission_key: str | None = None,
         posted_at: datetime | None = None,
@@ -231,7 +229,7 @@ class RequestSubmissions:
         player_submission_key: str | UUID | None = None,
     ) -> RequestDTO:
         """Submit an owned active character's post exactly once per submission key."""
-        url = normalize_post_url(url)
+        urls = normalize_post_batch(url, post_type) if isinstance(url, list) else [normalize_post_url(url)]
         if post_type not in {"solo", "co_role"}:
             raise ApplicationValidationError(copy_text("workflow.submissions.RequestSubmissions.submit_post.text_01"))
         submission_key = submission_key or str(uuid4())
@@ -244,7 +242,7 @@ class RequestSubmissions:
                     actor,
                     "post",
                     player_submission_key,
-                    [character_id, url, post_type, comment],
+                    [character_id, urls if len(urls) > 1 else urls[0], post_type, comment],
                 )
             retry = await find_submission_retry(conn, actor, submission_key, "post")
             if retry:
@@ -254,20 +252,20 @@ class RequestSubmissions:
                 require_owner(actor, character["user_id"], entity="character", entity_id=character_id)
                 if character["status"] != "active":
                     raise ConflictError(copy_text("workflow.submissions.RequestSubmissions.submit_post.text_02"))
-            await _ensure_posts_available(conn, character_id, [url])
+            await _ensure_posts_available(conn, character_id, urls)
             request_id = await _write_post_request(
                 conn,
                 actor,
                 character,
                 key=submission_key,
-                url=url,
+                url=urls[0],
                 post_type=post_type,
                 posted_at=posted_at or utcnow(),
                 comment=comment or content,
             )
             await notify_reviewers(conn, request_id, character["village_id"], recipient_user_ids)
-            if requested_changes:
-                await _store_post_proposal(conn, actor, character_id, request_id, requested_changes)
+            if requested_changes or len(urls) > 1:
+                await _store_post_proposal(conn, actor, character_id, request_id, urls, requested_changes)
             return await load_request_view(conn, await load_request_context(conn, actor, request_id), viewer=actor)
 
     # pylint: disable-next=too-many-arguments
@@ -471,6 +469,8 @@ class RequestSubmissions:
                 if retry := await find_submission_retry(conn, actor, key, "character_profile"):
                     return retry
                 snapshot, _ = player_profile_candidate(character, profile_version, changes)
+            if snapshot["clan_id"] != character["clan_id"]:
+                await require_clan_for_village(conn, snapshot["clan_id"], snapshot["village_id"])
             return await _persist_profile(
                 conn,
                 actor,

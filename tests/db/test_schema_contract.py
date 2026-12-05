@@ -19,7 +19,7 @@ class SchemaContractTest(unittest.TestCase):
     def test_only_expected_postgresql_schemas_are_used(self) -> None:
         schemas = {table.schema for table in self.metadata.tables.values()}
         self.assertEqual(set(ALL_SCHEMAS), schemas)
-        self.assertEqual(104, len(self.metadata.tables))
+        self.assertEqual(106, len(self.metadata.tables))
 
     def test_required_domain_tables_are_registered(self) -> None:
         expected = {
@@ -40,6 +40,8 @@ class SchemaContractTest(unittest.TestCase):
             "inventory.item_templates",
             "inventory.inventory_items",
             "inventory.item_modifications",
+            "inventory.dossier_puppets",
+            "inventory.dossier_puppet_modules",
             "villages.villages",
             "villages.village_awareness",
             "villages.village_buildings",

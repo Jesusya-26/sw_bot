@@ -68,3 +68,29 @@ class AdminCharacterStatusTests(unittest.IsolatedAsyncioTestCase):
             telegram_id=804,
             expected=409,
         )
+
+    async def test_scoped_admin_can_assign_an_existing_character_to_a_clan(self):
+        with self.manager.engine.begin() as conn:
+            village = conn.scalar(sa.select(db.Character.village_id).where(db.Character.character_id == 41))
+            other_village = conn.scalar(
+                sa.select(db.Village.village_id).where(db.Village.village_id != village).limit(1)
+            )
+            conn.execute(
+                sa.insert(db.Clan),
+                [
+                    {"clan_id": 88, "village_id": village, "name": "Ушинатта"},
+                    {"clan_id": 89, "village_id": other_village, "name": "Другой клан"},
+                ],
+            )
+        state = await self.request(BASE, telegram_id=804)
+        change = {
+            "character_id": "41",
+            "profile_version": state["profile_version"],
+            "changes": {"clan_id": "88"},
+            "submission_key": str(uuid4()),
+        }
+        await self.request(BASE, {**change, "changes": {"clan_id": "89"}}, telegram_id=804, expected=400)
+        request = await self.request(BASE, change, telegram_id=804, expected=201)
+        await self.services.workflow.approve_request(telegram_id=803, request_id=int(request["id"]))
+        state = await self.request(BASE, telegram_id=804)
+        self.assertEqual({"id": "88", "name": "Ушинатта"}, state["current"]["clan"])

@@ -36,6 +36,28 @@ class IdentityService:  # pylint: disable=too-few-public-methods
         async with self._operations.by_telegram_id(telegram_id) as operation:
             return operation.actor
 
+    async def get_presentation_mode(self, *, telegram_id: int) -> bool:
+        """Read the authenticated viewer's dossier presentation preference."""
+        async with self._operations.by_telegram_id(telegram_id) as operation:
+            value = (
+                await operation.connection.execute(
+                    sa.select(TelegramUser.is_presentation_mode).where(TelegramUser.user_id == operation.actor.user_id)
+                )
+            ).scalar_one()
+            return bool(value)
+
+    async def set_presentation_mode(self, *, telegram_id: int, enabled: bool) -> bool:
+        """Change only the authenticated viewer's preference."""
+        if not isinstance(enabled, bool):
+            raise ValueError("Presentation mode must be a boolean")
+        async with self._operations.by_telegram_id(telegram_id) as operation:
+            await operation.connection.execute(
+                sa.update(TelegramUser)
+                .where(TelegramUser.user_id == operation.actor.user_id)
+                .values(is_presentation_mode=enabled)
+            )
+            return enabled
+
     async def get_player_profile(self, *, telegram_id: int) -> dict:
         """Read display fields of the authenticated Telegram account."""
         async with self._operations.by_telegram_id(telegram_id) as operation:

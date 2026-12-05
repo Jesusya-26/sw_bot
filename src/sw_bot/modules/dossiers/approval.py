@@ -37,10 +37,48 @@ from sw_bot.modules.dossiers.inventory_preflight import validate_inventory_prefl
 from sw_bot.modules.registration.access import (
     bind_registration_links,
     registration_for_request,
+    require_clan_for_village,
     require_registration_references,
+    require_role_slot,
 )
 from sw_bot.modules.workflow.storage import add, one, utcnow
 from sw_bot.shared.text import uppercase_initial
+
+
+def _clan_correction(registration, clan_id):
+    """Bind the reviewer correction to the registration and its previous origin."""
+    return {
+        "registration_request_id": registration.request_id,
+        "previous_clan_id": registration.clan_id,
+        "previous_clanless_bonus_kind": registration.clanless_bonus_kind,
+        "clan_id": clan_id,
+    }
+
+
+async def _check_import_origin(connection, registration, village, clan_id, correction):
+    """Verify that the dossier's origin matches the registration or an explicit correction."""
+    if village != registration.village_id or clan_id is None or clan_id == registration.clan_id:
+        require_registration_references(registration, village_id=village, clan_id=clan_id)
+        return
+    await require_clan_for_village(connection, clan_id, village)
+    if correction != _clan_correction(registration, clan_id):
+        raise ApplicationValidationError(copy_text("registration.dossier_confirm_clan_required"))
+
+
+async def import_clan_correction(connection, actor, row, payload):
+    """Capture an explicit clan correction for an already reviewed initial dossier."""
+    registration = await registration_for_request(connection, row)
+    if registration is None:
+        raise ApplicationValidationError(copy_text("registration.dossier_confirm_clan_unavailable"))
+    require_village_admin(actor, registration.village_id)
+    profile = payload["snapshot"]["profile"]
+    resolutions = payload["resolutions"]
+    village = await resolve(connection, "village", profile["village"], "profile.village", resolutions)
+    clan_id = await resolve(connection, "clan", profile["clan"], "profile.clan", resolutions)
+    if village != registration.village_id or clan_id is None or clan_id == registration.clan_id:
+        raise ApplicationValidationError(copy_text("registration.dossier_confirm_clan_unavailable"))
+    await require_clan_for_village(connection, clan_id, village)
+    return _clan_correction(registration, clan_id)
 
 
 async def validate_import(
@@ -76,9 +114,19 @@ async def validate_import(
     village = references.get("profile.village")
     if registration is not None:
         try:
-            require_registration_references(registration, village_id=village, clan_id=references.get("profile.clan"))
+            await _check_import_origin(
+                connection,
+                registration,
+                village,
+                references.get("profile.clan"),
+                payload.get("registration_clan_correction"),
+            )
         except ApplicationValidationError as exc:
             issues.append(exc.public_message)
+    try:
+        await require_role_slot(connection, references.get("profile.clan"))
+    except ApplicationValidationError as exc:
+        issues.append(exc.public_message)
     await require_subject_access(
         connection,
         actor,
@@ -185,6 +233,8 @@ async def apply_import(
     row: Mapping[str, Any],
     snapshot: Mapping[str, Any],
     resolutions: Mapping[str, Any],
+    *,
+    clan_correction: Mapping[str, Any] | None = None,
 ) -> int:
     """Materialize a reviewed dossier on the caller's decision transaction."""
     owner = row["submitter_user_id"]
@@ -209,8 +259,8 @@ async def apply_import(
     refs = await _materialize_references(connection, actor, owner, other, resolutions, created_techniques)
     profile = snapshot["profile"]
     if registration is not None:
-        require_registration_references(
-            registration, village_id=refs.get("profile.village"), clan_id=refs.get("profile.clan")
+        await _check_import_origin(
+            connection, registration, refs.get("profile.village"), refs.get("profile.clan"), clan_correction
         )
     await require_subject_access(
         connection,
@@ -223,6 +273,7 @@ async def apply_import(
     genome_stages, genome_issues = await resolve_genome_stages(connection, snapshot, refs, resolutions)
     if genome_issues:
         raise ApplicationValidationError("\n".join(genome_issues))
+    await require_role_slot(connection, refs.get("profile.clan"), lock=True)
     character_id = await add(
         connection,
         m.Character,

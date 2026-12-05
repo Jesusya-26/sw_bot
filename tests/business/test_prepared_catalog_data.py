@@ -15,6 +15,7 @@ from sw_bot.modules.inventory.loads import annotate_inventory_usage
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@unittest.skipUnless((ROOT / "data/catalogs/sources/manifest.json").is_file(), "requires local catalog source files")
 class PreparedCatalogDataTests(unittest.TestCase):
     def test_launcher_capacity_counts_full_ammunition_weight(self):
         entry = self.entries["Пусковой механизм"]

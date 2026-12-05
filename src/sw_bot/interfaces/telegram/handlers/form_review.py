@@ -231,7 +231,7 @@ async def _review_content(services, telegram_id, card, *, review=None, attributi
         text += copy_text("form_review._review_content.text_08") + await describe_effects(
             services, telegram_id, card.request.payload["effects"]
         )
-    if card.snapshot.get("target_profile"):
+    if card.snapshot.get("target_profile") or card.snapshot.get("target_puppets"):
         text += "\n\n" + describe_target_profile(card.snapshot)
     if card.effect_changes:
         text += copy_text("form_review._review_content.text_09") + await describe_effect_changes(
@@ -263,6 +263,9 @@ def _review_controls(card):
     registration_id = getattr(card.request, "registration_request_id", None)
     if registration_id is not None:
         rows.append([(copy_text("form_review._review_controls.text_03"), f"sw:req:{registration_id}")])
+    if copy_text("registration.dossier_confirm_clan_required") in card.issues:
+        confirm_clan = copy_text("registration.dossier_confirm_clan_action")
+        rows.insert(0, [(confirm_clan, f"sw:rclan:{request_id}:{card.version}")])
     if "profile" in card.snapshot:
         rows.insert(0, [(copy_text("form_review._review_controls.text_04"), f"sw:rvview:{request_id}")])
         rows.extend(
@@ -707,6 +710,12 @@ async def handle_review_callback(message, services, telegram_id, action, parts):
     # pylint: disable=too-many-branches
     if action == "review" and len(parts) == 1:
         await review_card(message, services, telegram_id, number(parts[0]))
+    elif action == "rclan" and len(parts) == 2:
+        request_id, revision = number(parts[0]), version_number(parts[1])
+        await services.moderation.confirm_import_clan(
+            telegram_id=telegram_id, request_id=request_id, expected_revision=revision
+        )
+        await review_card(message, services, telegram_id, request_id)
     elif action == "rchecks" and len(parts) == 2:
         await review_checks(message, services, telegram_id, number(parts[0]), version_number(parts[1]))
     elif action == "rbgroup" and len(parts) == 5:

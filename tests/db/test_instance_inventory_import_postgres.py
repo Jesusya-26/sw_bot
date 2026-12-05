@@ -18,6 +18,7 @@ from sw_bot.modules.workflow.service import WorkflowService
 from sw_bot.modules.workflow.storage import add
 from tests.business.documents import MemoryDocumentStore
 from tests.business.postgres_business import EngineManager
+from tests.business.registration import approve_registration
 from tests.business.test_inventory_import import instance_snapshot
 
 DSN = os.environ.get("SW_BOT_TEST_DATABASE_DSN")
@@ -45,6 +46,8 @@ class InstanceInventoryImportPostgresTests(unittest.IsolatedAsyncioTestCase):
             await conn.execute(
                 sa.update(m.TelegramUser).where(m.TelegramUser.user_id == self.admin.user_id).values(is_superadmin=True)
             )
+            village_code = f"import-test-{self.token}"
+            village_id = await add(conn, m.Village, code=village_code, name=village_code)
             for name, weight, stackable in (
                 ("Дротик", "1", False),
                 ("Бинт", "1", True),
@@ -61,6 +64,7 @@ class InstanceInventoryImportPostgresTests(unittest.IsolatedAsyncioTestCase):
                     name=f"{name} {self.token}",
                     weight=weight,
                     is_stackable=stackable,
+                    is_wearable=name == "Протез",
                     is_container=name == "Пусковой механизм",
                     capacity="10" if name == "Пусковой механизм" else None,
                     projectiles_per_unit="0.1" if name == "Сенбон" else "1" if name == "Кунай" else None,
@@ -90,6 +94,10 @@ class InstanceInventoryImportPostgresTests(unittest.IsolatedAsyncioTestCase):
                     rank=rank,
                     technique_type="attack" if name == "Искра" else "special",
                 )
+        self.snapshot["profile"]["village"] = village_code
+        await approve_registration(
+            operations, telegram_id=self.player_tg, reviewer_telegram_id=self.admin_tg, village_id=village_id
+        )
         for item in self.snapshot["inventory"]:
             item["catalog_name"] = f"{item.get('catalog_name') or item['name']} {self.token}"
             for section, fields in (

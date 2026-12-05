@@ -31,6 +31,49 @@ class PuppetAssembly(DeclarativeBase):
     created_at = created_at_column()
 
 
+class DossierPuppet(DeclarativeBase):
+    """A named personal storage group in a character's dossier."""
+
+    __tablename__ = "dossier_puppets"
+    __table_args__ = (
+        sa.UniqueConstraint("puppet_id", "character_id", name="dossier_puppets_id_character_key"),
+        sa.Index("dossier_puppets_character_idx", "character_id"),
+        {"schema": SCHEMA_INVENTORY},
+    )
+    puppet_id = identity_pk()
+    character_id = sa.Column(
+        sa.BigInteger(), sa.ForeignKey(f"{SCHEMA_CORE}.characters.character_id", ondelete="CASCADE"), nullable=False
+    )
+    name = sa.Column(sa.String(256), nullable=False)
+    description = sa.Column(sa.Text(), nullable=False)
+
+
+class DossierPuppetModule(DeclarativeBase):
+    """Assign one owned inventory stack to at most one personal puppet."""
+
+    __tablename__ = "dossier_puppet_modules"
+    __table_args__ = (
+        sa.ForeignKeyConstraint(
+            ["puppet_id", "character_id"],
+            [f"{SCHEMA_INVENTORY}.dossier_puppets.puppet_id", f"{SCHEMA_INVENTORY}.dossier_puppets.character_id"],
+            ondelete="CASCADE",
+        ),
+        sa.ForeignKeyConstraint(
+            ["inventory_item_id", "character_id"],
+            [
+                f"{SCHEMA_INVENTORY}.inventory_items.inventory_item_id",
+                f"{SCHEMA_INVENTORY}.inventory_items.character_id",
+            ],
+            ondelete="CASCADE",
+        ),
+        sa.Index("dossier_puppet_modules_puppet_idx", "puppet_id"),
+        {"schema": SCHEMA_INVENTORY},
+    )
+    inventory_item_id = sa.Column(sa.BigInteger(), primary_key=True, autoincrement=False)
+    puppet_id = sa.Column(sa.BigInteger(), nullable=False)
+    character_id = sa.Column(sa.BigInteger(), nullable=False)
+
+
 class PuppetPart(DeclarativeBase):
     """Name a body, head, or individual limb used as an installation point."""
 

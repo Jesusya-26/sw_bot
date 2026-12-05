@@ -58,17 +58,18 @@ registration._input.text_01: Отправьте ссылку на опублик
 registration._input.text_02: Оставить ссылку
 registration._input.text_03: Отправьте одну ссылку на пост в топике «Происхождение персонажа».
 registration._input.text_04: Оставить ссылку
-registration._input.text_06: Отправьте часть названия клана для поиска.
-registration._input.text_10: Поиск клана
+registration._input.text_06: Отправьте часть названия для поиска в списке происхождений.
+registration._input.text_10: Поиск происхождения
 registration._catalog.text_01: Страница устарела. Откройте выбор заново.
 registration._catalog.text_02: ← Предыдущие
 registration._catalog.text_03: Следующие →
 registration._catalog.text_06: Выберите деревню персонажа.
-registration._catalog.text_07: Выберите клан. Показаны кланы вашей деревни и нейтральные.
+registration._catalog.text_07: Выберите происхождение. В списке есть варианты вашей деревни и нейтральные.
 registration.catalog.no_villages: Доступных деревень пока нет. Вернитесь к регистрации позже или обратитесь к администратору.
-registration.catalog.no_clans: Подходящих кланов нет. Попробуйте другое название или вернитесь к выбору происхождения.
+registration.catalog.no_clans: Подходящих записей нет. Попробуйте другое название или выберите бесклановое происхождение.
 registration._origin.text_01: Выберите происхождение персонажа. Для каждого варианта бот попросит ссылку на пост о происхождении. Если выбран бонус, его параметры проверят вместе с досье.
-registration._origin.text_02: Персонаж из клана
+registration.affiliation_title: Происхождение
+registration.description_role: 'Роль: {name}'
 registration._origin.text_03: Бесклановый с бонусом
 registration._origin.text_04: Бесклановый без бонуса
 registration._origin.text_06: Происхождение персонажа

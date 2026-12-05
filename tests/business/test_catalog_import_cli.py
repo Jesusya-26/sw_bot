@@ -9,7 +9,12 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
-from sw_bot.interfaces.cli import catalog_import
+try:
+    import sw_bot.interfaces.cli.catalog_import as catalog_import
+except ModuleNotFoundError as error:
+    if error.name != "sw_bot.interfaces.cli.catalog_import":
+        raise
+    raise unittest.SkipTest("requires the local catalog_import CLI") from error
 
 
 class CatalogImportCLITests(unittest.TestCase):

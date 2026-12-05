@@ -91,7 +91,8 @@ class CharacterChangeJourneyTests(unittest.IsolatedAsyncioTestCase):
     async def test_new_post_can_include_a_reviewed_change_in_the_same_submission(self):
         await forms.handle_form_callback(self.message, self.services, 101, "postnew", ["11"])
         await self.choose("Одиночный")
-        await self.enter("https://example.org/new-post")
+        links = ["https://example.org/new-post", "https://example.org/second-post"]
+        await self.enter("\n".join(links))
         await self.choose("Добавить изменения досье")
         await self.choose("Рё")
         await self.enter("+9")
@@ -101,11 +102,42 @@ class CharacterChangeJourneyTests(unittest.IsolatedAsyncioTestCase):
         request = (await self.services.requests.list_my_requests(telegram_id=101))[0]
         self.assertEqual(request.request_type, "post")
         self.assertEqual(request.payload["url"], "https://example.org/new-post")
+        self.assertEqual(request.payload["post_urls"], links)
         self.assertEqual(request.payload["effects"][0]["amount_ryo"], 9)
+
+    async def test_multiple_post_links_are_saved_as_one_review_with_separate_posts(self):
+        links = [f"https://t.me/c/123456789/{index}" for index in range(1, 9)]
+        await forms.handle_form_callback(self.message, self.services, 101, "postnew", ["11"])
+        await self.choose("Одиночный")
+        await self.enter(">".join(links) + ">")
+        self.assertIn("\n".join(links), self.message.answer.call_args.args[0])
+        await self.choose("Отправить пост")
+        request = (await self.services.requests.list_my_requests(telegram_id=101))[0]
+        self.assertEqual(links, request.payload["post_urls"])
+        self.assertIn("\n".join(links), self.message.answer.call_args.args[0])
+        await self.services.workflow.approve_request(telegram_id=102, request_id=request.request_id)
+        with self.manager.engine.connect() as connection:
+            stored = (
+                connection.execute(
+                    sa.select(db.CharacterPost.url)
+                    .where(db.CharacterPost.source_request_id == request.request_id)
+                    .order_by(db.CharacterPost.post_id)
+                )
+                .scalars()
+                .all()
+            )
+        self.assertEqual(links, stored)
 
     async def test_admin_viewing_another_character_does_not_get_post_submission_button(self):
         await show_posts(self.message, self.services, 102, 11)
         self.assertNotIn("Добавить пост", [button.text for button in self.buttons()])
+
+    async def test_presentation_mode_keeps_post_navigation_available(self):
+        await self.services.identity.set_presentation_mode(telegram_id=101, enabled=True)
+        await navigation.character_card(self.message, self.services, 101, 11)
+        self.assertIn("Посты", [button.text for button in self.buttons()])
+        await show_posts(self.message, self.services, 101, 11)
+        self.assertIn("Добавить пост", [button.text for button in self.buttons()])
 
     async def test_export_picker_offers_pdf_first_and_alternate_formats(self):
         await forms.handle_form_callback(self.message, self.services, 101, "export", ["11"])

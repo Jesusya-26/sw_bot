@@ -4,6 +4,9 @@ import argparse
 import asyncio
 import json
 import os
+import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 import structlog
@@ -15,9 +18,25 @@ from sw_bot.bootstrap.storage import create_document_store
 from sw_bot.config import MinioConfig
 from sw_bot.database.config import MultipleDBsConfig
 from sw_bot.database.manager import PostgresConnectionManager
-from sw_bot.interfaces.cli.catalog_import import staged_outputs
 from sw_bot.modules.villages.import_service import VillageImportService
 from sw_bot.modules.villages.source_bundle import prepare_konoha
+
+
+@contextmanager
+def staged_report(target: Path) -> Iterator[Path]:
+    """Reserve the report destination before making database changes."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        if not target.is_file():
+            raise ValueError("The report destination is not a file.")
+        with target.open("r+b"):
+            pass
+    with tempfile.NamedTemporaryFile(prefix=".village-import-", dir=target.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+    try:
+        yield temporary
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 async def run(  # pylint: disable=too-many-arguments
@@ -76,7 +95,7 @@ def main(argv=None):
             expected_state = json.loads(args.plan.read_text(encoding="utf-8"))["expected_state"]
             if not isinstance(expected_state, str) or len(expected_state) != 64:
                 raise ValueError("A saved preview token is required")
-        with staged_outputs([args.output]) as temporary:
+        with staged_report(args.output) as temporary:
             result = asyncio.run(
                 run(
                     config_path=args.config_path,
@@ -88,8 +107,8 @@ def main(argv=None):
                 )
             )
             applied = result["applied"]
-            temporary[0].write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            temporary[0].replace(args.output)
+            temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            temporary.replace(args.output)
     except KeyboardInterrupt:
         parser.exit(130, "Village import cancelled. Verify village state before retrying --apply.\n")
     except Exception:  # pylint: disable=broad-except

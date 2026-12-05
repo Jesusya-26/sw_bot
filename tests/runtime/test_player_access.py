@@ -62,6 +62,7 @@ class PlayerDossierExportTests(IsolatedAsyncioTestCase):
         self.membership = AsyncMock(return_value=MembershipStatus(8, True, "membership", None))
         services = SimpleNamespace(
             character_queries=self.queries,
+            identity=SimpleNamespace(get_presentation_mode=AsyncMock(return_value=False)),
             dossier_exports=DossierExportService(self.queries, ExportMemoryCache(), DossierExportRenderer()),
             shinobipass=SimpleNamespace(
                 status=self.membership, appearance=SimpleNamespace(editor=AsyncMock(return_value={}))
@@ -72,7 +73,15 @@ class PlayerDossierExportTests(IsolatedAsyncioTestCase):
         )
         self.app = FastAPI()
         self.app.state.runtime = SimpleNamespace(services=services)
+        self.identity = services.identity
         self.app.include_router(dossier_router)
+
+    async def test_presentation_mode_keeps_full_export_available(self):
+        self.identity.get_presentation_mode.return_value = True
+        code, headers, body = await _get(self.app, "/app/player/dossier/export/txt", self.authorization)
+        self.assertEqual(200, code)
+        self.assertEqual(b"private, no-store", headers[b"cache-control"])
+        self.assertIn("Куби Номи".encode(), body)
 
     async def test_export_delivers_all_three_formats_for_the_owned_character(self):
         formats = (

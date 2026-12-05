@@ -2,6 +2,7 @@
 
 from aiogram import Bot, Dispatcher, Router
 from aiogram.client.default import DefaultBotProperties
+from aiogram.fsm.storage.memory import SimpleEventIsolation
 
 from sw_bot.config import SWBotConfig
 from sw_bot.interfaces.telegram.context import BotContext
@@ -21,7 +22,8 @@ def create_bot(config: SWBotConfig) -> Bot:
 
 def create_dispatcher(context: BotContext) -> Dispatcher:
     """Create dispatcher with middlewares and routers."""
-    dispatcher = Dispatcher()
+    # A later message must read the form revision committed by the preceding update.
+    dispatcher = Dispatcher(events_isolation=SimpleEventIsolation())
 
     _setup_middlewares(dispatcher, context)
     _include_routers(dispatcher, get_routers())

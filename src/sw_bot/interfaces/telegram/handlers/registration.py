@@ -91,7 +91,9 @@ async def _input(message, services, telegram_id, data, previous, field):
             else []
         )
         back = (
-            "clan" if data.get("origin_mode") == "clan" else "bonus" if data.get("origin_mode") == "bonus" else "origin"
+            "clan"
+            if data.get("origin_mode") in {"clan", "role"}
+            else "bonus" if data.get("origin_mode") == "bonus" else "origin"
         )
     else:
         text, values, back = copy_text("registration._input.text_06"), [], "clan"
@@ -139,11 +141,20 @@ async def _catalog(message, services, telegram_id, data, previous, kind, *, offs
         )
     if kind == "clan":
         values.append((copy_text("form_catalog_admin.show_entries.text_03"), "clan_search"))
-    values.append((copy_text("dossier_pages.dossier_page.text_01"), "questionnaire" if kind == "village" else "origin"))
+        values.extend(
+            [
+                (copy_text("registration._origin.text_03"), {"origin": "bonus"}),
+                (copy_text("registration._origin.text_04"), {"origin": "none"}),
+            ]
+        )
+    back = "questionnaire" if kind == "village" else "village"
+    values.append((copy_text("dossier_pages.dossier_page.text_01"), back))
     if kind == "village":
         prompt = copy_text("registration._catalog.text_06") if rows else copy_text("registration.catalog.no_villages")
+        title = copy_text("dossier_view._overview.text_02")
     else:
         prompt = copy_text("registration._catalog.text_07") if rows else copy_text("registration.catalog.no_clans")
+        title = copy_text("registration.affiliation_title")
     await choose_state(
         message,
         services,
@@ -153,28 +164,13 @@ async def _catalog(message, services, telegram_id, data, previous, kind, *, offs
         prompt,
         values,
         previous,
-        title=copy_text("dossier_view._overview.text_02") if kind == "village" else copy_text("display_values.text_38"),
+        title=title,
     )
 
 
 async def _origin(message, services, telegram_id, data, previous):
-    """Present the available character origins in the registration form."""
-    await choose_state(
-        message,
-        services,
-        telegram_id,
-        "registration_choice",
-        {**data, "registration_step": "origin"},
-        copy_text("registration._origin.text_01"),
-        [
-            (copy_text("registration._origin.text_02"), {"origin": "clan"}),
-            (copy_text("registration._origin.text_03"), {"origin": "bonus"}),
-            (copy_text("registration._origin.text_04"), {"origin": "none"}),
-            (copy_text("dossier_pages.dossier_page.text_01"), "village"),
-        ],
-        previous,
-        title=copy_text("registration._origin.text_06"),
-    )
+    """Offer named and clanless origins together."""
+    await _catalog(message, services, telegram_id, data, previous, "clan")
 
 
 async def _bonus(message, services, telegram_id, data, previous):
@@ -273,11 +269,11 @@ async def choose_registration(message, services, telegram_id, state, value):
             data.update(clan_id=None, clanless_bonus_kind=None, origin_post_urls=[])
             await _origin(message, services, telegram_id, data, state)
         else:
-            data["clanless_bonus_kind"] = None
+            data.update(origin_mode="clan", clanless_bonus_kind=None, origin_post_urls=[])
             await _input(message, services, telegram_id, data, state, "posts")
     elif isinstance(value, dict) and "origin" in value:
         data.update(origin_mode=value["origin"], clan_id=None, clanless_bonus_kind=None, origin_post_urls=[])
-        if value["origin"] == "clan":
+        if value["origin"] in {"clan", "role"}:
             await _catalog(message, services, telegram_id, data, state, "clan")
         elif value["origin"] == "bonus":
             await _bonus(message, services, telegram_id, data, state)

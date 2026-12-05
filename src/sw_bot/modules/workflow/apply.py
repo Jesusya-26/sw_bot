@@ -24,11 +24,16 @@ from sw_bot.modules.inventory.changes_validation import (
     validate_persisted_inventory,
 )
 from sw_bot.modules.missions.approval import apply_mission, validate_mission_decision
-from sw_bot.modules.registration.access import validate_registration_decision
-from sw_bot.modules.workflow.contracts import post_links
+from sw_bot.modules.registration.access import (
+    require_clan_for_village,
+    require_role_slot,
+    validate_registration_decision,
+)
+from sw_bot.modules.workflow.contracts import normalize_post_batch, normalize_post_url, post_links
 from sw_bot.modules.workflow.profiles import PLAYER_PROFILE_FIELDS, validate_profile
-from sw_bot.modules.workflow.storage import add, one, utcnow
+from sw_bot.modules.workflow.storage import accepted_post_identities, add, one, utcnow
 from sw_bot.modules.workflow.target_dossier import target_game_proof
+from sw_bot.modules.workflow.target_puppets import apply_target_puppets, target_puppets_current
 
 
 async def _profile_issues(connection, actor, row, snapshot):
@@ -39,7 +44,17 @@ async def _profile_issues(connection, actor, row, snapshot):
         issues.append(copy_text("workflow.apply.validate_decision.text_01"))
     if character["village_id"] != snapshot["village_id"] and not actor.is_superadmin:
         issues.append(copy_text("workflow.apply.validate_decision.text_02"))
+    if character["clan_id"] != snapshot["clan_id"]:
+        try:
+            await require_clan_for_village(connection, snapshot["clan_id"], snapshot["village_id"])
+        except ApplicationValidationError as exc:
+            issues.append(exc.public_message)
     if snapshot["status"] == "active":
+        if _enters_affiliation(character, snapshot):
+            try:
+                await require_role_slot(connection, snapshot["clan_id"])
+            except ApplicationValidationError as exc:
+                issues.append(exc.public_message)
         another = (
             await connection.execute(
                 sa.select(m.Character.character_id)
@@ -56,10 +71,22 @@ async def _profile_issues(connection, actor, row, snapshot):
     return issues
 
 
+def _enters_affiliation(character, snapshot):
+    """Detect when an active character starts occupying a place in an origin."""
+    return snapshot["status"] == "active" and (
+        snapshot["clan_id"] != character["clan_id"] or character["status"] != "active"
+    )
+
+
 async def _target_profile_issues(connection, row, snapshot):
     """Validate ownership and optimistic version for a dossier target."""
     character = await one(connection, m.Character, m.Character.character_id == row["subject_character_id"])
-    if character is None or character["status"] != "active" or character["user_id"] != row["submitter_user_id"]:
+    expected_owner = snapshot.get("target_owner_user_id", row["submitter_user_id"])
+    if character is None or character["status"] != "active" or character["user_id"] != expected_owner:
+        return [copy_text("changes.target.review_stale")]
+    if snapshot.get("target_puppets") and not await target_puppets_current(
+        connection, expected_owner, snapshot["target_puppets"]
+    ):
         return [copy_text("changes.target.review_stale")]
     if not snapshot.get("target_profile"):
         return []
@@ -97,16 +124,12 @@ async def validate_decision(
     issues = list(await _subject_issues(connection, actor, row, payload))
     snapshot = payload["snapshot"]
     if row["request_type"] in {"manual_adjustment", "post"} and (links := post_links(snapshot)):
-        existing = await connection.execute(
-            sa.select(m.CharacterPost.post_id)
-            .where(
-                m.CharacterPost.character_id == row["subject_character_id"],
-                m.CharacterPost.normalized_url.in_(links),
-            )
-            .limit(1)
-        )
-        if existing.scalar_one_or_none() is not None:
-            issues.append("Один из постов заявки уже зарегистрирован у персонажа.")
+        try:
+            normalized = normalize_post_batch(links, snapshot["post_type"])
+            if set(normalized) & await accepted_post_identities(connection, row["subject_character_id"]):
+                issues.append("Один из постов заявки уже зарегистрирован у персонажа.")
+        except ApplicationValidationError as exc:
+            issues.append(exc.public_message)
     try:
         effects = payload.get("effects", [])
         expected = payload["snapshot"].get("target_game_proof")
@@ -130,12 +153,21 @@ async def apply_decision(
         raise ConflictError("\n".join(issues))
     snapshot = payload["snapshot"]
     if row["request_type"] == "character_profile" and row["subject_character_id"] is None:
-        await apply_import(connection, actor, row, snapshot, payload["resolutions"])
+        await apply_import(
+            connection,
+            actor,
+            row,
+            snapshot,
+            payload["resolutions"],
+            clan_correction=payload.get("registration_clan_correction"),
+        )
     elif row["request_type"] == "character_profile":
         character_id = row["subject_character_id"]
         character = await one(connection, m.Character, m.Character.character_id == character_id, lock=True)
         if character["profile_version"] != snapshot["expected_profile_version"]:
             raise ConflictError(copy_text("workflow.apply.validate_decision.text_01"))
+        if _enters_affiliation(character, snapshot):
+            await require_role_slot(connection, snapshot["clan_id"], lock=True)
         values = {
             key: snapshot[key]
             for key in (
@@ -169,7 +201,7 @@ async def apply_decision(
                 m.Character.character_id == row["subject_character_id"],
                 m.Character.profile_version == snapshot["expected_profile_version"],
                 m.Character.status == "active",
-                m.Character.user_id == row["submitter_user_id"],
+                m.Character.user_id == snapshot.get("target_owner_user_id", row["submitter_user_id"]),
             )
             .values(**values, profile_version=m.Character.profile_version + 1, updated_at=utcnow())
         )
@@ -180,6 +212,8 @@ async def apply_decision(
     if row["request_type"] in {"manual_adjustment", "post"} and (links := post_links(snapshot)):
         await _register_posts(connection, actor, row, snapshot, links)
     await apply_effects(connection, actor, row["request_id"], payload.get("effects", []))
+    if row["request_type"] == "manual_adjustment" and snapshot.get("target_puppets"):
+        await apply_target_puppets(connection, row, snapshot)
 
 
 async def _register_posts(connection, actor, row, snapshot, links):
@@ -192,7 +226,7 @@ async def _register_posts(connection, actor, row, snapshot, links):
             character_id=row["subject_character_id"],
             post_type=snapshot["post_type"],
             url=url,
-            normalized_url=url,
+            normalized_url=normalize_post_url(url),
             posted_at=_datetime(snapshot.get("posted_at") or row["submitted_at"]),
             comment=snapshot.get("comment"),
             status="approved",

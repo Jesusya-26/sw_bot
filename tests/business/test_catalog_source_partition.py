@@ -1,5 +1,6 @@
 """Keep independently reviewed archives separate while rejecting invalid actual snapshots."""
 
+import json
 import unittest
 from pathlib import Path
 from uuid import uuid4
@@ -15,11 +16,24 @@ class CatalogSourcePartitionTests(unittest.TestCase):
         sources, annotations = folder / "sources", folder / "annotations"
         sources.mkdir(parents=True)
         annotations.mkdir()
-        valid_source = sources / "Socialnye-tehniki-08-25.json"
-        valid_annotation = annotations / "social-techniques.json"
+        valid_source = sources / "fixtures.json"
+        valid_annotation = annotations / "fixtures.json"
         malformed_source = sources / "invalid-snapshot.json"
-        valid_source.write_bytes((ROOT / "data/catalogs/sources" / valid_source.name).read_bytes())
-        valid_annotation.write_bytes((ROOT / "data/catalogs/annotations" / valid_annotation.name).read_bytes())
+        valid_source.write_text(
+            json.dumps(
+                {
+                    "ok": True,
+                    "result": {
+                        "path": "fixtures",
+                        "url": "https://telegra.ph/fixtures",
+                        "title": "Fixtures",
+                        "content": [],
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        valid_annotation.write_text('{"article_path":"fixtures"}', encoding="utf-8")
         malformed_source.write_text("{}", encoding="utf-8")
         try:
             with self.assertRaisesRegex(ValueError, "successful Telegraph API response"):

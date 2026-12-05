@@ -417,6 +417,11 @@ registration.access.registration_for_request.text_01: Не найдены дан
 registration.access.bind_registration_links.text_01: Ссылки досье не совпадают с одобренными анкетой и происхождением.
   Сначала подайте исправленные ссылки.
 registration.access.require_registration_references.text_01: Деревня или клан досье не совпадают с одобренным происхождением
+registration.clan_wrong_village: Выбери существующий клан, который доступен в деревне персонажа.
+registration.role_full: 'Все места в роли «{name}» заняты.'
+registration.dossier_confirm_clan_required: Клан досье расходится с одобренным происхождением. Подтверди исправление клана в карточке проверки.
+registration.dossier_confirm_clan_action: Подтвердить исправление клана
+registration.dossier_confirm_clan_unavailable: Проверь, что в досье указаны одобренная деревня и новый клан из справочника.
   персонажа.
 registration.access.validate_registration_decision.text_01: Исходные ссылки, деревню и происхождение заявки изменять
   нельзя. Нужна новая заявка.

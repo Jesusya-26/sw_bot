@@ -1,6 +1,6 @@
 [project]
 name = "sw-bot"
-version = "1.0.0"
+version = "1.1.0"
 description = "Shinobi Way backend for Telegram, HTTP APIs, and game services."
 authors = [{ name = "Ruslan Babayev", email = "rusl.babae@yandex.ru" }]
 license = "Apache-2.0"
@@ -22,10 +22,6 @@ dependencies = [
 sw-api = "sw_bot.interfaces.http.__main__:main"
 sw-bot = "sw_bot.interfaces.telegram.__main__:main"
 sw-storage-migrate = "sw_bot.interfaces.cli.storage:main"
-sw-catalog-preview = "sw_bot.interfaces.cli.catalog:main"
-sw-catalog-import = "sw_bot.interfaces.cli.catalog_import:main"
-sw-combat-techniques-import = "sw_bot.interfaces.cli.combat_techniques:main"
-sw-lineages-import = "sw_bot.interfaces.cli.lineages:main"
 sw-villages-import = "sw_bot.interfaces.cli.villages:main"
 sw-world-map-publish = "sw_bot.interfaces.cli.world_map:main"
 

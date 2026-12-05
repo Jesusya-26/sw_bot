@@ -76,6 +76,8 @@ def _project_definition(definition: Mapping[str, Any], origin_kind: str) -> dict
         definition,
         normalize_lineage_text(bonuses) if isinstance(bonuses, str) else _ability_description(abilities),
     )
+    if mechanics := definition.get("hidden_mechanics"):
+        description = "\n\n".join(filter(None, (description, "Скрытые механики\n" + mechanics)))
     if not description:
         return None
     name = str(definition["name"])
@@ -90,6 +92,7 @@ def _project_definition(definition: Mapping[str, Any], origin_kind: str) -> dict
             "family": "Особенности семьи",
             "cult": "Особенности культа",
             "community": "Особенности сообщества",
+            "role": "Особенности роли",
             "none": "Особенности",
         }
         title = f"{labels.get(affiliation_kind, 'Особенности')} «{name}»"

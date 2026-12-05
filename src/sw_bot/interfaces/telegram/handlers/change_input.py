@@ -4,7 +4,7 @@ from copy import deepcopy
 
 from sw_bot.messages import text as copy_text
 
-from .change_summary_view import show_change_summary
+from .change_summary_view import show_change_summary, target_admin_mode
 from .form_common import KIND_LABELS, choose_state, describe_effects
 
 CATEGORIES = {
@@ -63,8 +63,7 @@ async def batch_input(message, services, telegram_id, payload, previous):
             ]
         if data.get("mode") == "proposal":
             values.append((copy_text("form_batch_changes._input.text_04"), "forms"))
-            current = await services.character_queries.get_current(telegram_id=telegram_id)
-            if current is not None and current.character_id == data["character_id"]:
+            if await target_admin_mode(services, telegram_id, data["character_id"]) is not None:
                 values.append((copy_text("changes.target.title"), "target"))
         values.append((copy_text("dossier_pages.dossier_page.text_01"), "cancel"))
         summary = (
@@ -119,6 +118,11 @@ async def change_category_menu(message, services, telegram_id, payload, previous
     ]
     if actor.is_superadmin or dossier.village_id in actor.admin_village_ids:
         values.append((copy_text("form_changes.change_category_menu.text_10"), "status"))
+    if (
+        payload.get("mode") == "proposal"
+        and await target_admin_mode(services, telegram_id, payload["character_id"], dossier=dossier) is not None
+    ):
+        values.insert(1, (copy_text("changes.target.title"), "target"))
     if payload.get("effects"):
         values.insert(
             0, (copy_text("form_changes.change_category_menu.text_11", value=len(payload["effects"])), "resume")

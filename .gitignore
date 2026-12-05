@@ -40,7 +40,18 @@ htmlcov/
 *.log
 /deploy/data
 /deploy/logs/
-# Keep runtime data private while versioning reviewed public catalog inputs.
+# Keep runtime data and local catalog inputs private.
 /data/*
-!/data/catalogs/
+/data/catalogs/
+/scripts/catalogs/
+/src/sw_bot/interfaces/cli/catalog.py
+/src/sw_bot/interfaces/cli/catalog_import.py
+/src/sw_bot/interfaces/cli/combat_techniques.py
+/src/sw_bot/interfaces/cli/lineages.py
 /.codebase-memory/
+/artifacts/
+/.agents/
+/.codex/
+/.codex-presentation-v2/
+/.impeccable/
+/presentation-*.tar.gz

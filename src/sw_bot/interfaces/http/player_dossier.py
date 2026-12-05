@@ -9,7 +9,7 @@ from urllib.parse import quote, unquote
 
 from fastapi import APIRouter, Header, HTTPException, Path, Query, Request, Response
 from PIL import Image, UnidentifiedImageError
-from pydantic import StringConstraints
+from pydantic import BaseModel, StringConstraints
 
 from sw_bot.application.ports.documents import MAX_DOCUMENT_BYTES
 from sw_bot.interfaces.documents.styled_dossier import prepare_image, render_styled_dossier
@@ -34,6 +34,21 @@ class WalletTransferCommand(PlayerCommand):
 
     direction: Literal["deposit", "withdraw"]
     amount_ryo: Annotated[str, StringConstraints(pattern=r"^[1-9][0-9]{0,18}$")]
+
+
+class PresentationCommand(BaseModel):
+    """Set whether the player's dossier is shown with spoilers."""
+
+    enabled: bool
+
+
+@router.post("/dossier/presentation")
+async def set_presentation(request: Request, response: Response, telegram_id: PlayerIdentity):
+    """Change the current viewer's presentation preference in both interfaces."""
+    command = await read_json_model(request, PresentationCommand, maximum=256, invalid="Укажите режим показа.")
+    enabled = await _services(request).identity.set_presentation_mode(telegram_id=telegram_id, enabled=command.enabled)
+    response.headers.update(PRIVATE)
+    return {"enabled": enabled}
 
 
 @router.post("/wallet/transfer")
@@ -80,6 +95,8 @@ async def get_dossier(request: Request, telegram_id: PlayerIdentity, response: R
     dossier = await services.character_queries.get_dossier(telegram_id=telegram_id, character_id=character_id)
     if dossier.status != "active":
         return {"character": None}
+    presentation_mode = await services.identity.get_presentation_mode(telegram_id=telegram_id)
+    sections = dossier.sections
     gallery = await services.attachments.list_for_target(
         telegram_id=telegram_id, target_kind="character", target_id=character_id, kind="image", limit=1
     )
@@ -92,8 +109,9 @@ async def get_dossier(request: Request, telegram_id: PlayerIdentity, response: R
             "id": str(character_id),
             "name": dossier.name,
             "profile_version": dossier.profile_version,
-            "profile": dossier_profile(dossier.sections["profile"]),
-            "sections": dossier_sections(dossier.sections),
+            "presentation_mode": presentation_mode,
+            "profile": dossier_profile(sections["profile"]),
+            "sections": dossier_sections(sections),
             "appearance": appearance,
             "has_model": model is not None,
             "portrait_id": str(gallery.main_attachment_id) if gallery.main_attachment_id is not None else None,

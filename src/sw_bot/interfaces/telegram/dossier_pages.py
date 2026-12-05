@@ -3,6 +3,7 @@
 from sw_bot.interfaces.telegram.dossier_view import DOSSIER_CATEGORIES
 from sw_bot.interfaces.telegram.style import (
     BlockText,
+    StyledText,
     card,
     card_blocks,
     combine_headings,
@@ -27,7 +28,7 @@ def category_navigation(category: str, callback: str) -> list:
     return [buttons] if buttons else []
 
 
-def dossier_page(text: str, *, context: str, page: int, callback: str, limit: int = 4096):
+def dossier_page(text: str, *, context: str, page: int, callback: str, limit: int = 4096, spoiler=False):
     """Keep every character while showing one page and its inline neighbors."""
     title, separator, body = text.partition("\n\n")
     if separator:
@@ -60,4 +61,6 @@ def dossier_page(text: str, *, context: str, page: int, callback: str, limit: in
         rendered = card_blocks(heading, [pages[page]])
     else:
         rendered = card(heading, pages[page])
+    if spoiler and pages[page]:
+        rendered = StyledText(rendered, spoiler_spans=[(len(rendered) - len(pages[page]), len(rendered))])
     return rendered, [navigation] if navigation else []

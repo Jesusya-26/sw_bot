@@ -6,7 +6,7 @@ from functools import partial
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import BaseModel, ConfigDict, Field, RootModel, StringConstraints, field_validator
 
 from sw_bot.interfaces.documents.raw_dossier import (
     MAX_RAW_CHARS,
@@ -40,6 +40,47 @@ Value = Annotated[str, StringConstraints(max_length=64)]
 Reason = Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000, pattern=r"^[^\x00]*$")]
 Proof = Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{64}\.[a-f0-9]{64}$")]
 RawScope = Literal["all", "overview", "equipment", "combat", "social", "stats", "statistics", "features"]
+
+
+class CreatePuppet(BaseModel):
+    """Create one personal storage group."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+    action: Literal["create"]
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=256, pattern=r"^[^\x00]*$")]
+    description: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000, pattern=r"^[^\x00]*$")] = ""
+
+
+class MovePuppetModule(BaseModel):
+    """Move an existing module stack between personal storage groups."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+    action: Literal["move"]
+    item_id: RecipientId
+    puppet_id: RecipientId | None
+
+
+class PuppetCommand(RootModel[Annotated[CreatePuppet | MovePuppetModule, Field(discriminator="action")]]):
+    """Accept only explicit operations on personal storage."""
+
+
+@router.get("/dossier/puppets")
+async def dossier_puppets(request: Request, response: Response, telegram_id: PlayerIdentity):
+    """List the active character's named personal puppets."""
+    response.headers.update(PRIVATE)
+    return await _services(request).dossier_puppets.list(telegram_id)
+
+
+@router.post("/dossier/puppets")
+async def change_dossier_puppets(request: Request, response: Response, telegram_id: PlayerIdentity):
+    """Create a personal puppet or update a module assignment."""
+    response.headers.update(PRIVATE)
+    command = (await read_json_model(request, PuppetCommand, maximum=16_384, invalid="Проверь данные марионетки.")).root
+    service = _services(request).dossier_puppets
+    if isinstance(command, CreatePuppet):
+        return {"id": await service.create(telegram_id, command.name, command.description)}
+    await service.move(telegram_id, int(command.item_id), int(command.puppet_id) if command.puppet_id else None)
+    return {}
 
 
 class Addition(BaseModel):
@@ -139,13 +180,18 @@ class ReviewedDossierPatch(DossierPatch):
     post_type: Literal["solo", "co_role"] = "solo"
 
 
-class RawDossierPatch(PlayerCommand):
-    """Read bounded plain text using a known standard dossier scope."""
+class DossierTextPatch(PlayerCommand):
+    """Read bounded dossier text and the reason for the changes."""
+
+    text: Annotated[str, StringConstraints(min_length=1, max_length=MAX_RAW_CHARS, pattern=r"^[^\x00]*$")]
+    reason: Reason = ""
+
+
+class RawDossierPatch(DossierTextPatch):
+    """Bind the edited text to a known standard dossier scope and revision."""
 
     section: RawScope
     revision: Digest
-    text: Annotated[str, StringConstraints(min_length=1, max_length=MAX_RAW_CHARS, pattern=r"^[^\x00]*$")]
-    reason: Reason = ""
 
     def compare_export(self):
         """Recheck the chosen scope and base revision within proposal validation."""
@@ -168,15 +214,15 @@ def _signature(proof):
     return hmac.digest(key, proof.encode(), "sha256").hex()
 
 
-def _signed_preview(changes, proof):
+def _signed_preview(changes, proof, *, scope=""):
     """Return the preview rows with a proof specific to this application."""
-    return {"changes": changes, "proof": f"{proof}.{_signature(proof)}"}
+    return {"changes": changes, "proof": f"{proof}.{_signature(scope + proof)}"}
 
 
-def _verified_proof(token):
+def _verified_proof(token, *, scope=""):
     """Recover the service proof from a matching browser preview signature."""
     proof, signature = token.split(".")
-    if not hmac.compare_digest(signature, _signature(proof)):
+    if not hmac.compare_digest(signature, _signature(scope + proof)):
         raise HTTPException(409, "Проверь изменения ещё раз перед отправкой.", headers=PRIVATE)
     return proof
 
@@ -370,6 +416,11 @@ async def dossier_raw(request: Request, response: Response, telegram_id: PlayerI
     dossier = await services.character_queries.get_dossier(telegram_id=telegram_id, character_id=character_id)
     if dossier.status != "active" or not await _is_current(services, telegram_id, character_id):
         raise HTTPException(409, "Активный персонаж изменился. Открой его досье.", headers=PRIVATE)
+    return raw_editor_payload(dossier, section)
+
+
+def raw_editor_payload(dossier, section):
+    """Return a bounded editable export and its revision for an authorized dossier."""
     text = raw_dossier_text(dossier.sections, section)
     if len(text) > MAX_RAW_CHARS or len(text.splitlines()) > MAX_RAW_LINES:
         message = (
@@ -377,7 +428,7 @@ async def dossier_raw(request: Request, response: Response, telegram_id: PlayerI
         )
         raise HTTPException(422, message, headers=PRIVATE)
     return {
-        "character_id": str(character_id),
+        "character_id": str(dossier.character_id),
         "revision": raw_dossier_revision(text, dossier.sections, section),
         "text": text,
     }

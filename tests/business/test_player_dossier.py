@@ -24,6 +24,7 @@ class PlayerDossierTests(IsolatedAsyncioTestCase):
         self.runtime = SimpleNamespace(
             services=SimpleNamespace(
                 character_queries=self.queries,
+                identity=SimpleNamespace(get_presentation_mode=AsyncMock(return_value=False)),
                 attachments=self.attachments,
                 character_models=SimpleNamespace(player_model=AsyncMock(return_value=None)),
                 shinobipass=SimpleNamespace(appearance=SimpleNamespace(editor=AsyncMock(return_value={}))),

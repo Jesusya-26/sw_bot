@@ -211,6 +211,8 @@ services:
       - --storage.tsdb.path=/prometheus
       - --storage.tsdb.retention.time=30d
       - --storage.tsdb.retention.size=8GB
+      - --web.external-url=https://shinobi.jesusya.org/prometheus/
+      - --web.route-prefix=/
     volumes:
       - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./data/prometheus:/prometheus
@@ -238,6 +240,8 @@ services:
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_AUTH_ANONYMOUS_ENABLED: "false"
       GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_SERVER_ROOT_URL: https://shinobi.jesusya.org/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
     volumes:
       - ./data/grafana:/var/lib/grafana
       - ./configs/grafana/provisioning:/etc/grafana/provisioning:ro

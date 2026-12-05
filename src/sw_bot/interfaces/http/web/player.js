@@ -10,6 +10,7 @@ import {mountVillage} from "./village-browser.js";
 import {mountGallery} from "./player-gallery.js";
 import {mountRequests} from "./player-requests.js";
 import {mountDossier} from "./player-dossier-view.js";
+import {mountPuppets} from "./player-puppets.js";
 import {hasRawDossierDrafts} from "./player-dossier-work.js";
 import {mountPlayerModel} from "./character-model-view.js";
 
@@ -26,6 +27,7 @@ const retryButton = document.querySelector("#player-retry");
 const routes = {
   account: {title: "Профиль игрока", mount: mountAccount},
   dossier: {title: "Моё досье", mount: mountDossier},
+  puppets: {title: "Марионетки", mount: mountPuppets, nav: "dossier"},
   profile: {title: "Моё досье", mount: mountDossier, nav: "dossier"},
   village: {title: "Моя деревня", mount: mountVillage},
   catalog: {title: "Справочники", mount: mountCatalog},

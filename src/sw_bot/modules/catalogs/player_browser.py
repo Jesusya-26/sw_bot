@@ -13,6 +13,7 @@ from sw_bot.modules.catalogs.import_contract import name_key
 from sw_bot.modules.catalogs.technique_access import TECHNIQUES, character_visibility, player_character
 from sw_bot.modules.catalogs.technique_rules import ATTACK_SPEED_LABELS, normalize_combat_values
 from sw_bot.modules.catalogs.technique_taxonomy import SUBTYPE_LABELS
+from sw_bot.modules.characters.hidden_mechanics import visible_mechanics
 
 KINDS = {
     "item": (db.ItemTemplate, db.ItemTemplate.item_template_id, "category"),
@@ -95,11 +96,11 @@ def _fields(row, labels):
     ]
 
 
-async def catalog_entry(connection, user_id, kind, identifier):
+async def catalog_entry(connection, actor, kind, identifier):
     """Return only player-facing rule text and values after rechecking visibility."""
     model, key, _ = KINDS[kind]
     statement = sa.select(model, key.label("entry_id")).where(
-        key == identifier, await _visible(connection, user_id, kind), catalog_entry_available(kind, key)
+        key == identifier, await _visible(connection, actor.user_id, kind), catalog_entry_available(kind, key)
     )
     labels = ()
     if kind == "combat":
@@ -133,10 +134,12 @@ async def catalog_entry(connection, user_id, kind, identifier):
         row = normalize_combat_values(row)
         row["speed_label"] = ATTACK_SPEED_LABELS.get(row.get("attack_speed"))
     stages = row.get("stages") or ()
+    mechanics = await visible_mechanics(connection, actor, kind, row)
     return {
         **_summary(kind, row),
         "description": row.get("description"),
         "bonuses": row.get("bonuses"),
+        **({"hidden_mechanics": mechanics} if mechanics else {}),
         "fields": _fields(row, labels),
         "stages": [
             {"name": stage["name"], "description": stage["description"], "conditions": stage.get("conditions", [])}

@@ -130,6 +130,36 @@ export function scenarios({mission, active_mission: activeMission, request}) {
     player("access-denied", "account", "#player-error", [], "unsubscribed"),
     player("login-required", "account", "#player-error", [], "visitor"),
     player("dossier", "dossier", ".player-dossier-view"),
+    player("dossier-spoilers", "dossier", ".player-dossier-view", [
+      clickText("#player-actions button", "Скрыть игровые данные", ".dossier-spoiler-reveal"),
+      {capture: "hidden"},
+      {run: 'document.querySelector(\'[data-editor-section="stats"]\').scrollIntoView();'},
+      {capture: "stats-hidden"},
+      {run: `{
+        const masks = [...document.querySelectorAll('[data-section="stats"] .dossier-spoiler-reveal')];
+        if (masks.length < 2) throw Error("Expected independent spoilers");
+        const first = masks[0].previousElementSibling;
+        const second = masks[1].previousElementSibling;
+        if (getComputedStyle(masks[0]).backgroundImage === "none") throw Error("Missing spoiler effect");
+        if (!document.querySelector(".dossier-export")) throw Error("Export must remain available");
+        if (!first.inert || getComputedStyle(first).visibility !== "hidden") throw Error("Unmasked value");
+        masks[0].focus();
+        masks[0].click();
+        if (first.inert || getComputedStyle(first).visibility !== "visible" || !masks[1].isConnected || !second.inert) {
+          throw Error("Revealing one spoiler must leave its neighbors hidden");
+        }
+      }`},
+      {capture: "stats-revealed"},
+      clickText("#player-actions button", "Отключить спойлеры", ".player-dossier-view:not(:has(.dossier-spoiler))"),
+    ]),
+    player("dossier-puppets", "dossier/equipment", 'a[href="#puppets"]', [
+      click('a[href="#puppets"]', 'input[name="name"]'),
+      input('input[name="name"]', JSON.stringify("Запасная марионетка")),
+      click('#player-content button[type="submit"]', '.dossier-puppet h2'),
+      {run: `if (![...document.querySelectorAll('#player-content section h2')]
+        .some(heading => heading.textContent === "Запасная марионетка"))
+        throw new Error("Personal puppet was not shown after saving");`},
+    ]),
     player("dossier-export", "dossier", ".player-dossier-view", [
       {run: 'window.exportTop = document.querySelector(".player-dossier-view").offsetTop;'},
       click(".dossier-export > button", ".dossier-export-formats button"),
@@ -152,7 +182,7 @@ export function scenarios({mission, active_mission: activeMission, request}) {
     player("dossier-raw-clear", "dossier/raw", ".dossier-raw-text:not(:disabled)", [
       changeAgeInRawDossier,
       click(".dossier-raw-toolbar button:last-child", confirmation),
-      {key: "Escape", wait: "body:not(:has(" + confirmation + "))"},
+      {key: "Escape", wait: "body:not(:has(.app-confirmation))"},
       {run: `if (!document.querySelector(".dossier-raw-text").value.includes("Возраст: 22"))
         throw new Error("Escape discarded the edits");`},
       click(".dossier-raw-toolbar button:last-child", confirmation),
@@ -271,6 +301,30 @@ export function scenarios({mission, active_mission: activeMission, request}) {
     ...sections.filter((section) => section !== "genomes").map((section) => admin(
       "character-edit-" + section, "characters/41/" + section, ".admin-dossier-editbar button",
       [click(".admin-dossier-editbar button", "#admin-dossier-section-editor form")])),
+    admin("character-edit-raw", "characters/41", ".admin-dossier-editbar button", [
+      click(".admin-dossier-editbar button", "#admin-dossier-section-editor form"),
+      click('[data-dossier-editor="raw"]', ".dossier-raw-text:not(:disabled)"),
+      changeAgeInRawDossier,
+      click(".admin-dossier-text-editor .dossier-inline-primary", ".dossier-proposal-change"),
+    ]),
+    admin("character-edit-target", "characters/41/equipment", ".admin-dossier-editbar button", [
+      click('[data-dossier-editor="target"]', ".dossier-target-text"),
+      {run: `const files = new DataTransfer();
+        files.items.add(new File(["[Профиль]\\nВозраст: 22"], "target.txt", {type: "text/plain"}));
+        const upload = document.querySelector(".admin-dossier-text-editor input[type=file]");
+        upload.files = files.files;
+        upload.dispatchEvent(new Event("change", {bubbles: true}));`,
+        wait: ".admin-dossier-text-editor .dossier-inline-primary:not(:disabled)"},
+      click(".admin-dossier-text-editor .dossier-inline-primary", ".dossier-proposal-change"),
+    ]),
+    admin("character-submit-target", "characters/41", ".admin-dossier-editbar button", [
+      click('[data-dossier-editor="target"]', ".dossier-target-text"),
+      input(".dossier-target-text", JSON.stringify("[Профиль]\nВозраст: 22")),
+      click(".admin-dossier-text-editor .dossier-inline-primary", ".dossier-proposal-change"),
+      click(".admin-dossier-text-editor .dossier-inline-primary:nth-child(2)", ".admin-dossier-editbar [role=status]:not(:empty)"),
+      {run: `if (!document.querySelector(".admin-dossier-editbar [role=status]").textContent.includes("рассмотрение"))
+        throw new Error("Submission confirmation is missing");`},
+    ]),
     admin("character-technique-access", "characters/41/combat", ".admin-dossier-editbar button", [
       click(".admin-dossier-editbar button", ".dossier-catalog input[type=search]"),
       input(".dossier-catalog input[type=search]", '"Закрытая техника"'),

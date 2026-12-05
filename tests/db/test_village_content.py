@@ -69,10 +69,11 @@ class VillageContentPostgresTests(unittest.IsolatedAsyncioTestCase):
     async def upgrade(self, revisions):
         engine = create_async_engine(make_url(DSN).set(drivername="postgresql+asyncpg", database=self.name))
         try:
-            async with engine.begin() as connection:
+            async with engine.connect() as connection:
 
                 def run(sync):
-                    with Operations.context(MigrationContext.configure(sync)):
+                    context = MigrationContext.configure(sync)
+                    with context.begin_transaction(), Operations.context(context):
                         for revision in revisions:
                             revision.module.upgrade()
 

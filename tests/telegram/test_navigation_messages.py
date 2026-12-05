@@ -142,10 +142,15 @@ class NavigationMessageTests(unittest.IsolatedAsyncioTestCase):
             character_queries=SimpleNamespace(
                 get_current=AsyncMock(return_value=SimpleNamespace(character_id=12)),
                 get_dossier=AsyncMock(
-                    return_value=SimpleNamespace(village_id=2, sections={"profile": {"name": "<i>Герой & имя</i>"}})
+                    return_value=SimpleNamespace(
+                        village_id=2, status="active", sections={"profile": {"name": "<i>Герой & имя</i>"}}
+                    )
                 ),
             ),
-            identity=SimpleNamespace(get_actor=AsyncMock(return_value=Actor(1, False, False, frozenset()))),
+            identity=SimpleNamespace(
+                get_actor=AsyncMock(return_value=Actor(1, False, False, frozenset())),
+                get_presentation_mode=AsyncMock(return_value=False),
+            ),
             conversations=SimpleNamespace(get_character_draft=AsyncMock(return_value=None)),
         )
         await navigation.character_card(message, services, 101, 12)

@@ -24,6 +24,7 @@ from sw_bot.modules.catalogs.import_contract import name_key
 from sw_bot.modules.catalogs.import_storage import lookup_aliases
 from sw_bot.modules.catalogs.item_names import name_tokens
 from sw_bot.modules.catalogs.lineage_aliases import lookup_lineage_aliases
+from sw_bot.modules.characters.hidden_mechanics import public_definition
 from sw_bot.modules.workflow.access import WorkflowRow
 
 CATALOGS = {
@@ -85,7 +86,7 @@ async def lookup(connection: AsyncConnection, kind: str, reference: str | None) 
     rows, reordered = await _named_catalog_rows(connection, kind, reference)
     if kind in {"clan", "element"}:
         aliases = await lookup_lineage_aliases(connection, kind, reference)
-        matches = {row[key]: dict(row) for row in [*rows, *aliases]}
+        matches = {row[key]: public_definition(row) for row in [*rows, *aliases]}
         return await _available_matches(connection, kind, matches.values())
     result = [dict(row) for row in rows] if rows else await lookup_aliases(connection, kind, reference)
     if not result and reordered:

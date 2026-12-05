@@ -47,6 +47,7 @@ from sw_bot.modules.catalogs.technique_order import rank_order_clause
 from sw_bot.modules.catalogs.technique_proposals import TECHNIQUE_KINDS, normalize_technique_proposal
 from sw_bot.modules.catalogs.technique_taxonomy import validate_classification
 from sw_bot.modules.catalogs.technique_views import resolve_technique_views
+from sw_bot.modules.characters.hidden_mechanics import public_definition
 from sw_bot.modules.dossiers.contracts import DossierSnapshot
 from sw_bot.modules.dossiers.inventory_preflight import validate_inventory_preflight
 from sw_bot.modules.economy.effects import positive_id
@@ -230,7 +231,12 @@ async def resolve(
             raise ApplicationValidationError(copy_text("catalogs.service.resolve.text_11", path=path))
         values = dict(metadata or {})
         supplied = resolution.get("metadata", {})
-        allowed = {column.name for column in model.__table__.columns} - {key, "created_at", "author_character_id"}
+        allowed = {column.name for column in model.__table__.columns} - {
+            key,
+            "created_at",
+            "author_character_id",
+            "hidden_mechanics",
+        }
         if set(supplied) - allowed:
             raise ApplicationValidationError(copy_text("catalogs.service.resolve.text_12", path=path))
         values.update(supplied)
@@ -482,7 +488,7 @@ class CatalogService:
     async def get_player_entry(self, *, telegram_id, kind, entry_id):
         """Read one definition under the same visibility rules as the list."""
         async with self._operations.by_telegram_id(telegram_id) as operation:
-            return await catalog_entry(operation.connection, operation.actor.user_id, kind, entry_id)
+            return await catalog_entry(operation.connection, operation.actor, kind, entry_id)
 
     async def get_entry(self, *, telegram_id: int, kind: str, entry_id: int) -> WorkflowRow:
         """Read a catalog record while filtering private character authors."""
@@ -514,7 +520,9 @@ class CatalogService:
                 if not await _visible_authors(operation.connection, operation.actor, [row]):
                     raise ApplicationValidationError(copy_text("catalogs.service.CatalogService.get_entry.text_03"))
                 return {"character_id": row["character_id"], "name": row["name"]}
-            return {"village_id": row["village_id"], "name": row["name"]} if kind == "village" else row
+            if kind == "village":
+                return {"village_id": row["village_id"], "name": row["name"]}
+            return public_definition(row)
 
     async def list_references(self, *, telegram_id: int, request_id: int) -> list[WorkflowRow]:
         """Resolve import references against the current review snapshot in one transaction."""
@@ -610,7 +618,9 @@ class CatalogService:
             if kind == "item":
                 rows = await visible_items(operation.connection, operation.actor, rows)
             return [
-                dict(row) for row in rows if row.get("is_active", True) and query.casefold() in row["name"].casefold()
+                public_definition(row)
+                for row in rows
+                if row.get("is_active", True) and query.casefold() in row["name"].casefold()
             ][offset:page_end]
 
     async def resolve_reference(self, *, telegram_id: int, kind: str, reference: str | None) -> list[WorkflowRow]:

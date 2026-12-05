@@ -6,7 +6,13 @@ from decimal import Decimal
 
 from sw_bot.application.errors import ApplicationValidationError
 from sw_bot.modules.catalogs.import_contract import name_key
-from sw_bot.modules.dossiers.parser import NUMBER, parse_dossier
+from sw_bot.modules.dossiers.parser import (
+    NUMBER,
+    PASTED_FORMATTING,
+    PUPPET_HEADING,
+    parse_dossier,
+    parse_inventory_item,
+)
 
 HEADINGS = {
     "profile": "Профиль",
@@ -115,14 +121,55 @@ def _profile_value(label, value):
     return field, value
 
 
-def read_target(text, character_id):
-    """Keep canonical lists authoritative and legacy excerpts additive unless explicitly empty."""
+def split_target_puppets(text):
+    """Extract additive puppet blocks before normalizing the other target sections."""
     if not isinstance(text, str) or not text.strip() or len(text) > 250_000:
+        reject("Пришли непустое досье до 250 000 знаков.")
+    ordinary, puppets = [], []
+    current = None
+    inventory_header = None
+    inventory_with_puppets = set()
+    for source in text.splitlines():
+        line = source.translate(PASTED_FORMATTING).replace("\xa0", " ").strip()
+        separator = not line or re.fullmatch(r"[─━═_]+", line)
+        if heading := PUPPET_HEADING.fullmatch(line):
+            name = (heading[1] or heading[2]).strip()
+            if not name or len(name) > 256:
+                reject("Укажи название марионетки длиной до 256 знаков.")
+            current = {"name": name, "modules": []}
+            puppets.append(current)
+            if inventory_header is not None:
+                inventory_with_puppets.add(inventory_header)
+            continue
+        bracket = line.startswith("[") and line.endswith("]")
+        section = _ALIAS.get(name_key(line[1:-1] if bracket else line.rstrip(":")))
+        if bracket or section or re.fullmatch(r"Досье персонажа #\d+", line, re.I) or line.startswith("📋"):
+            current = None
+            inventory_header = len(ordinary) if section == "inventory" else None
+        elif current is None and not separator:
+            inventory_with_puppets.discard(inventory_header)
+            inventory_header = None
+        if current is None or separator:
+            ordinary.append(source)
+        else:
+            entry = re.sub(r"^(?:•\s*|[-*]\s+)", "", line)
+            item = parse_inventory_item(entry, len(current["modules"]), "carried", None)
+            if not item["name"] or item["modifications"] or item["location"] != "carried":
+                reject(f"Укажи название и количество модуля марионетки «{current['name']}».")
+            current["modules"].append({"name": item["name"], "quantity": item["quantity"] or "1"})
+    if not puppets:
+        return text, []
+    return "\n".join(line for i, line in enumerate(ordinary) if i not in inventory_with_puppets), puppets
+
+
+def read_target(text, character_id, *, allow_empty=False):
+    """Keep canonical lists authoritative and legacy excerpts additive unless explicitly empty."""
+    if not isinstance(text, str) or (not text.strip() and not allow_empty) or len(text) > 250_000:
         reject("Пришли непустое досье до 250 000 знаков.")
     sections, complete, seen_headers = {}, set(), set()
     state = "profile"
     header_started = False
-    for source in text.lstrip("\ufeff").replace("\xa0", " ").splitlines():
+    for source in text.translate(PASTED_FORMATTING).replace("\xa0", " ").splitlines():
         line = source.strip()
         if not line or re.fullmatch(r"[─━═_]+", line):
             continue
@@ -168,7 +215,7 @@ def read_target(text, character_id):
                 complete.add(inline)
                 continue
         sections.setdefault(state, []).append(line)
-    if not sections:
+    if not sections and not allow_empty:
         reject("В тексте нет разделов досье.")
     for key, lines in sections.items():
         if key in LISTS and not lines:

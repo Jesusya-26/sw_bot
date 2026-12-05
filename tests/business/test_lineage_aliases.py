@@ -12,6 +12,7 @@ from sw_bot.modules.catalogs.service import lookup, resolve
 from tests.business.test_catalog_administration import CatalogAdministrationFixture
 
 
+@unittest.skipUnless(Path("data/catalogs/clans.json").is_file(), "requires the local lineage catalog")
 class LineageAliasTests(CatalogAdministrationFixture, unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         bundle = json.loads(Path("data/catalogs/clans.json").read_text(encoding="utf-8"))

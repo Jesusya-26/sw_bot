@@ -134,6 +134,7 @@ class StyledText(str):
         *,
         literal_spans: Sequence[tuple[int, int]] | None = None,
         blockquote_spans: Sequence[tuple[int, int]] | None = None,
+        spoiler_spans: Sequence[tuple[int, int]] | None = None,
     ):
         """Validate trusted span boundaries before attaching them to the string."""
         instance = super().__new__(cls, value)
@@ -141,6 +142,7 @@ class StyledText(str):
             ("bold_spans", bold_spans),
             ("literal_spans", literal_spans),
             ("blockquote_spans", blockquote_spans),
+            ("spoiler_spans", spoiler_spans),
         ):
             spans = tuple(getattr(value, name, ()) if supplied is None else supplied)
             if any(not 0 <= start < end <= len(value) for start, end in spans):
@@ -162,7 +164,7 @@ class StyledText(str):
                 for left, right in getattr(self, name)
                 if left < end and right > start
             ]
-            for name in ("bold_spans", "literal_spans", "blockquote_spans")
+            for name in ("bold_spans", "literal_spans", "blockquote_spans", "spoiler_spans")
         }
         return StyledText(value, **spans)
 
@@ -177,7 +179,7 @@ class StyledText(str):
 
 def join_text(parts: Sequence[str], *, separator: str = "\n") -> str:
     """Join literal text while carrying only explicitly supplied source ranges."""
-    spans = {name: [] for name in ("bold_spans", "literal_spans", "blockquote_spans")}
+    spans = {name: [] for name in ("bold_spans", "literal_spans", "blockquote_spans", "spoiler_spans")}
     offset = 0
     for index, part in enumerate(parts):
         if index:
@@ -293,10 +295,11 @@ def format_text(text: str, *, title: bool = True) -> Text:
 
 def formatted_parts(text: str, *, limit: int = 3500) -> tuple[dict, ...]:
     """Format each bounded part independently so entity offsets never cross messages."""
+    span_attrs = ("bold_spans", "literal_spans", "blockquote_spans", "spoiler_spans")
     parts = []
     for index, chunk in enumerate(split_text(text, limit)):
         part = format_text(chunk, title=index == 0).as_kwargs()
-        if any(getattr(chunk, name, ()) for name in ("bold_spans", "literal_spans", "blockquote_spans")):
+        if any(getattr(chunk, name, ()) for name in span_attrs):
             _source_entities(chunk, part)
         parts.append(part)
     return tuple(parts)
@@ -306,6 +309,7 @@ def _source_entities(text: StyledText, part: dict) -> None:
     """Merge trusted source emphasis with automatic labels in Telegram UTF-16 units."""
     entities = part.get("entities") or []
     literal = [(utf16_length(text[:start]), utf16_length(text[:end])) for start, end in text.literal_spans]
+    spoilers = [(utf16_length(text[:start]), utf16_length(text[:end])) for start, end in text.spoiler_spans]
     ranges = [
         (entity.offset, entity.offset + entity.length)
         for entity in entities
@@ -319,12 +323,20 @@ def _source_entities(text: StyledText, part: dict) -> None:
             merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
         else:
             merged.append((start, end))
-    part["entities"] = sorted(
+    styled = (
         [entity for entity in entities if entity.type != "bold"]
         + [MessageEntity(type="bold", offset=start, length=end - start) for start, end in merged]
         + [
             MessageEntity(type="blockquote", offset=utf16_length(text[:start]), length=utf16_length(text[start:end]))
             for start, end in text.blockquote_spans
-        ],
+        ]
+    )
+    part["entities"] = sorted(
+        [
+            entity
+            for entity in styled
+            if not any(entity.offset < end and start < entity.offset + entity.length for start, end in spoilers)
+        ]
+        + [MessageEntity(type="spoiler", offset=start, length=end - start) for start, end in spoilers],
         key=lambda entity: (entity.offset, -entity.length),
     )

@@ -217,8 +217,8 @@ class RegistrationTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(AccessDeniedError):
                 await self.services.administration.grant_questionnaire_reviewer(telegram_id=telegram_id, user_id=1)
 
-    async def imported_character(self):
-        registration = await self.submit()
+    async def imported_character(self, **registration_values):
+        registration = await self.submit(**registration_values)
         await self.services.moderation.approve_request(telegram_id=105, request_id=registration.request_id)
         draft = await self.services.dossiers.start_import(telegram_id=101)
         draft = await self.services.dossiers.add_source(
@@ -290,6 +290,67 @@ class RegistrationTests(unittest.IsolatedAsyncioTestCase):
             await self.services.moderation.approve_request(telegram_id=102, request_id=request.request_id)
         with self.manager.engine.connect() as connection:
             self.assertEqual(connection.execute(sa.select(sql_count()).select_from(db.Character)).scalar_one(), 0)
+
+    async def test_reviewer_can_confirm_an_origin_clan_correction_without_rewriting_registration(self):
+        registration, request = await self.imported_character(clanless_bonus_kind="stats")
+        moderation = self.services.moderation
+        review = await moderation.get_review_card(telegram_id=102, request_id=request.request_id)
+        candidate = {**review.snapshot, "profile": {**review.snapshot["profile"], "clan": "Учиха"}}
+        draft = await moderation.save_review_draft(telegram_id=102, request_id=request.request_id, snapshot=candidate)
+        with self.assertRaises(AccessDeniedError):
+            await moderation.confirm_import_clan(
+                telegram_id=103, request_id=request.request_id, expected_revision=draft.revision
+            )
+        await moderation.confirm_import_clan(
+            telegram_id=102, request_id=request.request_id, expected_revision=draft.revision
+        )
+        corrected = await moderation.get_review_card(telegram_id=102, request_id=request.request_id)
+        self.assertTrue(corrected.can_approve, corrected.issues)
+        await moderation.approve_request(telegram_id=102, request_id=request.request_id)
+        with self.manager.engine.connect() as connection:
+            character = connection.execute(sa.select(db.Character)).mappings().one()
+            origin = connection.execute(sa.select(db.CharacterRegistrationRequestDetail)).mappings().one()
+            accepted = connection.scalar(
+                sa.select(db.ApprovedDossier.snapshot).where(db.ApprovedDossier.request_id == request.request_id)
+            )
+        self.assertEqual((11, registration.request_id), (character["clan_id"], character["registration_request_id"]))
+        self.assertEqual((None, "stats"), (origin["clan_id"], origin["clanless_bonus_kind"]))
+        self.assertEqual(11, accepted["registration_clan_correction"]["clan_id"])
+
+    async def test_occupied_role_blocks_approval_and_projects_for_its_current_member(self):
+        role_id = 90
+        with self.manager.engine.begin() as conn:
+            conn.execute(
+                sa.insert(db.Clan).values(
+                    clan_id=role_id,
+                    name="Кулак Раканкен",
+                    affiliation_kind="role",
+                    role_capacity=1,
+                    bonuses="+2 к урону Тайдзюцу",
+                )
+            )
+        _, request = await self.imported_character(clan_id=role_id)
+        with self.manager.engine.begin() as conn:
+            conn.execute(
+                sa.insert(db.Character).values(
+                    character_id=30,
+                    user_id=3,
+                    name="Первый боец",
+                    village_id=8,
+                    clan_id=role_id,
+                    status="active",
+                    is_active=True,
+                )
+            )
+        dossier = await self.services.character_queries.get_dossier(
+            telegram_id=103, character_id=30, sections=("features",)
+        )
+        self.assertIn("Особенности роли «Кулак Раканкен»", str(dossier.sections["features"]))
+        preview = await self.services.moderation.get_review_card(telegram_id=102, request_id=request.request_id)
+        self.assertFalse(preview.can_approve)
+        self.assertTrue(any("заняты" in issue for issue in preview.issues))
+        with self.assertRaises(ConflictError):
+            await self.services.moderation.approve_request(telegram_id=102, request_id=request.request_id)
 
     async def test_other_users_permission_cannot_authorize_a_forged_upload_draft(self):
         request = await self.submit()

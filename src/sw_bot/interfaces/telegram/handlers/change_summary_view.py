@@ -3,10 +3,28 @@
 from sw_bot.application.errors import ApplicationValidationError, ConflictError
 from sw_bot.interfaces.telegram.controls import number
 from sw_bot.messages import text as copy_text
+from sw_bot.modules.workflow.contracts import post_links
 from sw_bot.modules.workflow.dossier_changes import proposal_proof
 from sw_bot.shared.errors.common import AccessDeniedError
 
 from .form_common import choose_state, describe_effect_changes
+
+
+async def target_admin_mode(services, telegram_id, character_id, *, dossier=None) -> bool | None:
+    """Resolve owner or staff access, or return None for an unavailable editor."""
+    current = await services.character_queries.get_current(telegram_id=telegram_id)
+    if current is not None and current.character_id == character_id:
+        return False
+    actor = await services.identity.get_actor(telegram_id=telegram_id)
+    if not (actor.is_superadmin or actor.admin_village_ids):
+        return None
+    if dossier is None:
+        dossier = await services.character_queries.get_dossier(
+            telegram_id=telegram_id, character_id=character_id, sections=()
+        )
+    if dossier.status == "active" and (actor.is_superadmin or dossier.village_id in actor.admin_village_ids):
+        return True
+    return None
 
 
 async def show_change_summary(message, services, telegram_id, payload, previous, *, refreshed=False, recover=False):
@@ -50,13 +68,12 @@ async def show_change_summary(message, services, telegram_id, payload, previous,
         values.append((copy_text("changes.summary.more"), "more"))
         if data.get("mode") == "proposal":
             values.append((copy_text("form_batch_changes._input.text_04"), "forms"))
-            current = await services.character_queries.get_current(telegram_id=telegram_id)
-            if current is not None and current.character_id == data["character_id"]:
+            if await target_admin_mode(services, telegram_id, data["character_id"], dossier=character) is not None:
                 values.append((copy_text("changes.target.title"), "target"))
         if data.get("effects"):
             values.append((copy_text("changes.summary.remove"), {"remove_page": 0}))
 
-    post = data.get("url") if data.get("mode") == "post" else data.get("basis_url")
+    post = "\n".join(post_links(data)) if data.get("mode") == "post" else data.get("basis_url")
     if post:
         body.append(copy_text("changes.summary.post", url=post))
     if data.get("mode") != "post" and changes:
@@ -91,7 +108,10 @@ async def _projection(services, telegram_id, data):
 async def target_projection(services, telegram_id, data):
     """Return the checked target changes and save only the proof for confirmation."""
     preview = await services.dossier_changes.preview_target(
-        telegram_id=telegram_id, character_id=data["character_id"], text=data["target_text"]
+        telegram_id=telegram_id,
+        character_id=data["character_id"],
+        text=data["target_text"],
+        administrative=data.get("administrative", False),
     )
     return preview["changes"], {**data, "target_proof": preview["proof"]}
 

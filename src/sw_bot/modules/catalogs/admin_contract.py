@@ -89,6 +89,7 @@ LABELS = {
     "maintenance_enabled": copy_text("admin_contract.LABELS.text_14"),
     "attack_speed": copy_text("presentation._modification_properties.text_02"),
     "bonuses": copy_text("admin_contract.LABELS.text_16"),
+    "hidden_mechanics": "Скрытые механики",
     "has_chakra_control": copy_text("admin_contract.LABELS.text_17"),
     "base_template_id": copy_text("admin_contract.LABELS.text_18"),
     "modifier_template_id": copy_text("admin_contract.LABELS.text_19"),
@@ -147,6 +148,7 @@ LABELS = {
     "village_id": copy_text("admin_contract.LABELS.text_72"),
     "kind": copy_text("review_catalogs._choice_reference_match.text_13"),
     "affiliation_kind": copy_text("admin_contract.LABELS.text_74"),
+    "role_capacity": "Лимит персонажей в роли",
     "abilities": copy_text("admin_contract.LABELS.text_75"),
     "related_elements": copy_text("admin_contract.LABELS.text_76"),
     "source_url": copy_text("admin_contract.LABELS.text_77"),
@@ -200,6 +202,7 @@ CHOICE_LABELS = {
     "cult": copy_text("display_values.text_40"),
     "community": copy_text("display_values.text_41"),
     "none": copy_text("display_values.text_75"),
+    "role": copy_text("display_values.affiliation_role"),
     "simple_chakra": copy_text("admin_contract.CHOICE_LABELS.text_43"),
     "yin": copy_text("display_values.text_16"),
     "yang": copy_text("display_values.text_17"),
@@ -272,7 +275,7 @@ EDITOR_CHOICES = {
     "attack_speed": ATTACK_SPEED_LABELS,
     "catalog_kind": ("standard", "special_order", "unique"),
     "modifier_kind": ("poison", "explosive_tag"),
-    "affiliation_kind": ("clan", "family", "cult", "community", "none"),
+    "affiliation_kind": ("clan", "family", "cult", "community", "none", "role"),
     "technique_subtype": SUBTYPE_LABELS,
 }
 CHOICE_LABELS_BY_FIELD = {
@@ -294,6 +297,7 @@ FIELD_GROUPS = {
     "source_sha256": "Способности и источник",
     "description": "Описание и бонусы",
     "bonuses": "Описание и бонусы",
+    "hidden_mechanics": "Описание и бонусы",
     "equipped_stat_modifiers": "Описание и бонусы",
 }
 
@@ -596,6 +600,8 @@ def _text_value(column, value, path):
     """Validate names, enum values and provenance strings without changing prose."""
     if not isinstance(value, str) or (column.type.length and len(value) > column.type.length):
         raise ApplicationValidationError(copy_text("catalogs.admin_contract._text_value.text_01", path=path))
+    if column.name == "hidden_mechanics":
+        return value.strip() or None
     if column.name not in {"description", "bonuses"}:
         value = value.strip()
     if not value and not column.nullable:
@@ -613,6 +619,8 @@ def _cross_validate(kind, values):
     """Check rules that depend on multiple fields of a single catalog definition."""
     fields = values["fields"]
     if kind == "element":
+        if fields["hidden_mechanics"] and fields["kind"] != "kekkei_genkai" and not fields["is_dojutsu"]:
+            raise ApplicationValidationError("Скрытые механики доступны только для ККГ и додзюцу.")
         if fields["is_dojutsu"] or fields["code"] == "sakon_ukon":
             fields["has_chakra_control"] = False
         try:

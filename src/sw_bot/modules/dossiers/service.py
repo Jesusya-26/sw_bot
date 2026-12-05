@@ -27,6 +27,7 @@ from sw_bot.modules.dossiers.contracts import DossierSnapshot, ImportIssue, vali
 from sw_bot.modules.dossiers.parser import parse_dossier
 from sw_bot.modules.registration.access import (
     bind_registration_links,
+    require_clan_for_village,
     require_import_registration,
     require_registration_references,
 )
@@ -477,7 +478,11 @@ class DossierImportService:
                 matches = await lookup(conn, "clan", clan_reference)
                 if len(matches) == 1:
                     clan = matches[0]["clan_id"]
-            require_registration_references(registration, village_id=village, clan_id=clan)
+            if village != registration.village_id:
+                require_registration_references(registration, village_id=village, clan_id=clan)
+            if clan_reference and clan is None:
+                raise ApplicationValidationError(copy_text("registration.clan_wrong_village"))
+            await require_clan_for_village(conn, clan, village)
             snapshot = bind_registration_links(preview.snapshot, registration)
             request_id = await add(
                 conn,

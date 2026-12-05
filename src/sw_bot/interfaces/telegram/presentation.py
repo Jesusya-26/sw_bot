@@ -36,7 +36,7 @@ from sw_bot.modules.catalogs.technique_taxonomy import SUBTYPE_LABELS, TYPE_LABE
 from sw_bot.modules.characters.profile_links import first_origin_post
 from sw_bot.modules.dossiers.editing import LABELS, STAT_LABELS
 from sw_bot.modules.inventory.loads import annotate_inventory_usage
-from sw_bot.modules.workflow.contracts import RequestDTO
+from sw_bot.modules.workflow.contracts import RequestDTO, post_links
 from sw_bot.modules.world_map.config import world_map_enabled
 from sw_bot.shared.text import uppercase_initial
 
@@ -743,14 +743,17 @@ def render_request(request: RequestDTO) -> str:
     if request.description:
         lines.extend(["", copy_text("presentation.render_request.text_03"), str(request.description)])
     payload = request.payload or {}
+    links = post_links(payload)
     for name, label in (
         ("post_type", copy_text("presentation.render_request.text_04")),
         ("url", copy_text("presentation.render_request.text_05")),
         ("post_url", copy_text("presentation.render_request.text_05")),
         ("title", copy_text("presentation.render_request.text_07")),
     ):
-        if payload.get(name) is not None:
+        if payload.get(name) is not None and (name != "url" or len(links) <= 1):
             lines.append(f"{label}: {_value(payload[name])}")
+    if len(links) > 1:
+        lines.extend([copy_text("presentation.render_request.post_links"), *links])
     source_ids = payload.get("source_ids", payload.get("sources", []))
     if source_ids:
         lines.append(copy_text("presentation.render_request.text_08", value=len(source_ids)))
@@ -799,5 +802,8 @@ def render_import_overview(snapshot: Mapping) -> str:
         copy_text("presentation.render_import_overview.text_06", value=elements or "не указаны"),
         copy_text("presentation.render_import_overview.text_07", value=genomes or "не указан"),
     ]
+    if puppets := snapshot.get("puppets"):
+        lines.extend(["", "Марионетки"])
+        lines.extend(f"• {puppet['name']} — позиций модулей: {len(puppet['module_keys'])}" for puppet in puppets)
     lines.extend(["", copy_text("presentation.render_import_overview.text_08")])
     return "\n".join(lines)

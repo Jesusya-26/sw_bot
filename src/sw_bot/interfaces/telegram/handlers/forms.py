@@ -120,6 +120,7 @@ CALLBACK_HANDLERS = {
     "adjust": handle_character_callback,
     "postnew": handle_character_callback,
     "review": handle_review_callback,
+    "rclan": handle_review_callback,
     "rchecks": handle_review_callback,
     "rbgroup": handle_review_callback,
     "rbstart": handle_review_callback,

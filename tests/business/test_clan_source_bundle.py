@@ -18,6 +18,9 @@ from sw_bot.modules.catalogs.lineage_text import join_lineage_rules, normalize_l
 CATALOG_ROOT = Path(__file__).resolve().parents[2] / "data" / "catalogs"
 
 
+@unittest.skipUnless(
+    (CATALOG_ROOT / "sources/lineages/clans-manifest.json").is_file(), "requires the local lineage sources"
+)
 class ClanSourceBundleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

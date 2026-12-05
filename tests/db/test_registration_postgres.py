@@ -105,6 +105,18 @@ class RegistrationPostgresTests(unittest.IsolatedAsyncioTestCase):
             permission,
         )
 
+    async def test_submitted_snapshot_is_immutable(self):
+        permission = await self.registration()
+        imported = await self.header("character_profile")
+        await self.connection.execute(
+            "INSERT INTO workflow.dossier_imports(request_id,snapshot,registration_request_id) VALUES($1,'{}',$2)",
+            imported,
+            permission,
+        )
+        await self.rejected(
+            "UPDATE workflow.dossier_imports SET snapshot='{\"changed\":true}' WHERE request_id=$1", imported
+        )
+
     async def test_permission_is_unique_for_characters_and_cannot_be_reassigned(self):
         permission = await self.registration()
         imported = await self.header("character_profile")

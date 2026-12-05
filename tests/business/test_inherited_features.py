@@ -7,8 +7,11 @@ import unittest
 
 import sqlalchemy as sa
 
+from sw_bot.application.identity import Actor
 from sw_bot.application.operations import OperationFactory
 from sw_bot.database import models as db
+from sw_bot.modules.catalogs.lookup import lookup
+from sw_bot.modules.catalogs.player_browser import catalog_entry
 from sw_bot.modules.characters.inherited_features import project_inherited_features
 from sw_bot.modules.characters.queries import CharacterReadService
 from sw_bot.shared.errors.common import AccessDeniedError
@@ -89,6 +92,47 @@ class InheritedFeatureTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual("other", element["feature_type"])
         self.assertEqual("https://telegra.ph/ice", element["source_url"])
         self.assertEqual("a" * 64, element["source_sha256"])
+
+    async def test_hidden_mechanics_are_scoped_in_catalog_and_dossier(self):
+        with self.manager.engine.begin() as conn:
+            conn.execute(
+                sa.insert(db.Village),
+                [
+                    {"village_id": 7, "name": "Коноха", "code": "leaf"},
+                    {"village_id": 8, "name": "Ива", "code": "stone"},
+                ],
+            )
+            conn.execute(
+                sa.update(db.Clan).where(db.Clan.clan_id == 21).values(village_id=7, hidden_mechanics="Секрет клана")
+            )
+            conn.execute(
+                sa.update(db.Element).where(db.Element.element_id == 31).values(hidden_mechanics="Секрет генома")
+            )
+            conn.execute(
+                sa.update(db.Character)
+                .where(db.Character.character_id == 11)
+                .values(village_id=7, status="active", is_active=True)
+            )
+            conn.execute(sa.insert(db.VillageAdmin).values(user_id=2, village_id=7))
+        async with self.manager.transaction() as conn:
+            for kind, identifier, label in (("clan", 21, "Первый"), ("element", 31, "Лёд")):
+                for user, root, villages, allowed in (
+                    (1, False, [], True),
+                    (99, True, [], True),
+                    (99, False, [7], True),
+                    (99, False, [8], False),
+                    (99, False, [], False),
+                ):
+                    actor = Actor(user, False, root, frozenset(villages))
+                    entry = await catalog_entry(conn, actor, kind, identifier)
+                    self.assertEqual(allowed, "hidden_mechanics" in entry, (kind, user, root, villages))
+                self.assertNotIn("hidden_mechanics", (await lookup(conn, kind, label))[0])
+        for telegram_id in (101, 102):
+            dossier = await self.service.get_dossier(telegram_id=telegram_id, character_id=11)
+            self.assertEqual(3, len(dossier.sections["features"]))
+            self.assertIn("Скрытые механики\nСекрет клана", dossier.sections["features"][1]["description"])
+            self.assertIn("Скрытые механики\nСекрет генома", dossier.sections["features"][2]["description"])
+            self.assertNotIn("hidden_mechanics", str(dossier.sections["development"]))
 
     async def test_reads_never_copy_features_or_grant_stats_and_techniques(self):
         statements = []

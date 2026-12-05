@@ -13,6 +13,7 @@ api:
     reload: false
     forwarded_allow_ips:
       - 127.0.0.1
+      - 172.18.0.1
   debug: false
   cors:
     allow_origins: []
@@ -26,7 +27,7 @@ db:
     database: "!env(DB_NAME)"
     user: "!env(DB_USER)"
     password: "!env(DB_PASSWORD)"
-    pool_size: 2
+    pool_size: 10
 observability:
   logging:
     root_logger_level: INFO

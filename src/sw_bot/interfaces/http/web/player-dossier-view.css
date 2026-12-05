@@ -25,6 +25,43 @@
 .player-dossier-view :focus-visible { outline-color: var(--dossier-accent-text); }
 .player-dossier-view ::selection { color: var(--dossier-paper); background: var(--dossier-ink); }
 
+.dossier-spoiler {
+  position: relative;
+  min-width: 0;
+  border-radius: 6px;
+}
+
+span.dossier-spoiler {
+  display: inline-block;
+  min-width: 24px;
+  min-height: 24px;
+  vertical-align: baseline;
+}
+.dossier-spoiler > .dossier-spoiler-content { visibility: hidden; }
+
+.dossier-spoiler > .dossier-spoiler-reveal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: inherit;
+  color: transparent;
+  font-size: 0;
+  background-color: color-mix(in srgb, var(--dossier-ink) 16%, var(--dossier-paper));
+  background-image:
+    radial-gradient(circle at 2px 3px, color-mix(in srgb, var(--dossier-ink) 45%, transparent) 1px, transparent 2px),
+    radial-gradient(circle at 4px 5px, color-mix(in srgb, var(--dossier-ink) 30%, transparent) 1px, transparent 2px);
+  background-size: 7px 9px, 11px 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dossier-spoiler-reveal:focus-visible { outline: 2px solid var(--dossier-accent-text); outline-offset: 2px; }
+
 .dossier-view-paper,
 .dossier-view-extra {
   position: relative;

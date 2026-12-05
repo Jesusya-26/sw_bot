@@ -28,6 +28,8 @@ async def validate_inventory_preflight(
 ) -> list[str]:
     """Check attribution and direct cargo using the accepted import's resolved facts."""
     issues = await _modification_authorship_issues(connection, snapshot, resolutions, references)
+    if snapshot.puppets:
+        issues.extend(await _puppet_module_issues(connection, snapshot, references))
     payload = snapshot.to_dict()
     paths = {f"inventory.{index}.name" for index in range(len(snapshot.inventory))}
     template_ids = {references[path] for path in paths if references.get(path) is not None}
@@ -86,6 +88,27 @@ async def validate_inventory_preflight(
             issues.extend(_projectile_issues(index, parent, profile, facts, children[parent["key"]]))
     issues.extend(await sealed_technique_issues(connection, snapshot, resolutions, references, facts, profiles))
     return issues
+
+
+async def _puppet_module_issues(connection, snapshot, references):
+    """Require each assigned module to resolve to a catalog component with a slot cost."""
+    assigned = {key for puppet in snapshot.puppets for key in puppet["module_keys"]}
+    modules = {
+        index: references.get(f"inventory.{index}.name")
+        for index, item in enumerate(snapshot.inventory)
+        if item["key"] in assigned
+    }
+    valid = await connection.execute(
+        sa.select(m.PuppetComponentProfile.item_template_id).where(
+            m.PuppetComponentProfile.item_template_id.in_({value for value in modules.values() if value is not None})
+        )
+    )
+    templates = {row[0] for row in valid}
+    return [
+        f"inventory.{index}.name: Для марионетки выберите модуль из справочника с указанной стоимостью в слотах."
+        for index, template_id in modules.items()
+        if template_id not in templates
+    ]
 
 
 async def _modification_authorship_issues(connection, snapshot, resolutions, references):

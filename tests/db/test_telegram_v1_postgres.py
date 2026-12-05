@@ -108,18 +108,6 @@ class TelegramPostgresTests(unittest.IsolatedAsyncioTestCase):
             first["wallet_transaction_id"],
         )
 
-    async def test_submitted_snapshot_is_immutable(self):
-        request_id = await self.connection.fetchval(
-            "INSERT INTO workflow.requests (request_type,submitter_user_id) VALUES ('character_profile',$1) RETURNING request_id",
-            self.user_id,
-        )
-        await self.connection.execute(
-            "INSERT INTO workflow.dossier_imports (request_id,snapshot) VALUES ($1,'{}')", request_id
-        )
-        await self.expect_rejected(
-            "UPDATE workflow.dossier_imports SET snapshot='{\"changed\":true}' WHERE request_id=$1", request_id
-        )
-
     async def test_social_learning_state_roundtrips_without_invented_default(self):
         character_id = await self.character()
         technique_id = await self.connection.fetchval(

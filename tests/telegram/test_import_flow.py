@@ -1,15 +1,21 @@
+import asyncio
 import shutil
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock, patch
 from uuid import uuid4
 
 import sqlalchemy as sa
+from aiogram import Bot
+from aiogram.types import Update
 
 from sw_bot.application.errors import ConflictError
 from sw_bot.application.operations import OperationFactory
 from sw_bot.database.models import DossierImport, DossierSource, Rank, TelegramUser, Village
+from sw_bot.interfaces.telegram.context import BotContext
 from sw_bot.interfaces.telegram.editor.fields import COLLECTIONS
+from sw_bot.interfaces.telegram.factory import create_dispatcher
 from sw_bot.interfaces.telegram.handlers.imports import begin_import, handle_import_callback, handle_import_message
 from sw_bot.modules.conversations.service import ConversationService
 from sw_bot.modules.dossiers.contracts import DossierSnapshot
@@ -111,6 +117,69 @@ class ImportFlowTests(unittest.IsolatedAsyncioTestCase):
             )
         with self.manager.engine.connect() as connection:
             self.assertEqual(connection.execute(sa.select(sa.func.count()).select_from(DossierImport)).scalar_one(), 0)
+
+    async def test_empty_list_markers_in_collected_text_do_not_create_items(self):
+        await begin_import(Message(), self.services, 101)
+        await self.send("ИМЯ: Куби\r\nИнвентарь\r\nС собой:\r\n•\u00a0")
+        await self.send("• Кунай ×2 (6)\n\t•\n*\n-")
+        draft = await self.draft()
+        await handle_import_callback(Message(), self.services, 101, "iparse", [str(draft.draft_id), str(draft.version)])
+        inventory = (await self.draft()).payload["snapshot"]["inventory"]
+        self.assertEqual([(item["name"], item["unit_weight"]) for item in inventory], [("Кунай", "3")])
+
+    async def test_dispatcher_keeps_rapid_dossier_fragments_and_done_in_order(self):
+        await begin_import(Message(), self.services, 101)
+        logger = Mock(ainfo=AsyncMock(), awarning=AsyncMock(), aerror=AsyncMock())
+        logger.bind.return_value = logger
+        runtime = SimpleNamespace(services=self.services, logger=logger, connection_manager=self.manager)
+        dispatcher = create_dispatcher(BotContext(config=Mock(), runtime=runtime, metrics=Mock()))
+        self.addAsyncCleanup(dispatcher.fsm.close)
+        first_text = "ИМЯ: Куби\nДеревня: Коноха\nРанг: Генин"
+        uploading = asyncio.Event()
+        release_upload = asyncio.Event()
+        put = self.store.put
+
+        async def hold_first_upload(content, filename):
+            if content == first_text.encode("utf-8"):
+                uploading.set()
+                await release_upload.wait()
+            return await put(content, filename)
+
+        async with Bot("12345:test") as bot:
+
+            async def feed(update_id, text):
+                update = Update.model_validate(
+                    {
+                        "update_id": update_id,
+                        "message": {
+                            "message_id": update_id,
+                            "date": 0,
+                            "chat": {"id": 101, "type": "private"},
+                            "from": {"id": 101, "first_name": "Test", "is_bot": False},
+                            "text": text,
+                        },
+                    }
+                )
+                await dispatcher.feed_update(bot, update)
+
+            with (
+                patch.object(bot.session, "make_request", new_callable=AsyncMock),
+                patch.object(self.store, "put", side_effect=hold_first_upload),
+            ):
+                async with asyncio.TaskGroup() as tasks:
+                    tasks.create_task(feed(1, first_text))
+                    await asyncio.wait_for(uploading.wait(), timeout=10)
+                    second = tasks.create_task(feed(2, "ТАЛАНТЫ\n• Чакра: 60"))
+                    await asyncio.wait({second}, timeout=0.25)
+                    tasks.create_task(feed(3, "  ГоТоВо  "))
+                    release_upload.set()
+
+        payload = (await self.draft()).payload
+        self.assertEqual(len(payload["source_ids"]), 2)
+        self.assertEqual(payload["snapshot"]["profile"]["name"], "Куби")
+        self.assertEqual(payload["snapshot"]["stats"][0]["base"], "60")
+        logger.awarning.assert_not_awaited()
+        logger.aerror.assert_not_awaited()
 
     async def test_field_correction_and_guided_feature_add_remove_persist(self):
         draft = await self.prepared()

@@ -6,6 +6,7 @@ import sqlalchemy as sa
 
 from sw_bot.database import models as db
 from sw_bot.modules.catalogs.admin_storage import fingerprint, json_value
+from sw_bot.modules.characters.hidden_mechanics import public_definition
 
 MODELS = {"clan": db.Clan, "element": db.Element}
 SOURCE_KINDS = {"clan": {"clan", "affiliation"}, "element": {"element"}}
@@ -36,7 +37,7 @@ def _snapshot(model, row):
             {
                 column.name: row[column.name]
                 for column in model.__table__.columns
-                if not column.primary_key and column.name not in {"created_at", "updated_at"}
+                if not column.primary_key and column.name not in {"created_at", "updated_at", "hidden_mechanics"}
             }
         )
     }
@@ -83,7 +84,8 @@ async def lookup_lineage_aliases(connection, kind: str, reference: str) -> list[
         dict(row)
         for row in rows
         if any(
-            origin[key.name] == row[key.name] and origin["target_snapshot"] == _snapshot(model, row)
+            origin[key.name] == row[key.name]
+            and {"fields": public_definition(origin["target_snapshot"]["fields"])} == _snapshot(model, row)
             for origin in matching
         )
     ]

@@ -7,14 +7,30 @@ import sqlalchemy as sa
 from sqlalchemy.dialects.postgresql import insert
 
 from sw_bot.application.errors import ApplicationValidationError
-from sw_bot.database.models import Character, NotificationOutbox, Request, TelegramUser, VillageAdmin, WorkflowDraft
+from sw_bot.database.models import (
+    Character,
+    CharacterPost,
+    NotificationOutbox,
+    Request,
+    TelegramUser,
+    VillageAdmin,
+    WorkflowDraft,
+)
 from sw_bot.messages import text as copy_text
-from sw_bot.modules.workflow.contracts import DraftDTO
+from sw_bot.modules.workflow.contracts import DraftDTO, stored_post_identity
 
 
 def utcnow():
     """Return an aware UTC timestamp for persisted workflow events."""
     return datetime.now(timezone.utc)
+
+
+async def accepted_post_identities(connection, character_id):
+    """Include older URL spellings when checking a character's registered posts."""
+    posts = await connection.execute(
+        sa.select(CharacterPost.normalized_url).where(CharacterPost.character_id == character_id)
+    )
+    return {stored_post_identity(url) for url in posts.scalars()}
 
 
 async def one(connection, model, *predicates, lock=False):

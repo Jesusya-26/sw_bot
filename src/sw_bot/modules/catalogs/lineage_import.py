@@ -16,6 +16,7 @@ from sw_bot.modules.catalogs.admin_storage import (
     read_entry,
     write_entry,
 )
+from sw_bot.modules.characters.hidden_mechanics import public_definition
 from sw_bot.modules.workflow.storage import add, one
 
 VILLAGE_SOURCE_CODES = {"Конохагакуре": "konoha", "Ивагакуре": "iwa", "Сунагакуре": "suna"}
@@ -127,7 +128,9 @@ async def _plan_imported_entry(connection, entry, origin, result):
     ):
         _, result["values"] = await _values(connection, entry, before=target["values"])
         result["status"] = "update"
-    elif origin["candidate_sha256"] == fingerprint(entry) and target["values"] == origin["target_snapshot"]:
+    elif origin["candidate_sha256"] == fingerprint(entry) and public_definition(
+        target["values"]["fields"]
+    ) == public_definition(origin["target_snapshot"]["fields"]):
         result["status"] = "unchanged"
     else:
         result.update(status="conflict", reason="Справочник изменился после импорта; исходное свидетельство сохранено.")
@@ -264,7 +267,7 @@ async def _apply_entry(connection, actor, entry, source_id, source_entry):
             source_document_id=source_id,
             code=entry["code"],
             candidate_sha256=fingerprint(source_entry),
-            target_snapshot=deepcopy(saved["values"]),
+            target_snapshot={"fields": public_definition(saved["values"]["fields"])},
             **target,
         )
     entry["entry_id"] = saved["entry_id"]

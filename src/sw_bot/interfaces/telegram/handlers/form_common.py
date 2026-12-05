@@ -13,6 +13,7 @@ from sw_bot.messages import text as copy_text
 from sw_bot.modules.catalogs.service import CATALOGS
 from sw_bot.modules.conversations.service import character_form_kind
 from sw_bot.modules.dossiers.editing import LABELS
+from sw_bot.modules.workflow.target_puppets import target_puppet_preview
 
 LABELS = {
     **LABELS,
@@ -198,33 +199,46 @@ async def describe_effects(services, telegram_id, effects):
     return compact_effect_blocks(blocks)
 
 
-async def describe_effect_changes(services, telegram_id, changes):
-    """Render the changes between before and after effect values."""
-    blocks = []
+async def effect_change_rows(services, telegram_id, changes):
+    """Resolve labels and display values for the same reviewed changes on each surface."""
+    rows = []
     inventory = await InventoryEffectPresenter.load(services, telegram_id, [change["effect"] for change in changes])
     for change in changes:
-        if change["effect"].get("kind") == "inventory":
-            lines = [
-                await inventory.effect(change["effect"]),
-                copy_text("form_common.describe_effect_changes.text_01")
-                + await inventory.snapshot(change["before"], change["effect"]),
-                copy_text("form_common.describe_effect_changes.text_02")
-                + await inventory.snapshot(change["after"], change["effect"]),
-            ]
-        elif change["effect"].get("kind") == "profile":
-            field = change["effect"]["field"]
-            lines = [
-                LABELS.get(field, copy_text("dossier_view._overview.text_08")),
-                copy_text("form_common.describe_effect_changes.text_01") + describe(change["before"]),
-                copy_text("form_common.describe_effect_changes.text_02") + describe(change["after"]),
-            ]
+        effect = change["effect"]
+        kind = effect.get("kind")
+        if kind == "inventory":
+            label = await inventory.effect(effect)
+            before = await inventory.snapshot(change["before"], effect)
+            after = await inventory.snapshot(change["after"], effect)
+        elif kind == "puppet":
+            label = change["label"]
+            before, after = describe(change["before"]), change["after"]
         else:
-            lines = [
-                describe(await named_effect(services, telegram_id, change["effect"])),
-                copy_text("form_common.describe_effect_changes.text_01") + describe(change["before"]),
-                copy_text("form_common.describe_effect_changes.text_02") + describe(change["after"]),
-            ]
-        blocks.append((change["effect"].get("kind"), "\n".join(lines).rstrip()))
+            label = (
+                LABELS.get(effect["field"], copy_text("dossier_view._overview.text_08"))
+                if kind == "profile"
+                else describe(await named_effect(services, telegram_id, effect))
+            )
+            before, after = describe(change["before"]), describe(change["after"])
+        rows.append((kind, label, before, after))
+    return rows
+
+
+async def describe_effect_changes(services, telegram_id, changes):
+    """Render the changes between before and after effect values."""
+    blocks = [
+        (
+            kind,
+            "\n".join(
+                [
+                    label,
+                    copy_text("form_common.describe_effect_changes.text_01") + before,
+                    copy_text("form_common.describe_effect_changes.text_02") + after,
+                ]
+            ).rstrip(),
+        )
+        for kind, label, before, after in await effect_change_rows(services, telegram_id, changes)
+    ]
     return compact_effect_blocks(blocks)
 
 
@@ -456,8 +470,12 @@ async def _message_lookup_search(message, services, telegram_id, state, text):
 
 
 def describe_target_profile(snapshot):
-    """Render the profile portion of a target proposal as explicit field changes."""
-    return "\n".join(
+    """Render the target proposal changes that are stored outside the game effects."""
+    lines = [
         f"{LABELS.get(field, field)} · {describe(values['before'])} → {describe(values['after'])}"
         for field, values in snapshot.get("target_profile", {}).items()
-    )
+    ]
+    for puppet in snapshot.get("target_puppets", ()):
+        change = target_puppet_preview(puppet)
+        lines.append(f"{change['label']}\n{change['after']}")
+    return "\n".join(lines)

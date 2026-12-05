@@ -63,7 +63,10 @@ class CardImagesTests(IsolatedAsyncioTestCase):
             rich_message=None,
         )
         dossier = SimpleNamespace(
-            name="Куби", village_id=7, sections={"profile": {"name": "Куби", "notes": "Длинная заметка. " * 400}}
+            name="Куби",
+            village_id=7,
+            status="active",
+            sections={"profile": {"name": "Куби", "notes": "Длинная заметка. " * 400}},
         )
         self.services = SimpleNamespace(
             character_queries=SimpleNamespace(
@@ -82,7 +85,8 @@ class CardImagesTests(IsolatedAsyncioTestCase):
                 get_entry=AsyncMock(return_value={"name": "Сад", "body": "Описание сада. " * 600, "members": []})
             ),
             identity=SimpleNamespace(
-                get_actor=AsyncMock(return_value=SimpleNamespace(is_superadmin=False, admin_village_ids=set()))
+                get_actor=AsyncMock(return_value=SimpleNamespace(is_superadmin=False, admin_village_ids=set())),
+                get_presentation_mode=AsyncMock(return_value=False),
             ),
         )
 
@@ -115,6 +119,17 @@ class CardImagesTests(IsolatedAsyncioTestCase):
         self.assertGreater(len(visible_text(rich_message)), 1024)
         destinations = {button.callback_data for row in output["reply_markup"].inline_keyboard for button in row}
         self.assertTrue({"sw:posts:11:1", "sw:files:c:11:all:0", "sw:pass:appearance:11"}.issubset(destinations))
+
+    async def test_presentation_uses_a_native_spoiler_and_keeps_file_actions(self):
+        self.services.identity.get_presentation_mode.return_value = True
+        await character_card(self.message, self.services, 101, 11)
+        output = self.message.bot.send_rich_message.call_args.kwargs
+        self.assertIn("Длинная заметка", visible_text(output["rich_message"]))
+        self.assertIn("tg-spoiler", output["rich_message"].html)
+        destinations = {button.callback_data for row in output["reply_markup"].inline_keyboard for button in row}
+        self.assertIn("sw:presentation", destinations)
+        self.assertIn("sw:export:11", destinations)
+        self.assertIn("sw:files:c:11:all:0", destinations)
 
     async def test_every_dossier_section_retains_the_portrait_in_the_same_card(self):
         self.current_character()

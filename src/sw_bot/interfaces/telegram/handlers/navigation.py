@@ -16,6 +16,7 @@ from sw_bot.interfaces.telegram.presentation import (
 from sw_bot.interfaces.telegram.style import card
 from sw_bot.interfaces.telegram.text import in_workspace
 from sw_bot.messages import text as copy_text
+from sw_bot.modules.characters.presentation import presentation_for_current
 from sw_bot.modules.dossiers.editing import LABELS as DOSSIER_LABELS
 
 from .card_media import entity_card
@@ -100,9 +101,10 @@ async def character_card(message, services, telegram_id, character_id, *, page=0
     dossier = await services.character_queries.get_dossier(
         telegram_id=telegram_id, character_id=character_id, sections=DOSSIER_SECTION_SELECTION["overview"]
     )
+    presenting = not in_workspace() and await presentation_for_current(services, telegram_id, character_id)
     sections = [(label, f"sw:sec:{character_id}:{section}") for section, label in DOSSIER_CATEGORIES.items()]
     appearance = await dossier_appearance(services, telegram_id, character_id)
-    overview = render_dossier_category("overview", dossier.sections, appearance=appearance)
+    overview = render_dossier_category("overview", dossier.sections, appearance=appearance, presentation=presenting)
     rows = [sections[index : index + 2] for index in range(0, len(sections), 2)]
     rows += [
         [
@@ -113,11 +115,20 @@ async def character_card(message, services, telegram_id, character_id, *, page=0
             (copy_text("navigation.character_card.text_02"), f"sw:posts:{character_id}:1"),
             (copy_text("form_batch_changes._input.text_07"), f"sw:changes:{character_id}"),
         ],
+    ]
+    if dossier.status == "active":
+        actor = await services.identity.get_actor(telegram_id=telegram_id)
+        if actor.is_superadmin or dossier.village_id in actor.admin_village_ids:
+            rows.append([(copy_text("changes.section.clan"), f"sw:chgedit:{character_id}:clan:overview")])
+    rows.append(
         [
             (copy_text("navigation.character_card.text_05"), f"sw:files:c:{character_id}:all:0"),
             (copy_text("form_changes.handle_export_callback.text_01"), f"sw:export:{character_id}"),
-        ],
-    ]
+        ]
+    )
+    current = await services.character_queries.get_current(telegram_id=telegram_id)
+    if not in_workspace() and current is not None and current.character_id == character_id:
+        rows.append([("Отключить спойлеры" if presenting else "Скрыть игровые данные", "sw:presentation")])
     rows.extend(category_navigation("overview", f"sw:sec:{character_id}"))
     rows.append([(copy_text("shinobipass.appearance"), f"sw:pass:appearance:{character_id}")])
     if not in_workspace():
@@ -463,7 +474,7 @@ async def request_card(message, services, telegram_id, request_id):
             )
     if request.payload.get("basis_url"):
         text += copy_text("navigation.request_card.text_05") + request.payload["basis_url"]
-    if request.payload.get("target_profile"):
+    if request.payload.get("target_profile") or request.payload.get("target_puppets"):
         text += "\n\n" + describe_target_profile(request.payload)
     if request.payload.get("schema_version") is not None and isinstance(request.payload.get("profile"), Mapping):
         rows.append([(copy_text("navigation.request_card.text_06"), f"sw:rsources:{request_id}")])

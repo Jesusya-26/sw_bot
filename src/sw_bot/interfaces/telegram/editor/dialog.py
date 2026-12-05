@@ -413,7 +413,10 @@ class DossierEditor:
             except ValueError as exc:
                 raise ApplicationValidationError(str(exc)) from exc
         snapshot = deepcopy(draft.payload["snapshot"])
-        snapshot[section].pop(index)
+        removed = snapshot[section].pop(index)
+        if section == "inventory":
+            for puppet in snapshot.get("puppets", ()):
+                puppet["module_keys"] = [key for key in puppet["module_keys"] if key != removed["key"]]
         await self._commit(draft, snapshot)
 
     async def _remove_modification(self, draft: DraftDTO, selection: tuple[int, ...]) -> None:

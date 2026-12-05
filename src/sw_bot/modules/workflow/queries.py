@@ -189,7 +189,9 @@ async def load_request_view(
     payload = deepcopy(await load_request_payload(connection, row))
     if viewer is not None:
         payload = await project_effect_payload(connection, viewer, payload)
-        if not viewer.is_superadmin and not payload.get("effects") and not payload.get("target_profile"):
+        if not viewer.is_superadmin and not any(
+            payload.get(field) for field in ("effects", "target_profile", "target_puppets")
+        ):
             payload.pop("player_section_changes", None)
         if finalized:
             finalized = await project_effect_payload(connection, viewer, finalized)

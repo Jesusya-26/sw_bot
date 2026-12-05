@@ -92,7 +92,7 @@ def _names(value: Any) -> str:
     ) or copy_text("dossier_view._text.text_01")
 
 
-def _overview(sections: Mapping) -> list[str]:
+def _overview(sections: Mapping, *, presentation=False) -> list[str]:
     """Present identity, lineage and profile information for the selected character."""
     profile = sections.get("profile") or {}
     labels = (
@@ -106,10 +106,11 @@ def _overview(sections: Mapping) -> list[str]:
         ("questionnaire_url", copy_text("dossier_view._overview.text_08")),
         ("notes", copy_text("dossier_view._overview.text_09")),
     )
+    sensitive_labels = {"clan", "notes"}
     lines = [
         f"{label}: {(_name(profile[key]) if key in ('name', 'village', 'rank', 'clan') else _text(profile[key]))}"
         for key, label in labels
-        if profile.get(key) not in (None, "")
+        if profile.get(key) not in (None, "") and (not presentation or key not in sensitive_labels)
     ]
     if origin_post := first_origin_post(profile.get("origin_post_urls")):
         lines.append(f"{copy_text('dossier_view._overview.text_10')} {origin_post}")
@@ -122,9 +123,13 @@ def _overview(sections: Mapping) -> list[str]:
                 genomes.append(element)
         else:
             elements.append(element)
-    lines.extend(
+    details = [
+        f"{label}: {_name(profile[key]) if key == 'clan' else _text(profile[key])}"
+        for key, label in labels
+        if presentation and key in sensitive_labels and profile.get(key) not in (None, "")
+    ]
+    details.extend(
         (
-            "",
             copy_text("dossier_view._overview.text_11", value=_names(development.get("classes"))),
             copy_text("dossier_view._overview.text_12", value=_names(elements)),
         )
@@ -139,8 +144,9 @@ def _overview(sections: Mapping) -> list[str]:
         )
         for genome in genomes
     )
-    lines.append(copy_text("dossier_view._overview.text_13", value=genome_text or "—"))
-    return lines
+    details.append(copy_text("dossier_view._overview.text_13", value=genome_text or "—"))
+    body = "\n".join(details)
+    return [*lines, "", StyledText(body, spoiler_spans=[(0, len(body))]) if presentation else body]
 
 
 def _features(sections: Mapping) -> list[str]:
@@ -538,10 +544,11 @@ def _statistics(sections: Mapping) -> list[str]:
     return lines
 
 
-def render_dossier_category(category: str, sections: Mapping, *, appearance: Mapping | None = None) -> str:
+def render_dossier_category(
+    category: str, sections: Mapping, *, appearance: Mapping | None = None, presentation=False
+) -> str:
     """Render one familiar dossier category without technical validation fields."""
     renderers = {
-        "overview": _overview,
         "equipment": _equipment,
         "stats": _stats,
         "statistics": _statistics,
@@ -555,7 +562,12 @@ def render_dossier_category(category: str, sections: Mapping, *, appearance: Map
         icon = {"scroll": "📜", "shadow": "🌑", "flame": "🔥"}.get(appearance.get("theme"), "")
         if appearance.get("title"):
             title = f"{appearance['title']} · {title}"
-    lines = _techniques(sections, category) if category in ("combat", "social") else renderers[category](sections)
+    if category == "overview":
+        lines = _overview(sections, presentation=presentation)
+    elif category in ("combat", "social"):
+        lines = _techniques(sections, category)
+    else:
+        lines = renderers[category](sections)
     if category in ("combat", "social") and lines:
         return card_blocks(title, lines, icon=icon)
     body = join_text(lines)

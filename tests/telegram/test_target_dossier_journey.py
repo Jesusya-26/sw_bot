@@ -2,6 +2,7 @@
 
 import unittest
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import sqlalchemy as sa
 
@@ -10,6 +11,7 @@ from sw_bot.database import models as db
 from sw_bot.integrations.documents.extract import extract_text
 from sw_bot.interfaces.documents.dossier import DossierExportRenderer, render_document
 from sw_bot.interfaces.telegram.handlers import forms
+from sw_bot.shared.errors.common import AccessDeniedError
 from tests.telegram import test_batch_change_journey as fixture
 
 
@@ -26,6 +28,95 @@ class TargetDossierJourneyTests(unittest.IsolatedAsyncioTestCase):
 
     async def preview_printable_dossier(self, text):
         return await self.services.dossier_changes.preview_target(telegram_id=101, character_id=11, text=text)
+
+    async def test_village_admin_imports_another_characters_dossier_for_review(self):
+        async def click(label):
+            _, action, *parts = self.button(label).callback_data.split(":")
+            await forms.handle_form_callback(self.message, self.services, 102, action, parts)
+
+        async def enter(text):
+            state = await self.services.conversations.get(telegram_id=102)
+            self.message.text = text
+            self.assertTrue(await forms.handle_form_message(self.message, self.services, 102, state))
+
+        await forms.handle_form_callback(self.message, self.services, 102, "changes", ["11"])
+        await click("Импортировать целевое досье")
+        self.message.answer_document = AsyncMock()
+        await click("Скачать шаблон из текущего досье")
+        document = self.message.answer_document.await_args.args[0]
+        self.assertIn("Досье персонажа #11", document.data.decode("utf-8"))
+
+        with self.manager.engine.begin() as connection:
+            component_id = connection.execute(
+                sa.insert(db.ItemTemplate)
+                .values(code="telegram-module", name="Шарнир")
+                .returning(db.ItemTemplate.item_template_id)
+            ).scalar_one()
+            connection.execute(
+                sa.insert(db.PuppetComponentProfile).values(
+                    item_template_id=component_id, component_kind="mobility", slot_cost=2
+                )
+            )
+        content = ("[Профиль]\nВозраст: 19\n[Кошелёк]\nБаланс: 27\nМарионетка «Сокол»:\n• Шарнир ×2").encode("utf-8")
+
+        async def download(_document, *, destination):
+            destination.write(content)
+
+        self.message.document = SimpleNamespace(file_name="dossier.txt", file_size=len(content))
+        self.message.bot = SimpleNamespace(download=download)
+        try:
+            await enter(None)
+        finally:
+            self.message.document = None
+        self.assertIn("19", self.message.answer.call_args.args[0])
+        self.assertIn("27", self.message.answer.call_args.args[0])
+        self.assertIn("Марионетка «Сокол»", self.message.answer.call_args.args[0])
+        self.assertIn("Слоты: 4", self.message.answer.call_args.args[0])
+
+        await forms.handle_form_callback(self.message, self.services, 102, "changes", ["11"])
+        await click("Импортировать целевое досье")
+        self.assertIn("27", self.message.answer.call_args.args[0])
+        await enter("Перенос проверенных данных")
+        await click("Получатели уведомлений")
+        await click("Назад")
+        await click("Отправить заявку")
+        (request,) = await self.services.requests.list_my_requests(telegram_id=102)
+        self.assertEqual((request.status, request.subject_character_id), ("pending", 11))
+        with self.manager.engine.connect() as connection:
+            self.assertEqual(connection.scalar(sa.select(db.CharacterWallet.balance_ryo)), 0)
+        await self.services.moderation.approve_request(telegram_id=103, request_id=request.request_id)
+        with self.manager.engine.connect() as connection:
+            self.assertEqual(connection.scalar(sa.select(db.Character.age)), 19)
+            self.assertEqual(connection.scalar(sa.select(db.WalletTransaction.balance_after_ryo)), 27)
+            self.assertEqual(connection.scalar(sa.select(db.DossierPuppet.name)), "Сокол")
+
+    async def test_staff_target_confirmation_and_resume_recheck_current_village(self):
+        await forms.handle_form_callback(self.message, self.services, 102, "targetresume", ["11"])
+        for text in ("Возраст: 19", "Перенос проверенных данных"):
+            state = await self.services.conversations.get(telegram_id=102)
+            self.message.text = text
+            self.assertTrue(await forms.handle_form_message(self.message, self.services, 102, state))
+        _, action, *parts = self.button("Отправить заявку").callback_data.split(":")
+        with self.manager.engine.begin() as connection:
+            connection.execute(sa.update(db.Character).where(db.Character.character_id == 11).values(village_id=8))
+        with self.assertRaises(AccessDeniedError):
+            await forms.handle_form_callback(self.message, self.services, 102, action, parts)
+        with self.assertRaises(AccessDeniedError):
+            await forms.handle_form_callback(self.message, self.services, 102, "targetresume", ["11"])
+        self.assertEqual(await self.services.requests.list_my_requests(telegram_id=102), [])
+
+    async def test_village_admin_can_start_target_after_resuming_a_batch_with_errors(self):
+        await forms.handle_form_callback(self.message, self.services, 102, "changes", ["11"])
+        state = await self.services.conversations.get(telegram_id=102)
+        self.message.text = "Команда с ошибкой"
+        self.assertTrue(await forms.handle_form_message(self.message, self.services, 102, state))
+        draft = await self.services.conversations.get(telegram_id=102)
+        self.assertTrue(draft.payload["batch_issues"])
+        await forms.handle_form_callback(self.message, self.services, 102, "changes", ["11"])
+        _, action, *parts = self.button("Импортировать целевое досье").callback_data.split(":")
+        await forms.handle_form_callback(self.message, self.services, 102, action, parts)
+        state = await self.services.conversations.get(telegram_id=102)
+        self.assertEqual(state.step, "target_input")
 
     async def test_target_file_uses_the_same_preview_and_one_reviewed_submission(self):
         await self.open()
@@ -67,6 +158,13 @@ class TargetDossierJourneyTests(unittest.IsolatedAsyncioTestCase):
         await self.services.moderation.approve_request(telegram_id=103, request_id=request.request_id)
         with self.manager.engine.connect() as connection:
             self.assertEqual(connection.execute(sa.select(db.InventoryItem.quantity)).scalar_one(), 10)
+
+    async def test_pasted_formatting_marks_preserve_target_preview(self):
+        await self.open()
+        await self.click("Импортировать целевое досье")
+        await self.enter("\ufeff\u200e[Профиль]\n\u200eВозраст: 19\n\u200f[Кошелёк]\n\ufeffБаланс: 27")
+        self.assertIn("19", self.message.answer.call_args.args[0])
+        self.assertIn("27", self.message.answer.call_args.args[0])
 
     async def test_docx_and_pdf_with_a_text_layer_preserve_the_target_fields(self):
         for format in ("docx", "pdf"):

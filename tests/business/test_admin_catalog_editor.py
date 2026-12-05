@@ -10,10 +10,11 @@ import sqlalchemy as sa
 from fastapi import HTTPException, Request, Response
 from pydantic import ValidationError
 
-from sw_bot.application.errors import ConflictError
+from sw_bot.application.errors import ApplicationValidationError, ConflictError
 from sw_bot.database import models as db
 from sw_bot.interfaces.http.admin_catalog import catalog_fields, catalog_preview, catalog_save
 from sw_bot.interfaces.http.admin_workspace import AdminWorkspace, WorkspaceCommand
+from sw_bot.modules.catalogs.admin_contract import normalize_definition
 from sw_bot.shared.errors.common import AccessDeniedError
 from tests.business.test_catalog_administration import CatalogAdministrationFixture
 
@@ -73,6 +74,57 @@ class MiniAppCatalogEditorTests(CatalogAdministrationFixture, unittest.IsolatedA
         self.assertEqual(4, saved["values"]["container_profile"]["compartment_count"])
         self.assertEqual("2", saved["values"]["puppet_component_profile"]["units_per_installation"])
         self.assertEqual(3, saved["values"]["puppet_component_profile"]["slot_cost"])
+
+    async def test_origin_catalog_fields_include_existing_types_and_roles(self):
+        schema = await catalog_fields(self.request(), Response(), 101, "clan")
+        spec = next(field for field in schema["fields"] if field["path"] == "fields.affiliation_kind")
+        self.assertEqual(
+            {
+                "clan": "Клан",
+                "family": "Семья",
+                "cult": "Культ",
+                "community": "Сообщество",
+                "none": "Без клана",
+                "role": "Особая роль",
+            },
+            {choice["value"]: choice["label"] for choice in spec["choices"]},
+        )
+
+    async def test_hidden_mechanics_are_optional_and_supported_only_for_origins_and_genomes(self):
+        for kind in ("clan", "element"):
+            schema = await catalog_fields(self.request(), Response(), 101, kind)
+            paths = [field["path"] for field in schema["fields"]]
+            self.assertEqual(paths.index("fields.bonuses") + 1, paths.index("fields.hidden_mechanics"))
+        with self.assertRaises(ApplicationValidationError):
+            normalize_definition(
+                "element",
+                {
+                    "fields": {
+                        "name": "Огонь",
+                        "kind": "basic_element",
+                        "hidden_mechanics": "Секрет",
+                    }
+                },
+            )
+        created = await self.service.save_entry(
+            telegram_id=101,
+            kind="element",
+            values={
+                "fields": {
+                    "name": "Испытательный геном",
+                    "kind": "kekkei_genkai",
+                    "hidden_mechanics": "Механика",
+                }
+            },
+        )
+        updated = await self.service.save_entry(
+            telegram_id=101,
+            kind="element",
+            entry_id=created["entry_id"],
+            expected_revision=created["revision"],
+            values={"fields": {"hidden_mechanics": "  "}},
+        )
+        self.assertIsNone(updated["values"]["fields"]["hidden_mechanics"])
 
     async def test_presets_are_available_only_for_items_and_combat(self):
         schemas = {

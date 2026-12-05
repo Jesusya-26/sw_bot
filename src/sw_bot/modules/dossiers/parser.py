@@ -15,7 +15,10 @@ from sw_bot.modules.inventory.rules import modification_properties
 from .contracts import DossierSnapshot, ImportIssue, validate_snapshot
 
 NUMBER = r"[+-]?\d+(?:[.,]\d+)?"
+PUPPET_HEADING = re.compile(r'марионет(?:ка|ся)\s+(?:«([^»]+)»|"([^"]+)")\s*:', re.I)
+ITEM_LENGTH_NOTE = rf"(?:\s*\({NUMBER}\s+(?i:метр(?:а|ов)?)\))?"
 RANK_TRANSLATION = str.maketrans("ЕВСА", "EBCA")
+PASTED_FORMATTING = str.maketrans("", "", "\ufeff\u200e\u200f")
 VILLAGES = {
     "коноха": "konoha",
     "конохагакуре": "konoha",
@@ -134,7 +137,7 @@ def parse_dossier(text: str) -> ParseResult:
     """Split source text by character, then parse each candidate and report unrecognized fragments."""
     if not isinstance(text, str) or len(text) > 2_000_000 or not text.strip():
         raise ValueError(copy_text("dossiers.parser.parse_dossier.text_01"))
-    text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\u00a0", " ")
+    text = text.translate(PASTED_FORMATTING).replace("\r\n", "\n").replace("\r", "\n").replace("\u00a0", " ")
     # Bullet and decorative headings often share a line after PDF extraction.
     text = re.sub(r"(?<!\n)(?=•)", "\n", text)
     starts = list(re.finditer(r"(?im)^\s*(?:имя|фио|имя персонажа)\s*:", text))
@@ -173,6 +176,7 @@ def _parse_candidate(text: str, candidate_index: int) -> tuple[DossierSnapshot, 
     previous = None
     location = None
     parent_key = None
+    puppet = None
 
     def issue(code: str, path: str, message: str, blocking: bool = False) -> None:
         """Attach one parser finding to the current character candidate."""
@@ -184,13 +188,25 @@ def _parse_candidate(text: str, candidate_index: int) -> tuple[DossierSnapshot, 
 
     for original_line in text.splitlines():
         line = original_line.strip()
-        if not line or re.fullmatch(r"[─━═_\-\s]+", line):
-            continue
         cleaned = _clean(line)
+        if not cleaned or re.fullmatch(r"[─━═_\-\s]+", line):
+            continue
+        puppet_heading = PUPPET_HEADING.fullmatch(cleaned)
+        if puppet_heading and not line.startswith(("•", "- ", "* ")):
+            name = (puppet_heading[1] or puppet_heading[2]).strip()
+            state, previous, parent_key, puppet = "inventory", None, None, None
+            if not name or len(name) > 256 or "\x00" in name:
+                unknown(line)
+                issue("invalid_puppet_name", "puppets", "Укажите название марионетки длиной до 256 знаков.", True)
+                continue
+            puppet = {"name": name, "module_keys": []}
+            payload.setdefault("puppets", []).append(puppet)
+            continue
         normalized = _normalized(cleaned).rstrip(": ")
         heading = HEADINGS.get(normalized)
         if heading:
             state, previous = heading, None
+            puppet = None
             continue
         if _profile_line(cleaned, payload):
             if re.match(r"^(?:пост|посты) о происхождении\s*:", cleaned, re.I):
@@ -222,11 +238,13 @@ def _parse_candidate(text: str, candidate_index: int) -> tuple[DossierSnapshot, 
                     "на складе": "storage",
                 }[location_match.group(1).casefold()]
                 parent_key, previous = None, None
+                puppet = None
                 continue
             container_match = re.match(
                 r"^(?:в\s+)?(.+?)\s*\((?:[^)]*/\s*([\d.,]+)|\d+\s+слот\w*)\)\s*:$", cleaned, re.I
             )
             if container_match and not line.startswith("•"):
+                puppet = None
                 target_tokens = _name_tokens(container_match.group(1))
                 matches = [item for item in payload["inventory"] if _name_tokens(item["name"]) == target_tokens]
                 if len(matches) > 1:
@@ -269,7 +287,13 @@ def _parse_candidate(text: str, candidate_index: int) -> tuple[DossierSnapshot, 
                         parent["description"] = "\n".join(filter(None, (parent["description"], line)))
                     previous = parent
                     continue
-                item = _parse_item(cleaned, len(payload["inventory"]), location, parent_key)
+                item = parse_inventory_item(
+                    cleaned, len(payload["inventory"]), location or ("carried" if puppet else None), parent_key
+                )
+                if puppet is not None:
+                    if item["quantity"] is None:
+                        item["quantity"] = "1"
+                    puppet["module_keys"].append(item["key"])
                 if sum(mod["modification_type"] == "seal" for mod in item["modifications"]) > 1:
                     issue(
                         "ambiguous_item_seals",
@@ -342,9 +366,13 @@ def _parse_candidate(text: str, candidate_index: int) -> tuple[DossierSnapshot, 
                     "Вес единицы нельзя сохранить без округления; уточните значение.",
                     True,
                 )
-    structured = explicit_mass or any(
-        any(field in item for field in ("mount_host", "sealing_profile", "sealed_technique"))
-        for item in payload["inventory"]
+    structured = (
+        explicit_mass
+        or bool(payload.get("puppets"))
+        or any(
+            any(field in item for field in ("mount_host", "sealing_profile", "sealed_technique"))
+            for item in payload["inventory"]
+        )
     )
     if structured:
         payload["schema_version"] = 2
@@ -401,7 +429,11 @@ def _paper_storage_name(name: str) -> bool:
 def _source_unit_weight(item: dict) -> tuple[str | None, bool | None]:
     """Divide an explicit group mass exactly; absence and unrepresentability differ."""
     source = item["description"].splitlines()[0]
-    match = re.search(rf"[×xх]\s*({NUMBER})\s*\(({NUMBER})\)\s*(?:\(\d+\s+слот\w*\))?\s*$", source, re.I)
+    match = re.search(
+        rf"[×xх]\s*({NUMBER})\s*\(({NUMBER})\){ITEM_LENGTH_NOTE}\s*(?:\(\d+\s+слот\w*\))?\s*$",
+        source,
+        re.I,
+    )
     if match is None:
         return None, None
     quantity, total = (Decimal(_number(match.group(index))) for index in (1, 2))
@@ -625,13 +657,13 @@ def _technique_costs(text: str, technique: dict) -> None:
                 technique["maintenance_cost_override"] = technique[field]
 
 
-def _parse_item(line: str, index: int, location: str | None, parent_key: str | None) -> dict:
+def parse_inventory_item(line: str, index: int, location: str | None, parent_key: str | None) -> dict:
     # A wear marker describes this instance, never a new shared catalog definition.
     """Read an inventory row with its source name, quantity, location and modifications."""
     item_line, worn = re.subn(r"\s*\(\s*надето\s*\)", "", line, flags=re.I)
     slot_pattern = r"\s*\(\d+\s+слот(?:а|ов)?\)\s*$"
     item_text, trailing_slots = re.subn(slot_pattern, "", item_line, flags=re.I)
-    match = re.search(rf"\s*[×xх]\s*({NUMBER})(?:\s*\(({NUMBER})\))?\s*$", item_text)
+    match = re.search(rf"\s*[×xх]\s*({NUMBER})(?:\s*\(({NUMBER})\))?{ITEM_LENGTH_NOTE}\s*$", item_text)
     name = item_text[: match.start()].strip() if match else item_text
     name, named_slots = re.subn(slot_pattern, "", name, flags=re.I)
     quantity = _number(match.group(1)) if match else "1" if trailing_slots or named_slots else None

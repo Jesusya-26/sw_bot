@@ -1,6 +1,7 @@
 /** Prepare, review, discard, and export draft changes to the player's dossier. */
 import {button, dateLabel, display, empty, field, node, routeLink} from "./player-ui.js";
 import {confirmAction} from "./app-confirmation.js";
+import {mountFilePicker} from "./app-file-picker.js";
 import {
   clearDossierProfile, discardDossierProfile, dossierProfileDraft, hasDossierProfileDraft, postUrls,
 } from "./player-forms.js";
@@ -18,6 +19,7 @@ const sectionLabels = {
   genomes: "Стадии способностей",
 };
 const rawDrafts = new Map();
+const targetDrafts = new Map();
 const attempts = new Map();
 
 /** Detect unsaved edits to raw dossier text or its accompanying reason for navigation guards. */
@@ -193,8 +195,9 @@ function dossierPostSource(context) {
 function proposalPanel(context, character, mode, read, finish) {
   const panel = node("section", "", "dossier-proposal");
   const controls = node("div", "", "player-form-actions");
-  const check = button("Проверить изменения", "player-primary");
-  const submit = button("Подтвердить и отправить", "player-primary");
+  const primary = context.admin ? "dossier-inline-primary" : "player-primary";
+  const check = button("Проверить изменения", primary);
+  const submit = button("Подтвердить и отправить", primary);
   submit.hidden = true;
   const status = node("p", "", "player-notice");
   status.setAttribute("role", "status");
@@ -203,9 +206,11 @@ function proposalPanel(context, character, mode, read, finish) {
   const results = node("div", "", "dossier-proposal-results");
   const notifications = reviewNotifications(context, character.id);
   notifications.element.hidden = true;
-  const source = dossierPostSource(context);
+  const source = context.admin ? null : dossierPostSource(context);
   controls.append(check, submit);
-  panel.append(status, error, results, source.element, notifications.element, controls);
+  panel.append(status, error, results);
+  if (source) panel.append(source.element);
+  panel.append(notifications.element, controls);
   let generation = 0;
   let reviewed = null;
   let busy = false;
@@ -215,7 +220,8 @@ function proposalPanel(context, character, mode, read, finish) {
     generation += 1;
     reviewed = null;
     results.replaceChildren();
-    source.element.hidden = notifications.element.hidden = submit.hidden = true;
+    if (source) source.element.hidden = true;
+    notifications.element.hidden = submit.hidden = true;
     status.textContent = error.textContent = "";
   }
 
@@ -240,7 +246,7 @@ function proposalPanel(context, character, mode, read, finish) {
     status.textContent = "Проверяем изменения…";
     try {
       const patch = read();
-      const attempt = character.id + ":" + mode + ":" + (patch.section || "");
+      const attempt = (context.admin ? "admin:" : "") + character.id + ":" + mode + ":" + (patch.section || "");
       const signature = JSON.stringify(patch);
       if (attempts.get(attempt)?.signature !== signature) {
         attempts.set(attempt, {signature, key: crypto.randomUUID()});
@@ -252,7 +258,7 @@ function proposalPanel(context, character, mode, read, finish) {
       if (!result.changes.length) return;
       reviewed = {body, proof: result.proof, attempt};
       results.append(reviewedChanges(result.changes));
-      source.show();
+      source?.show();
       notifications.element.hidden = submit.hidden = false;
     } catch (failure) {
       if (version === generation) {
@@ -276,11 +282,14 @@ function proposalPanel(context, character, mode, read, finish) {
     error.textContent = "";
     try {
       const result = await context.json("/dossier/" + mode + "/submit", {
-        method: "POST", body: JSON.stringify({...body, proof, notification_recipients: recipients, ...source.arguments()}),
+        method: "POST", body: JSON.stringify({...body, proof, notification_recipients: recipients, ...source?.arguments()}),
       });
       finish(body);
       attempts.delete(attempt);
-      if (context.active()) context.navigate("requests/" + result.request.id);
+      if (context.active()) {
+        if (context.admin) context.onCompleted(result.request);
+        else context.navigate("requests/" + result.request.id);
+      }
     } catch (failure) {
       if (failure.status === 409) reset();
       status.textContent = "";
@@ -331,15 +340,25 @@ export function mountDossierReview(context, character) {
   context.content.append(card);
 }
 
+function adminTextEditor(title) {
+  const panel = node("section", "", "dossier-inline dossier-work-card admin-dossier-text-editor");
+  const heading = node("h2", title);
+  heading.tabIndex = -1;
+  panel.append(heading);
+  return panel;
+}
+
 /** Keep editable raw dossier text scoped to the current character and selected section. */
-export function mountRawDossier(context, character) {
-  context.setTitle("Текстовое редактирование досье");
-  const card = node("section", "", "player-card dossier-work-card");
+export function mountRawDossier(context, character, initialSection = "all") {
+  const title = "Текстовое редактирование досье";
+  if (!context.admin) context.setTitle(title);
+  const card = context.admin ? adminTextEditor(title + " (RAW)") : node("section", "", "player-card dossier-work-card");
   const scope = node("select");
   scope.append(new Option("Всё досье", "all"));
   for (const [key, label] of Object.entries(sectionLabels)) {
     if (key !== "genomes") scope.append(new Option(label, key));
   }
+  scope.value = [...scope.options].some(({value}) => value === initialSection) ? initialSection : "all";
   const reload = button("Загрузить актуальный текст");
   const clear = button("Отменить правки");
   clear.disabled = true;
@@ -358,7 +377,7 @@ export function mountRawDossier(context, character) {
   notice.setAttribute("role", "status");
   let generation = 0;
   let draft;
-  const draftKey = (section) => character.id + ":" + section;
+  const draftKey = (section) => (context.admin ? "admin:" : "") + character.id + ":" + section;
   const review = proposalPanel(context, character, "raw", () => ({
     section: scope.value, revision: draft.revision, text: draft.text, reason: draft.reason.trim(),
   }), (body) => {
@@ -379,7 +398,10 @@ export function mountRawDossier(context, character) {
       if (!loaded) {
         const result = await context.json("/dossier/raw?section=" + encodeURIComponent(scope.value));
         if (!context.active() || id !== generation) return;
-        if (result.character_id !== character.id) throw new Error("Активный персонаж изменился. Открой его досье.");
+        if (result.character_id !== character.id) {
+          throw new Error(context.admin ? "Редактор открыт для другого персонажа."
+            : "Активный персонаж изменился. Открой его досье.");
+        }
         loaded = {base: result.text, text: result.text, reason: "", revision: result.revision};
         rawDrafts.set(key, loaded);
       }
@@ -438,4 +460,98 @@ export function mountRawDossier(context, character) {
   );
   context.content.append(card);
   load();
+}
+
+/** Import one desired dossier from pasted text or an uploaded text-layer document. */
+export function mountTargetDossier(context, character) {
+  const editor = adminTextEditor("Целевое досье");
+  const input = node("textarea", "", "dossier-target-text");
+  input.rows = 9;
+  input.maxLength = 250000;
+  input.spellcheck = false;
+  const reason = node("textarea");
+  reason.rows = 2;
+  reason.maxLength = 2000;
+  const upload = node("input");
+  upload.type = "file";
+  upload.accept = ".txt,.docx,.pdf";
+  const file = field("Файл досье", upload, "TXT, DOCX или PDF с текстовым слоем, до 10 МиБ.");
+  mountFilePicker(upload);
+  const download = button("Скачать шаблон TXT");
+  const toolbar = node("div", "", "player-form-actions");
+  toolbar.append(download);
+  const status = node("p", "", "player-notice");
+  status.setAttribute("role", "status");
+  const error = node("p", "", "player-form-error");
+  error.setAttribute("role", "alert");
+  const draft = targetDrafts.get(character.id);
+  input.value = draft?.text ?? "";
+  reason.value = draft?.reason ?? "";
+  const review = proposalPanel(context, character, "target", () => ({
+    text: input.value, reason: reason.value.trim(),
+  }), (body) => {
+    if (body.text === input.value && body.reason === reason.value.trim()) targetDrafts.delete(character.id);
+  });
+  function update() {
+    targetDrafts.set(character.id, {text: input.value, reason: reason.value});
+    review.reset();
+    review.ready(Boolean(input.value.trim()));
+  }
+  input.addEventListener("input", update);
+  reason.addEventListener("input", update);
+  review.ready(Boolean(input.value.trim()));
+
+  upload.addEventListener("change", async () => {
+    const selected = upload.files[0];
+    if (!selected) return;
+    error.textContent = "";
+    if (selected.size > 10 * 1024 * 1024) {
+      error.textContent = "Выбери файл размером до 10 МиБ.";
+      return;
+    }
+    upload.disabled = input.disabled = reason.disabled = true;
+    review.reset();
+    review.ready(false);
+    status.textContent = "Читаем файл…";
+    try {
+      const result = await context.json("/dossier/target/extract?filename=" + encodeURIComponent(selected.name), {
+        method: "POST", body: selected,
+      });
+      if (!context.active()) return;
+      if (result.text.length > input.maxLength) throw new Error("Сократи текст досье до 250 000 знаков.");
+      input.value = result.text;
+    } catch (failure) {
+      if (context.active() && !context.handleAuth(failure)) error.textContent = failure.message;
+    } finally {
+      if (context.active()) {
+        status.textContent = "";
+        upload.disabled = input.disabled = reason.disabled = false;
+        update();
+      }
+    }
+  });
+  download.addEventListener("click", async () => {
+    download.disabled = true;
+    error.textContent = "";
+    try {
+      const {character_id: id, text} = await context.json("/dossier/target");
+      if (!context.active()) return;
+      if (id !== character.id) throw new Error("Редактор открыт для другого персонажа.");
+      const url = URL.createObjectURL(new Blob([text], {type: "text/plain;charset=utf-8"}));
+      const link = node("a");
+      link.href = url;
+      link.download = "dossier-target-" + character.id + ".txt";
+      editor.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (failure) {
+      if (context.active() && !context.handleAuth(failure)) error.textContent = failure.message;
+    } finally {
+      download.disabled = false;
+    }
+  });
+  editor.append(toolbar, file, status, error, field("Текст целевого досье", input),
+    field("Комментарий к заявке", reason), review.panel);
+  context.content.append(editor);
 }

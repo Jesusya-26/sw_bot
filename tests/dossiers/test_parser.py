@@ -4,6 +4,17 @@ from sw_bot.modules.dossiers.parser import parse_dossier
 
 
 class DossierParserTests(unittest.TestCase):
+    def test_pasted_formatting_marks_do_not_hide_fields_or_section_headings(self):
+        snapshot = parse_dossier(
+            "\ufeff\u200eИМЯ: Тест\n\u200eДеревня: Коноха\n\u200fРанг: Генин\n"
+            "\ufeff\u200eИнвентарь\nС собой:\n\ufeff\ufeff• Кунай ×2 (6)"
+        ).candidates[0]
+        self.assertEqual(snapshot.profile["name"], "Тест")
+        self.assertEqual(snapshot.profile["village"], "konoha")
+        self.assertEqual(snapshot.profile["rank"], "genin")
+        self.assertEqual([(item["name"], item["quantity"]) for item in snapshot.inventory], [("Кунай", "2")])
+        self.assertEqual(snapshot.unrecognized_blocks, ())
+
     def test_explicitly_empty_team_does_not_require_manual_review(self):
         for value in ("—", "–", "-", "нет", "отсутствует"):
             with self.subTest(value=value):

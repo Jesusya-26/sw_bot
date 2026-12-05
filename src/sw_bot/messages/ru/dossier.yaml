@@ -46,6 +46,7 @@ display_values.text_38: Клан
 display_values.text_39: Семья
 display_values.text_40: Культ
 display_values.text_41: Сообщество
+display_values.affiliation_role: Особая роль
 display_values.text_42: Лидер
 display_values.text_43: Участник
 display_values.text_44: Капитан
@@ -309,6 +310,7 @@ presentation.render_request.text_02: 'Статус: {status}'
 presentation.render_request.text_03: 'Материал:'
 presentation.render_request.text_04: Вид поста
 presentation.render_request.text_05: Ссылка
+presentation.render_request.post_links: Ссылки на посты
 presentation.render_request.text_07: Название
 presentation.render_request.text_08: 'Исходников: {value}'
 presentation.render_request.text_09: 'Решение администратора:'
@@ -379,7 +381,7 @@ form_profiles.profile_fields.text_03: Изменений пока нет. Выб
 form_profiles.profile_fields.text_04: Правки профиля
 form_profiles.profile_fields.text_05: Правки статуса
 form_profiles._choice_post_type.text_01: Ссылка на пост
-form_profiles._choice_post_type.text_02: Отправьте ссылку на игровой пост, начинающуюся с http:// или https://.
+form_profiles._choice_post_type.text_02: Отправьте одну или несколько ссылок на игровые посты. Каждую ссылку можно начать с новой строки.
 form_profiles._choice_profile_field.text_01: Проверьте изменения перед отправкой.
 form_profiles._choice_profile_field.text_02: |2
 
@@ -403,21 +405,22 @@ form_profiles._choice_profile_confirm.text_01: Черновик изменени
 form_profiles._choice_profile_confirm.text_02: Можно продолжить подготовку заявки на изменения досье.
 form_profiles._choice_profile_confirm.text_03: Продолжить изменения
 form_profiles._message_post_url.text_01: |
-  Ссылка:
+  Ссылки на посты:
 form_profiles._message_post_url.text_02: |2-
 
 
-  Проверьте ссылку и отправьте пост на рассмотрение.
+  Проверьте ссылки и отправьте заявку на рассмотрение.
 form_profiles._message_post_url.text_03: Отправить пост
 form_profiles._message_post_url.text_04: Добавить изменения досье
 form_profiles._message_post_url.text_05: Отправка поста
 form_profiles.handle_character_callback.text_02: Одиночный
 form_profiles.handle_character_callback.text_03: Совместный
 form_profiles.handle_character_callback.text_04: Новый пост
-form_profiles.handle_character_callback.post_type_hint: Выберите сольный или совместный пост. На следующем шаге понадобится ссылка на публикацию.
+form_profiles.handle_character_callback.post_type_hint: Выберите тип постов. На следующем шаге можно отправить одну ссылку или несколько.
 changes.post.use_draft: Взять изменения из черновика
 changes.section.profile: Изменить профиль
 changes.section.status: Изменить статус
+changes.section.clan: Назначить клан
 changes.section.class: Изменить классы
 changes.section.element: Изменить стихии
 changes.section.inventory: Изменить снаряжение

@@ -90,6 +90,7 @@ _REVIEW_EXIT_ACTIONS = {
     "retrychange",
     "targetresume",
     "export",
+    "presentation",
     "register",
     "pass",
 }
@@ -439,6 +440,15 @@ async def _route_callback(query, services, message, telegram_id):
                 card(copy_text("common.main_menu"), copy_text("common.main_menu_hint")),
                 await _game_keyboard(services, actor, telegram_id),
             )
+            await query.answer()
+            return
+        if action == "presentation" and not parts:
+            current = await services.character_queries.get_current(telegram_id=telegram_id)
+            if current is None:
+                raise ValueError("no current character")
+            enabled = not await services.identity.get_presentation_mode(telegram_id=telegram_id)
+            await services.identity.set_presentation_mode(telegram_id=telegram_id, enabled=enabled)
+            await character_card(message, services, telegram_id, current.character_id)
             await query.answer()
             return
         # Validate numeric identifiers before delegating, including malformed legacy buttons.

@@ -382,30 +382,40 @@ async function renderCharacterSection(container, card, portrait, updateTools) {
     if (!container.isConnected) return;
     renderReadOnlySection(container, data, portrait);
     updateTools(data);
-    if (data.editable) mountAdminDossierEditor(container.firstElementChild, data, base, path);
+    if (data.editable) mountAdminDossierEditor(container.firstElementChild, data, base, path, String(card.character_id));
   } catch (failure) {
     if (container.isConnected) container.textContent = failure.message;
   }
 }
 
-function mountAdminDossierEditor(view, data, base, profilePath) {
+function mountAdminDossierEditor(view, data, base, profilePath, characterId) {
   const bar = element("div", "", "admin-dossier-editbar");
   const subject = element("strong", data.name);
   subject.hidden = true;
   const status = element("p", "", "admin-muted");
   status.setAttribute("role", "status");
   const edit = element("button", "Редактировать");
+  const raw = element("button", "Редактировать в RAW");
+  const target = element("button", "Импортировать целевое досье");
   const editor = element("div", "", "admin-dossier-editor");
   editor.id = "admin-dossier-section-editor";
   editor.hidden = true;
   edit.setAttribute("aria-controls", editor.id);
   edit.setAttribute("aria-expanded", "false");
+  raw.dataset.dossierEditor = "raw";
+  target.dataset.dossierEditor = "target";
   edit.type = "button";
+  for (const control of [raw, target]) {
+    control.type = "button";
+    control.setAttribute("aria-controls", editor.id);
+    control.setAttribute("aria-expanded", "false");
+  }
   const overview = data.section.key === "overview";
   const stages = overview && data.has_stages ? element("button", "Изменить стадию") : null;
   const readOnly = [...view.children];
   let version = 0;
   let mode = null;
+  let trigger = edit;
   const json = async (path, options) => readJson(await apiRequest(base + path, options));
   const reset = () => {
     version += 1;
@@ -415,12 +425,15 @@ function mountAdminDossierEditor(view, data, base, profilePath) {
     subject.hidden = true;
     edit.textContent = "Редактировать";
     edit.setAttribute("aria-expanded", "false");
+    raw.hidden = target.hidden = false;
+    for (const control of [raw, target]) control.setAttribute("aria-expanded", "false");
     if (stages) stages.disabled = false;
     for (const child of readOnly) child.hidden = false;
   };
   const open = async (section, button) => {
     const current = ++version;
     mode = section;
+    trigger = button;
     for (const child of readOnly) child.hidden = true;
     subject.hidden = false;
     editor.hidden = false;
@@ -429,6 +442,9 @@ function mountAdminDossierEditor(view, data, base, profilePath) {
     edit.textContent = "Закрыть редактор";
     edit.setAttribute("aria-expanded", "true");
     status.textContent = "";
+    const textEditor = section === "raw" || section === "target";
+    raw.hidden = target.hidden = textEditor;
+    if (textEditor) button.setAttribute("aria-expanded", "true");
     if (stages) stages.disabled = true;
     const active = () => editor.isConnected && version === current;
     const context = {
@@ -439,13 +455,21 @@ function mountAdminDossierEditor(view, data, base, profilePath) {
         if (!active()) return;
         reset();
         status.textContent = "Изменения отправлены на рассмотрение.";
-        edit.focus();
+        trigger.focus();
       },
     };
     try {
       if (section === "overview") {
         const {mountProfile} = await import("./player-forms.js");
         if (active()) await mountProfile(context, data.character);
+      } else if (textEditor) {
+        const {mountRawDossier, mountTargetDossier} = await import("./player-dossier-work.js");
+        if (active()) {
+          const character = {id: characterId};
+          if (section === "raw") mountRawDossier(context, character, data.section.key);
+          else mountTargetDossier(context, character);
+          editor.querySelector("h2")?.focus();
+        }
       } else {
         const {mountSectionEditor} = await import("./player-section-editor.js");
         if (active()) await mountSectionEditor(context, editor, section);
@@ -456,8 +480,15 @@ function mountAdminDossierEditor(view, data, base, profilePath) {
       if (active()) editor.textContent = failure.message;
     }
   };
-  edit.addEventListener("click", () => mode ? reset() : open(data.section.key, edit));
-  bar.append(subject, edit, status);
+  edit.addEventListener("click", () => {
+    if (mode) {
+      reset();
+      trigger.focus();
+    } else open(data.section.key, edit);
+  });
+  raw.addEventListener("click", () => open("raw", raw));
+  target.addEventListener("click", () => open("target", target));
+  bar.append(subject, edit, raw, target, status);
   if (stages) {
     stages.type = "button";
     stages.setAttribute("aria-controls", editor.id);

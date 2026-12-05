@@ -25,7 +25,7 @@ technique_proposal.character_denied: Выбранный владелец или 
 technique_proposal.publish_denied: Подтвердить ограничения доступа может только суперадминистратор.
 technique_proposal.duplicate: Техника с таким названием и ограничениями уже есть. Свяжи её с записью в справочнике.
 technique_proposal.edit: Редактировать новую технику
-technique_proposal.clan: Клановое ограничение
+technique_proposal.clan: Ограничение по клану или роли
 technique_proposal.unique: Владелец уникальной техники
 technique_proposal.element: Требуемая стихия
 technique_proposal.control: Тип контроля чакры

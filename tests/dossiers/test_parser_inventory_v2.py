@@ -7,6 +7,14 @@ from sw_bot.modules.dossiers.parser import parse_dossier
 
 
 class InventoryParserV2Tests(unittest.TestCase):
+    def test_inventory_length_note_preserves_quantity_and_weight(self):
+        snapshot = parse_dossier("ИМЯ: Тест\nИнвентарь\nС собой:\n• Леска ×2 (6) (10 метров)").candidates[0]
+        (item,) = snapshot.inventory
+        self.assertEqual(item["name"], "Леска")
+        self.assertEqual(item["quantity"], "2")
+        self.assertEqual(item["unit_weight"], "3")
+        self.assertEqual(item["description"], "Леска ×2 (6) (10 метров)")
+
     def test_prosthesis_slots_and_launcher_capacity_are_distinct(self):
         snapshot = parse_dossier(
             """ИМЯ: Тест

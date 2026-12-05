@@ -63,6 +63,33 @@ class PlayerPostsWorkflowTests(unittest.IsolatedAsyncioTestCase):
             {row["field"]: row["value"] for row in details["details"] if row["field"] in {"post_urls", "post_purpose"}},
         )
 
+    async def test_telegram_aliases_cannot_inflate_the_post_counter(self):
+        source = "https://t.me/c/12345/42"
+        alias = "https://telegram.me/c/12345/11/42?single#preview"
+        other = "https://t.me/example_channel/13"
+        stats = "/app/player/account/statistics"
+        initial = (await self.request(stats))["posts"]
+        await self.request(POSTS, self.batch(source, alias, key="within-batch"), expected=400)
+        submitted = await self.request(POSTS, self.batch(alias, other))
+        request_id = int(submitted["request"]["id"])
+        await self.request(POSTS, self.batch(source, key="while-pending"), expected=409)
+        pending = (await self.request(stats))["posts"]
+        self.assertEqual(initial["pending"] + 2, pending["pending"])
+        for _ in range(2):
+            await self.services.workflow.approve_request(telegram_id=803, request_id=request_id)
+        with self.manager.engine.begin() as conn:
+            conn.execute(
+                sa.update(db.CharacterPost)
+                .where(db.CharacterPost.normalized_url == source)
+                .values(
+                    normalized_url=alias,
+                )
+            )
+        await self.request(POSTS, self.batch(source, key="after-approval"), expected=409)
+        after = (await self.request(stats))["posts"]
+        self.assertEqual(initial["pending"], after["pending"])
+        self.assertEqual(initial["approved"] + 2, after["approved"])
+
     async def test_approved_post_is_a_source_for_form_and_raw_requests(self):
         posts = await self.request(POSTS, self.batch("https://example.test/purchase", "https://example.test/arsenal"))
         sources = DOSSIER + "/post-sources"

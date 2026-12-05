@@ -186,6 +186,11 @@ async function browse(client, origin, fixture) {
           }
           if (step.run) await evaluate(step.run);
           if (step.wait) await until(() => visible(step.wait), `Missing view ${step.wait}`);
+          if (artifacts && step.capture && capture?.test(`${name}-${step.capture}`)) {
+            await evaluate("document.fonts.ready.then(() => true)");
+            const screenshot = await call("Page.captureScreenshot", {format: "png"});
+            await writeFile(join(artifacts, `${sizes[0]}-${name}-${step.capture}.png`), Buffer.from(screenshot.data, "base64"));
+          }
         }
         await evaluate("Promise.race([document.fonts.ready, new Promise(ready => setTimeout(ready, 2000))])");
       } catch (error) {

@@ -1,5 +1,6 @@
 """Use the native dossier forms for characters in an administrator's current scope."""
 
+import asyncio
 import hmac
 from typing import Annotated, Literal
 
@@ -8,7 +9,10 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from sw_bot.application.errors import CharacterUnavailableError
 from sw_bot.application.policies import require_village_admin
+from sw_bot.integrations.documents.extract import DocumentExtractionError, extract_text
+from sw_bot.interfaces.documents.raw_dossier import MAX_RAW_CHARS
 from sw_bot.interfaces.http.player_access import PlayerIdentity
 from sw_bot.interfaces.http.player_requests import (
     NotificationRecipients,
@@ -23,19 +27,29 @@ from sw_bot.interfaces.http.player_requests import (
 )
 from sw_bot.interfaces.http.player_sections import (
     Catalog,
+    DossierTextPatch,
+    Proof,
+    RawDossierPatch,
+    RawScope,
+    ReviewedRawDossierPatch,
     ReviewedSectionPatch,
     SectionPatch,
     _invalid_fields,
     _signature,
+    _signed_preview,
+    _verified_proof,
+    raw_editor_payload,
     review_recipient_options,
 )
-from sw_bot.interfaces.http.web_http import PRIVATE, RecordId
+from sw_bot.interfaces.http.web_http import PRIVATE, RecordId, read_json_model, read_upload
+from sw_bot.interfaces.telegram.handlers.form_common import effect_change_rows
 from sw_bot.modules.workflow.section_edits import SectionFieldError
 from sw_bot.shared.errors.common import AccessDeniedError
 
 router = APIRouter(prefix="/characters/{character_id}", include_in_schema=False)
 Section = Literal["stats", "equipment", "combat", "social", "features", "genomes", "statistics"]
 CharacterStatus = Literal["active", "dead", "archived"]
+DossierTextMode = Literal["raw", "target"]
 
 
 class StatusChanges(BaseModel):
@@ -72,17 +86,138 @@ class StatusSubmission(PlayerCommand):
         }
 
 
+class ReviewedTargetPatch(DossierTextPatch):
+    """Accept a target only after its administrative preview was confirmed."""
+
+    proof: Proof
+    notification_recipients: NotificationRecipients = None
+
+
 def _services(request):
     """Resolve the application services for the current editing request."""
     return request.app.state.runtime.services
 
 
-async def _character_command(request, character_id, model):
+async def _character_command(request, character_id, model, *, text=False):
     """Parse a command and keep its submitted character consistent with the URL."""
-    command = await _body(request, model)
+    command = (
+        await read_json_model(request, model, maximum=1_600_000, invalid="Проверь текст досье.")
+        if text
+        else await _body(request, model)
+    )
     if int(command.character_id) != character_id:
         raise HTTPException(422, "Редактор открыт для другого персонажа.", headers=PRIVATE)
     return command
+
+
+async def _editable_dossier(services, telegram_id, character_id, *, sections=None):
+    """Recheck current administrative scope before reading or extracting text."""
+    dossier = await services.character_queries.get_dossier(
+        telegram_id=telegram_id, character_id=character_id, sections=sections, administrative=True
+    )
+    if dossier.status != "active":
+        raise CharacterUnavailableError(character_id)
+    return dossier
+
+
+@router.get("/dossier/raw")
+async def dossier_raw(
+    request: Request, response: Response, telegram_id: PlayerIdentity, character_id: RecordId, section: RawScope = "all"
+):
+    """Open the current printable dossier for administrative text editing."""
+    response.headers.update(PRIVATE)
+    dossier = await _editable_dossier(_services(request), telegram_id, character_id)
+    return raw_editor_payload(dossier, section)
+
+
+@router.get("/dossier/target")
+async def dossier_target(request: Request, response: Response, telegram_id: PlayerIdentity, character_id: RecordId):
+    """Return the selected character's current target-dossier template."""
+    response.headers.update(PRIVATE)
+    text = await _services(request).dossier_changes.get_target_text(
+        telegram_id=telegram_id, character_id=character_id, administrative=True
+    )
+    return {"character_id": str(character_id), "text": text}
+
+
+@router.post("/dossier/target/extract")
+async def target_extract(
+    request: Request,
+    response: Response,
+    telegram_id: PlayerIdentity,
+    character_id: RecordId,
+    filename: Annotated[str, Query(min_length=1, max_length=256)],
+):
+    """Extract editable text from a dossier file without writing a proposal."""
+    response.headers.update(PRIVATE)
+    await _editable_dossier(_services(request), telegram_id, character_id, sections=())
+    content = await read_upload(request)
+    try:
+        text = await asyncio.to_thread(extract_text, content, filename, strip_page_numbers=True)
+    except DocumentExtractionError as failure:
+        raise HTTPException(422, str(failure), headers=PRIVATE) from None
+    if len(text) > MAX_RAW_CHARS:
+        raise HTTPException(422, "Текст досье больше 250 000 знаков.", headers=PRIVATE)
+    return {"text": text}
+
+
+@router.post("/dossier/{mode}/preview")
+async def dossier_text_preview(
+    request: Request, response: Response, telegram_id: PlayerIdentity, character_id: RecordId, mode: DossierTextMode
+):
+    """Return the administrative diff against the authorized character."""
+    response.headers.update(PRIVATE)
+    patch = await _character_command(
+        request, character_id, RawDossierPatch if mode == "raw" else DossierTextPatch, text=True
+    )
+    services = _services(request)
+    comparison = await services.dossier_changes.preview_target(
+        telegram_id=telegram_id,
+        character_id=character_id,
+        text=patch.text,
+        player_export=patch.compare_export() if isinstance(patch, RawDossierPatch) else None,
+        administrative=True,
+    )
+    changes = comparison["changes"]
+    if mode == "raw":
+        rows = comparison["display_changes"] if changes else []
+    else:
+        rows = [
+            {"label": label, "before": before, "after": after}
+            for _, label, before, after in await effect_change_rows(services, telegram_id, changes)
+        ]
+    return _signed_preview(rows, comparison["proof"], scope=f"admin-{mode}:")
+
+
+@router.post("/dossier/{mode}/submit")
+async def dossier_text_submit(
+    request: Request, response: Response, telegram_id: PlayerIdentity, character_id: RecordId, mode: DossierTextMode
+):
+    """Recheck the administrative preview and submit one moderated request."""
+    response.headers.update(PRIVATE)
+    patch = await _character_command(
+        request, character_id, ReviewedRawDossierPatch if mode == "raw" else ReviewedTargetPatch, text=True
+    )
+    raw = {}
+    if isinstance(patch, ReviewedRawDossierPatch):
+        raw = {
+            "player_export": patch.compare_export(),
+            "basis_post_id": int(patch.basis_post_id) if patch.basis_post_id is not None else None,
+            "post_urls": patch.post_urls,
+            "post_type": patch.post_type,
+        }
+    item = await _services(request).dossier_changes.submit_target(
+        telegram_id=telegram_id,
+        character_id=character_id,
+        text=patch.text,
+        proof=_verified_proof(patch.proof, scope=f"admin-{mode}:"),
+        reason=patch.reason or ("Правки в текстовом редакторе досье" if mode == "raw" else "Импорт целевого досье"),
+        submission_key=patch.submission_key,
+        recipient_user_ids=recipient_ids(patch.notification_recipients),
+        administrative=True,
+        **raw,
+    )
+    return {"request": _summary(item)}
 
 
 @router.get("/notification-recipients")

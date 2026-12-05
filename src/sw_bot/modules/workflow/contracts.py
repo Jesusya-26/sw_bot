@@ -1,5 +1,6 @@
 """Immutable application views and submission input normalization."""
 
+import re
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
@@ -102,13 +103,27 @@ def normalize_post_url(url: str) -> str:
     if not isinstance(url, str) or len(url) > 1024:
         raise ApplicationValidationError(copy_text("workflow.contracts.normalize_post_url.text_01"))
     try:
-        parsed = urlsplit(url.strip())
+        url = url.strip()
+        if any(character.isspace() or ord(character) < 32 or character in "<>" for character in url):
+            raise ValueError("invalid URL characters")
+        parsed = urlsplit(url)
         if parsed.scheme.lower() not in {"http", "https"} or not parsed.hostname or parsed.username or parsed.password:
             raise ValueError("invalid URL")
+        if re.search(r"https?://", parsed.path, re.I):
+            raise ValueError("joined URLs")
         if any(ord(character) < 33 for character in parsed.netloc):
             raise ValueError("invalid host")
         port = parsed.port
         host = parsed.hostname.lower()
+        if host in {"t.me", "telegram.me", "www.t.me", "www.telegram.me"} and port in {None, 80, 443}:
+            path = parsed.path.strip("/")
+            private = re.fullmatch(r"c/(\d+)/(?:\d+/)?(\d+)", path)
+            public = re.fullmatch(r"(?:s/)?([a-zA-Z][a-zA-Z0-9_]{2,})/(?:\d+/)?(\d+)", path)
+            if private:
+                return f"https://t.me/c/{int(private[1])}/{int(private[2])}"
+            if public:
+                return f"https://t.me/{public[1].lower()}/{int(public[2])}"
+            raise ValueError("not a Telegram post link")
         if ":" in host:
             host = f"[{host}]"
         if port is not None and not (
@@ -120,6 +135,14 @@ def normalize_post_url(url: str) -> str:
         raise ApplicationValidationError(copy_text("workflow.contracts.normalize_post_url.text_02")) from exc
 
 
+def stored_post_identity(url):
+    """Canonicalize legacy links while retaining historical invalid rows."""
+    try:
+        return normalize_post_url(url)
+    except ApplicationValidationError:
+        return url
+
+
 def normalize_post_batch(urls, post_type):
     """Validate the batch before any submission or moderation state is written."""
     if not 1 <= len(urls) <= MAX_POST_BATCH:
@@ -129,8 +152,6 @@ def normalize_post_batch(urls, post_type):
     normalized = []
     for line, url in enumerate(urls, 1):
         try:
-            if not isinstance(url, str) or any(character.isspace() or ord(character) < 32 for character in url.strip()):
-                raise ApplicationValidationError("Внутри ссылки есть пробел.")
             normalized.append(normalize_post_url(url))
         except ApplicationValidationError as exc:
             raise ApplicationValidationError(
@@ -139,3 +160,8 @@ def normalize_post_batch(urls, post_type):
     if len(set(normalized)) != len(normalized):
         raise ApplicationValidationError("В списке есть одинаковые ссылки. Оставь каждую ссылку один раз.")
     return normalized
+
+
+def parse_post_links(text: str, post_type: str) -> list[str]:
+    """Split pasted links at whitespace or Telegram-style angle delimiters."""
+    return normalize_post_batch([part for part in re.split(r"[\s<>]+", text) if part], post_type)

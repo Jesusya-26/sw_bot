@@ -7,7 +7,9 @@ from sw_bot.interfaces.telegram.dossier_pages import category_navigation, dossie
 from sw_bot.interfaces.telegram.dossier_view import DOSSIER_CATEGORIES, render_dossier_category
 from sw_bot.interfaces.telegram.presentation import VALUE_LABELS
 from sw_bot.interfaces.telegram.style import card
+from sw_bot.interfaces.telegram.text import in_workspace
 from sw_bot.messages import text as copy_text
+from sw_bot.modules.characters.presentation import presentation_for_current
 from sw_bot.modules.dossiers.contracts import DossierSnapshot
 
 from .navigation import DOSSIER_SECTION_SELECTION, character_card
@@ -229,6 +231,7 @@ async def handle_character_dossier_callback(message, services, telegram_id, acti
     dossier = await services.character_queries.get_dossier(
         telegram_id=telegram_id, character_id=character_id, sections=DOSSIER_SECTION_SELECTION[category]
     )
+    presenting = not in_workspace() and await presentation_for_current(services, telegram_id, character_id)
     text, rows = dossier_page(
         render_dossier_category(
             category, dossier.sections, appearance=await dossier_appearance(services, telegram_id, character_id)
@@ -236,6 +239,7 @@ async def handle_character_dossier_callback(message, services, telegram_id, acti
         context=normalize_name(dossier.name),
         page=page,
         callback=f"sw:sec:{character_id}:{category}",
+        spoiler=presenting,
     )
     rows.extend(dossier_edit_actions(character_id, category))
     if category == "equipment":

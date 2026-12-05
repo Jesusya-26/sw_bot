@@ -29,6 +29,10 @@ async def _candidates(services, telegram_id, origin):
         return []  # Legacy confirmation state opened before questionnaire routing changed.
     elif origin["step"] == "mission_choice":
         context = {"mission_id": data["mission_id"]}
+    elif data.get("mode") == "target" and data.get("administrative"):
+        return await services.dossier_changes.notification_recipients(
+            telegram_id=telegram_id, character_id=data["character_id"], administrative=True
+        )
     else:
         context = {"character_id": data["character_id"]}
     return await services.workflow.list_notification_recipients(telegram_id=telegram_id, **context)
@@ -96,6 +100,8 @@ async def _return_to_confirmation(message, services, telegram_id, state, *, save
     """Return from notification recipient selection to the owning confirmation screen."""
     origin = state.payload["origin"]
     data = deepcopy(origin["payload"])
+    if not save and data.get("mode") == "target" and data.get("administrative"):
+        await _candidates(services, telegram_id, origin)
     if save:
         selected = state.payload.get("selected")
         candidates = await _candidates(services, telegram_id, origin)
