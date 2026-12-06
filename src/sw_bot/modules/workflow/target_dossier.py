@@ -13,6 +13,7 @@ from sw_bot.application.errors import CharacterUnavailableError
 from sw_bot.application.policies import require_owner
 from sw_bot.database import models as db
 from sw_bot.modules.catalogs.import_contract import name_key
+from sw_bot.modules.catalogs.name_search import rank_names
 from sw_bot.modules.catalogs.technique_access import TECHNIQUES, character_visibility
 from sw_bot.modules.characters.dossier_projection import DossierProjection
 from sw_bot.modules.characters.queries import character_profile_query
@@ -515,7 +516,14 @@ async def _list_effects(connection, character, section, lines, rows, complete):
                     if name_key(r["name"]) == key and ("rank" not in values or values["rank"] == r["rank"])
                 ]
                 if len(matches) != 1:
-                    reject(f"Для «{name[:70]}» нет единственного точного совпадения в доступном справочнике.")
+                    message = f"Для «{name[:70]}» нет единственного точного совпадения в доступном справочнике."
+                    if section in {"inventory", "combat", "social"}:
+                        choices = rank_names((row for row in catalog if rank is None or row.get("rank") == rank), name)[
+                            :3
+                        ]
+                        if choices:
+                            message += " Возможные варианты: " + ", ".join(row["name"] for row in choices) + "."
+                    reject(message)
                 selected = matches[0]
         if effect := _edit_list_row(section, ref, values, current, selected):
             effects.append(effect)

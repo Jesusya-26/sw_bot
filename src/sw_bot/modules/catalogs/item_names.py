@@ -6,6 +6,7 @@ import sqlalchemy as sa
 
 from sw_bot.database.models import ItemTemplate
 from sw_bot.modules.catalogs.import_contract import name_key
+from sw_bot.modules.catalogs.name_search import rank_names
 
 SQL_CASE_UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯІЇЄҐ"
 SQL_CASE_LOWER = SQL_CASE_UPPER.lower().replace("ё", "е")
@@ -24,12 +25,15 @@ def postgres_name(column):
     return sa.func.btrim(sa.func.regexp_replace(folded, r"\s+", " ", "g"))
 
 
-async def named_candidates(connection, statement, identifier, reference, *, limit):
+async def named_candidates(connection, statement, identifier, reference, *, limit, ranked=False):
     """Find the same words in any order, preferring full matches to longer variants."""
     wanted = name_tokens(reference)
     if not wanted:
         return []
     column = statement.selected_columns.name
+    if ranked:
+        rows = (await connection.execute(statement.order_by(column, identifier).limit(10_000))).mappings()
+        return [dict(row) for row in rank_names(rows, reference)[:limit]]
     if connection.dialect.name == "postgresql":
         normalized = postgres_name(column)
         words = sa.func.regexp_replace(normalized, r"[[:punct:]«»„“”–—]", " ", "g")
@@ -76,4 +80,5 @@ async def item_name_candidates(connection, reference, *conditions, limit=50):
         ItemTemplate.item_template_id,
         reference,
         limit=limit,
+        ranked=True,
     )

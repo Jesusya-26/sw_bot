@@ -7,6 +7,7 @@ from sw_bot.modules.catalogs.admin_contract import catalog_model, field_specs
 from sw_bot.modules.catalogs.deletion import catalog_entry_available
 from sw_bot.modules.catalogs.import_contract import name_key
 from sw_bot.modules.catalogs.item_names import postgres_name
+from sw_bot.modules.catalogs.name_search import rank_names
 from sw_bot.modules.catalogs.technique_order import rank_order_clause
 
 FILTER_FIELDS = {
@@ -62,8 +63,11 @@ def _filtered(statement, model, kind, filters, activity):
     return statement
 
 
-async def matching_rows(connection, statement, query, offset, limit):
+async def matching_rows(connection, statement, query, offset, limit, *, ranked=False):
     """Page in SQL; keep the SQLite fallback bounded and Unicode-correct."""
+    if query and ranked:
+        rows = (await connection.execute(statement.limit(10_000))).mappings()
+        return rank_names(rows, query)[offset : offset + limit]
     if not query or connection.dialect.name == "postgresql":
         if query:
             statement = statement.where(postgres_name(statement.selected_columns.name).contains(query, autoescape=True))
@@ -100,7 +104,9 @@ async def list_entries(connection, kind, *, query, offset, limit, sort, filters,
     )
     statement = _filtered(statement, model, kind, filters, activity).order_by(*_ordering(model, key, kind, sort))
     size = min(20, max(1, limit))
-    rows = await matching_rows(connection, statement, name_key(query), max(0, offset), size + 1)
+    rows = await matching_rows(
+        connection, statement, name_key(query), max(0, offset), size + 1, ranked=kind in {"item", "combat", "social"}
+    )
     return {
         "entries": [
             {"entry_id": row["entry_id"], "name": row["name"], "attributes": {field: row[field] for field in metadata}}

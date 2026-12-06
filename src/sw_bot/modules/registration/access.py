@@ -146,12 +146,9 @@ def bind_registration_links(snapshot, registration: RegistrationState):
     profile = result["profile"]
     supplied = normalize_questionnaire_url(profile.get("questionnaire_url"))
     posts = normalize_origin_post_urls(profile.get("origin_post_urls"))
-    if (
-        supplied is not None
-        and supplied != registration.questionnaire_url
-        or posts
-        and posts != registration.origin_post_urls
-    ):
+    approved_url = normalize_questionnaire_url(registration.questionnaire_url)
+    approved_posts = normalize_origin_post_urls(registration.origin_post_urls)
+    if (supplied is not None and supplied != approved_url) or (posts and posts != approved_posts):
         raise ApplicationValidationError(copy_text("registration.access.bind_registration_links.text_01"))
     profile["questionnaire_url"] = registration.questionnaire_url
     profile["origin_post_urls"] = list(registration.origin_post_urls)

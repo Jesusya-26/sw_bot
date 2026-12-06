@@ -33,10 +33,12 @@ from sw_bot.modules.catalogs.equipment_stats import (
     validate_equipped_stat_references,
 )
 from sw_bot.modules.catalogs.grouping import canonical_reference_metadata
+from sw_bot.modules.catalogs.item_access import visibility as item_visibility
 from sw_bot.modules.catalogs.item_access import visible_entries as visible_items
-from sw_bot.modules.catalogs.item_names import item_name_candidates
+from sw_bot.modules.catalogs.item_names import item_name_candidates, named_candidates
 from sw_bot.modules.catalogs.item_proposals import normalize_proposal
 from sw_bot.modules.catalogs.lookup import CATALOGS, lookup
+from sw_bot.modules.catalogs.name_search import rank_names
 from sw_bot.modules.catalogs.player_browser import catalog_entry, list_catalog
 from sw_bot.modules.catalogs.references import import_references
 from sw_bot.modules.catalogs.review_retention import retain_resolutions
@@ -392,9 +394,22 @@ async def _reference_matches(connection, actor, kind, reference, subject_user_id
     if kind == "author":
         return await _visible_authors(connection, actor, matches)
     if kind in TECHNIQUE_KINDS:
-        return await _visible_techniques(connection, actor, matches, kind=kind)
+        matches = await _visible_techniques(connection, actor, matches, kind=kind)
+        if matches or not isinstance(reference, str):
+            return matches
+        model, key = CATALOGS[kind]
+        scope = await technique_visibility(connection, actor, kind=kind)
+        return await named_candidates(
+            connection, sa.select(model).where(scope), getattr(model, key), reference, limit=12, ranked=True
+        )
     if kind == "item" and isinstance(reference, str):
-        alternatives = await item_name_candidates(connection, reference, limit=12)
+        alternatives = await item_name_candidates(
+            connection,
+            reference,
+            item_visibility(actor, subject_user_id=subject_user_id),
+            catalog_entry_available(kind, ItemTemplate.item_template_id),
+            limit=12,
+        )
         choices = {row["item_template_id"]: row for row in (*matches, *alternatives)}
         return await _allowed_items(connection, actor, list(choices.values()), subject_user_id)
     return matches
@@ -617,11 +632,12 @@ class CatalogService:
                 rows = await _visible_techniques(operation.connection, operation.actor, rows, kind=kind)
             if kind == "item":
                 rows = await visible_items(operation.connection, operation.actor, rows)
-            return [
-                public_definition(row)
-                for row in rows
-                if row.get("is_active", True) and query.casefold() in row["name"].casefold()
-            ][offset:page_end]
+            rows = [row for row in rows if row.get("is_active", True)]
+            if query.strip() and (kind in TECHNIQUE_KINDS or kind == "item"):
+                rows = rank_names(rows, query)
+            else:
+                rows = [row for row in rows if query.casefold() in row["name"].casefold()]
+            return [public_definition(row) for row in rows[offset:page_end]]
 
     async def resolve_reference(self, *, telegram_id: int, kind: str, reference: str | None) -> list[WorkflowRow]:
         """Look up visible reference matches without mutating the shared catalog."""

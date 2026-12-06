@@ -161,6 +161,7 @@ async def search_section_catalog(connection, actor, character, kind, query, *, a
             key,
             query,
             limit=24,
+            ranked=True,
         )
     literal = [row for row in rows if name_key(row["name"]) == name_key(query)]
     exact = literal or [row for row in rows if name_tokens(row["name"]) == wanted]

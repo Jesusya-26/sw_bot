@@ -74,7 +74,14 @@ async def list_catalog(connection, user_id, kind, query, offset, category, sort)
             return {"entries": [], "previous_offset": None, "next_offset": None, "categories": choices}
         statement = statement.where(column == category)
     order = model.name.desc() if sort == "desc" else model.name
-    rows = await matching_rows(connection, statement.order_by(order, key), name_key(query), offset, PAGE_SIZE + 1)
+    rows = await matching_rows(
+        connection,
+        statement.order_by(order, key),
+        name_key(query),
+        offset,
+        PAGE_SIZE + 1,
+        ranked=kind in {"item", "combat", "social"},
+    )
     return {
         "entries": [_summary(kind, row) for row in rows[:PAGE_SIZE]],
         "previous_offset": max(0, offset - PAGE_SIZE) if offset else None,

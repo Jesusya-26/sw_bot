@@ -4,8 +4,8 @@ import sqlalchemy as sa
 
 from sw_bot.application.errors import ApplicationValidationError
 from sw_bot.application.operations import OperationFactory
-from sw_bot.database.models import CombatTechnique, Element, TelegramUser
-from sw_bot.modules.catalogs.service import CatalogService, resolve
+from sw_bot.database.models import CombatTechnique, Element, ItemTemplate, TelegramUser
+from sw_bot.modules.catalogs.service import CatalogService, _reference_matches, resolve
 from tests.business.storage import SqlManager
 
 
@@ -13,6 +13,21 @@ class CatalogTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.manager = SqlManager()
         self.addCleanup(self.manager.engine.dispose)
+
+    async def test_typo_is_suggested_in_search_and_import_without_automatic_binding(self):
+        operations = OperationFactory(self.manager)
+        with self.manager.engine.begin() as conn:
+            conn.execute(sa.insert(TelegramUser).values(telegram_id=101))
+            conn.execute(sa.insert(ItemTemplate).values(code="throwing-kunai", name="Метательный кунай"))
+        service = CatalogService(operations, None)
+        query = "метатльный кунай"
+        matches = await service.search_entries(telegram_id=101, kind="item", query=query)
+        self.assertEqual(["Метательный кунай"], [row["name"] for row in matches])
+        async with operations.by_telegram_id(101) as op:
+            suggestions = await _reference_matches(op.connection, op.actor, "item", query, None)
+            self.assertEqual(["Метательный кунай"], [row["name"] for row in suggestions])
+            with self.assertRaises(ApplicationValidationError):
+                await resolve(op.connection, "item", query, "inventory.0.name", {}, actor=op.actor)
 
     async def test_single_technique_name_uses_authoritative_catalog_facts(self):
         async with self.manager.transaction() as conn:

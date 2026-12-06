@@ -9,9 +9,34 @@ from sqlalchemy.sql.functions import count as sql_count
 from sw_bot.application.errors import ApplicationValidationError, ConflictError
 from sw_bot.bootstrap.services import create_services
 from sw_bot.database import models as db
+from sw_bot.modules.registration.access import RegistrationState, bind_registration_links
 from sw_bot.shared.errors.common import AccessDeniedError
 from tests.business.documents import MemoryDocumentStore
 from tests.business.storage import SqlManager
+
+
+class RegistrationLinkBindingTests(unittest.TestCase):
+    def test_legacy_topic_links_match_canonical_dossier_links(self):
+        registration = RegistrationState(
+            "approved",
+            questionnaire_url="https://t.me/c/1234567890/2/2440",
+            origin_post_urls=["https://t.me/c/1234567890/14/2445"],
+        )
+        snapshot = {
+            "profile": {
+                "questionnaire_url": "https://t.me/c/1234567890/2440",
+                "origin_post_urls": ["https://t.me/c/1234567890/2445"],
+            }
+        }
+
+        profile = bind_registration_links(snapshot, registration)["profile"]
+
+        self.assertEqual(registration.questionnaire_url, profile["questionnaire_url"])
+        self.assertEqual(registration.origin_post_urls, profile["origin_post_urls"])
+
+        snapshot["profile"]["origin_post_urls"] = ["https://t.me/c/1234567890/2446"]
+        with self.assertRaises(ApplicationValidationError):
+            bind_registration_links(snapshot, registration)
 
 
 class RegistrationTests(unittest.IsolatedAsyncioTestCase):
