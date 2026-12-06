@@ -19,6 +19,8 @@ PUPPET_HEADING = re.compile(r'марионет(?:ка|ся)\s+(?:«([^»]+)»|"(
 ITEM_LENGTH_NOTE = rf"(?:\s*\({NUMBER}\s+(?i:метр(?:а|ов)?)\))?"
 RANK_TRANSLATION = str.maketrans("ЕВСА", "EBCA")
 PASTED_FORMATTING = str.maketrans("", "", "\ufeff\u200e\u200f")
+TELEGRAM_PREFIX = re.compile(r"(?m)^\[\d{1,2}\.\d{1,2}\.\d{2,4}\s+\d{1,2}:\d{2}(?::\d{2})?\][ \t]+[^:\n]{1,120}:[ \t]*")
+TECHNIQUE_RANK = re.compile(r"\[([EDCBASЕВСА](?:\s*[-–—/]\s*[EDCBASЕВСА])?)\]", re.I)
 VILLAGES = {
     "коноха": "konoha",
     "конохагакуре": "konoha",
@@ -138,6 +140,7 @@ def parse_dossier(text: str) -> ParseResult:
     if not isinstance(text, str) or len(text) > 2_000_000 or not text.strip():
         raise ValueError(copy_text("dossiers.parser.parse_dossier.text_01"))
     text = text.translate(PASTED_FORMATTING).replace("\r\n", "\n").replace("\r", "\n").replace("\u00a0", " ")
+    text = TELEGRAM_PREFIX.sub("", text)
     # Bullet and decorative headings often share a line after PDF extraction.
     text = re.sub(r"(?<!\n)(?=•)", "\n", text)
     starts = list(re.finditer(r"(?im)^\s*(?:имя|фио|имя персонажа)\s*:", text))
@@ -202,7 +205,10 @@ def _parse_candidate(text: str, candidate_index: int) -> tuple[DossierSnapshot, 
             puppet = {"name": name, "module_keys": []}
             payload.setdefault("puppets", []).append(puppet)
             continue
-        normalized = _normalized(cleaned).rstrip(": ")
+        normalized = re.sub(r"^#{1,6}\s+", "", _normalized(cleaned)).strip("*_: ")
+        stats_heading = re.fullmatch(r"(таланты|навыки|контроль чакры)\s*\(.+\)", normalized)
+        if stats_heading:
+            normalized = stats_heading[1]
         heading = HEADINGS.get(normalized)
         if heading:
             state, previous = heading, None
@@ -598,9 +604,20 @@ def _split_description(line: str) -> tuple[str, str | None]:
 def _parse_technique(line: str, state: str) -> dict:
     """Extract a technique reference and preserve authored metadata and progress."""
     heading, description = _split_description(line)
-    rank_match = re.search(r"\[([EDCBASЕВСА])\]", heading, re.I)
-    rank = rank_match.group(1).upper().translate(RANK_TRANSLATION) if rank_match else None
-    name = re.sub(r"\s*\[[EDCBASЕВСА]\]", "", heading, flags=re.I).strip()
+    if description is None:
+        parts = re.split(r"(?<=\])\s*[—–-]\s*|\.\s*[-—–]\s*", line, maxsplit=1)
+        if len(parts) == 2:
+            heading, description = (part.strip() for part in parts)
+    rank_match = TECHNIQUE_RANK.search(heading)
+    rank = None
+    if rank_match:
+        if len(rank_match[1]) == 1:
+            rank = rank_match[1].upper().translate(RANK_TRANSLATION)
+        else:
+            description = "\n".join(filter(None, (f"Ранг в исходнике: {rank_match[1]}.", description)))
+    name = TECHNIQUE_RANK.sub("", heading).strip()
+    if description:
+        name = name.removesuffix(".").rstrip()
     technique = {
         "kind": "social" if "social" in state else "combat",
         "name": name,

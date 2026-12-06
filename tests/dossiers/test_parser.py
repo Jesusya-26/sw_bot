@@ -4,6 +4,30 @@ from sw_bot.modules.dossiers.parser import parse_dossier
 
 
 class DossierParserTests(unittest.TestCase):
+    def test_pasted_telegram_prefix_and_compact_technique_descriptions(self):
+        snapshot = parse_dossier(
+            "[31.10.2026 12:49] Автор: Имя: Тест\n"
+            "## **Боевые техники**\n"
+            "[31.10.2026 12:50] Автор: • Сердце гроз [С]—Описание\n"
+            "• Замещение.- Другое описание\n"
+            "• Закалка [В-А]—Несколько рангов"
+        ).candidates[0]
+        self.assertEqual("Тест", snapshot.profile["name"])
+        self.assertEqual(["Сердце гроз", "Замещение", "Закалка"], [entry["name"] for entry in snapshot.techniques])
+        self.assertEqual(["C", None, None], [entry["rank"] for entry in snapshot.techniques])
+        self.assertIn("В-А", snapshot.techniques[2]["description"])
+        self.assertEqual((), snapshot.unrecognized_blocks)
+
+    def test_stat_headings_with_allocation_notes_end_social_techniques(self):
+        snapshot = parse_dossier(
+            "Имя: Тест\nСоциальные техники:\n• Провокация\n"
+            "ТАЛАНТЫ (всего 40 очков на распределение)\n• Чакра: 7\n"
+            "НАВЫКИ (доступно 2 очка на распределение):\n• Тайдзюцу: 1(+1)\n"
+            "Контроль чакры:\n• Ян: 1"
+        ).candidates[0]
+        self.assertEqual(["Провокация"], [entry["name"] for entry in snapshot.techniques])
+        self.assertEqual(3, len(snapshot.stats))
+
     def test_pasted_formatting_marks_do_not_hide_fields_or_section_headings(self):
         snapshot = parse_dossier(
             "\ufeff\u200eИМЯ: Тест\n\u200eДеревня: Коноха\n\u200fРанг: Генин\n"
