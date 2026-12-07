@@ -1,58 +1,158 @@
-# Deploying Shinobi Way
+# Развёртывание ШBot на сервере
 
-Use Docker Engine with Compose on Linux. OpenSearch requires `vm.max_map_count` of at least `262144` on the host. [OpenSearch prerequisites](https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/)
+Серверный Compose запускает приложение вместе с PostgreSQL, MinIO и инфраструктурой мониторинга. Для локальной проверки используйте [отдельный Compose](../docs/first-launch.md). Ниже — установка на Linux с Docker Engine и Compose v2.
 
-Run the deployment commands from `deploy/`. Copy [`.env.example`](.env.example) to `.env` and fill in the passwords and Telegram token before validating and starting the stack.
+## Подготовка
 
-```shell
-make validate
-make up
+На хосте должно быть достаточно памяти и диска для PostgreSQL, файлов и мониторинга. OpenSearch требует `vm.max_map_count` не меньше 262144:
+
+```sh
+sysctl vm.max_map_count
+sudo sysctl -w vm.max_map_count=262144
 ```
 
-The API, bot and migration job use the same application image. The API and bot wait for migrations, MinIO provisioning and log directory setup. To run migrations manually after building the image, use `docker compose run --rm migrator`. Check the startup state with `docker compose ps -a` and the migration output with `docker compose logs --tail=100 migrator`.
+Для сохранения настройки после перезагрузки добавьте `vm.max_map_count=262144` в отдельный файл `/etc/sysctl.d/` и выполните `sudo sysctl --system`. Размеры ВМ и дисков подбирайте по фактической нагрузке: полный стек мониторинга заметно тяжелее самого бота и API.
 
-Keep the existing `data/postgres` directory and the MinIO volume when upgrading. `POSTGRES_USER`, `POSTGRES_DB` and `POSTGRES_PASSWORD` must match the existing database. Updating the environment does not change an initialized PostgreSQL role or database. The separate `POSTGRES_EXPORTER_PASSWORD` belongs to the `sw_metrics` login with `pg_monitor` privileges. Grafana's admin credentials are applied on first initialization.
+Из каталога `deploy/`:
 
-The default Compose project is `sw-bot`. When upgrading from the former default `sw-api`, stop the old project before starting the new one against the same PostgreSQL directory. Set `MINIO_DATA_VOLUME` to the existing volume name, normally `sw-api_minio-data`. To carry over queued telemetry, set `OTEL_QUEUE_VOLUME` to the previous queue volume, normally `sw-api_otel-queue`.
+```sh
+cp -n .env.example .env
+chmod 600 .env
+```
 
-The API binds to port 8080 inside Compose. Publish the Mini App through an HTTPS reverse proxy. Set `API_BIND` if the proxy needs a different host address. Configure the actual trusted proxy addresses in [configs/api.yaml](configs/api.yaml) before relying on forwarded client information. The API uses the Mini App's same-origin requests by default.
+Заполните `.env`:
 
-## Operations
+| Переменные | Назначение |
+| --- | --- |
+| `POSTGRES_USER`, `POSTGRES_DB`, `POSTGRES_PASSWORD` | Рабочая БД и доступ приложения |
+| `POSTGRES_EXPORTER_PASSWORD` | Отдельный пароль роли `sw_metrics` с `pg_monitor` |
+| `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD` | Оператор хранилища |
+| `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY` | Доступ приложения к закрытому бакету |
+| `TELEGRAM_BOT_TOKEN` | Один токен для polling и проверки веб-сессий |
+| `DOSSIER_EDITOR_URL` | Публичный HTTPS-адрес `/app/dossier` |
+| `GRAFANA_ADMIN_USER`, `GRAFANA_ADMIN_PASSWORD` | Начальная учётная запись Grafana |
+| `API_BIND`, `EXPORT_API_PORT` | Адрес и порт API на хосте, по умолчанию `127.0.0.1:8080` |
+| `GRAFANA_BIND`, `GRAFANA_PORT`, `PROMETHEUS_PORT`, `JAEGER_PORT` | Адреса и порты мониторинга |
+| `OPENSEARCH_HEAP` | JVM heap, по умолчанию `1g` |
+| `WORLD_MAP_ENABLED`, `WORLD_MAP_3D_ENABLED` | Включение карты и 3D-режима |
+| `SW_APP_IMAGE`, `MINIO_DATA_VOLUME`, `OTEL_QUEUE_VOLUME` | Имя образа и переопределение существующих томов |
 
-Grafana is available at [localhost:3000](http://127.0.0.1:3000). Provisioning creates dashboards for Linux, PostgreSQL, MinIO, API and Mini App, Telegram bot, and the telemetry pipeline. Prometheus and Jaeger default to loopback ports 9090 and 16686. On the `shinobi.jesusya.org` host, Nginx exposes Grafana at `/grafana/` and Prometheus at `/prometheus/` over HTTPS with HTTP Basic authentication; Grafana also requires its own login. The Nginx location rules are in [nginx.monitoring.locations](nginx.monitoring.locations). The PostgreSQL, MinIO, telemetry ingest, and OpenSearch ports stay inside Compose. MinIO's unauthenticated metrics endpoint is reachable on the container network. Keep the MinIO service port internal or restrict that endpoint at your proxy.
+Не публикуйте `.env` и полный вывод `docker compose config`: они могут содержать секреты. Изменение пароля в `.env` не меняет уже существующие роли PostgreSQL; учётная запись Grafana также создаётся при первоначальной инициализации.
 
-Prometheus scrapes the API, bot, Linux host, PostgreSQL, MinIO and telemetry components. The Linux dashboard shows the machine running Docker Engine, which is the Linux VM under Docker Desktop. Prometheus retains up to 30 days or 8 GB, whichever limit is reached first. [Scrape configuration](configs/prometheus.yml)
+## Запуск
 
-Docker keeps up to five 20 MB console log segments per container. Check them with `docker compose logs --tail=100 api bot otel`. The API and bot also write JSON lines to `deploy/logs`. On the Linux host, change both paths in [the logrotate configuration](configs/logrotate/shinobi-way.conf) if the checkout is outside `/opt/shinobi-way`, then install the configuration:
+```sh
+make validate
+make up
+docker compose ps -a
+docker compose logs --tail=100 migrator minio-init api bot
+```
 
-```shell
+`make up` собирает образ приложения и образы MinIO, затем запускает стек. API, бот и migrator используют общий образ. API и бот ждут успешных миграций, подготовки MinIO и каталога логов. Одноразовые сервисы должны завершиться с кодом 0, а долгоживущие — работать. Не запускайте второй polling-процесс с тем же токеном.
+
+Проверка с хоста при стандартном порте:
+
+```sh
+curl -fsS http://127.0.0.1:8080/health_check/ping
+curl -fsS http://127.0.0.1:8080/health_check/ping_db
+```
+
+Первая команда проверяет HTTP-процесс, вторая — БД. Отдельно откройте бота через `/start` и проверьте функциональный сценарий. При первой установке назначьте суперадминистратора, подставив числовой Telegram ID:
+
+```sh
+docker compose run --rm --no-deps bot sw-bot bootstrap-superadmin --telegram-id 123456789
+```
+
+База к этому моменту должна быть инициализирована.
+
+## HTTPS и Mini App
+
+API слушает 8080 в контейнере; стандартная публикация — loopback хоста. Reverse proxy с TLS должен направлять запросы на опубликованный порт API, включая `/app/` и ресурсы приложения. Укажите реальный HTTPS-адрес редактора в `DOSSIER_EDITOR_URL`, например `https://example.org/app/dossier`, и проверьте `forwarded_allow_ips` в `configs/api.yaml` — доверяйте только своему proxy.
+
+API и бот должны использовать один токен. Защищённые страницы проверяют Telegram init data и веб-сессию, поэтому открытие URL в обычном браузере не заменяет вход из Telegram. CORS по умолчанию рассчитан на запросы с того же origin.
+
+PostgreSQL, MinIO, OpenSearch и приём OTLP остаются внутри Compose. Не открывайте их в интернет. У MinIO есть незащищённый endpoint метрик во внутренней сети; не проксируйте его наружу без защиты. Для мониторинга используйте SSH-туннель или ограниченный reverse proxy. Пример Nginx для `/grafana/` и `/prometheus/` находится в `nginx.monitoring.locations`; его нужно адаптировать к своему хосту и настроить аутентификацию.
+
+## Данные и резервное копирование
+
+| Хранилище | Что сохраняется |
+| --- | --- |
+| `data/postgres/` | PostgreSQL, игровое состояние и метаданные |
+| Именованный том `minio-data` | Исходники досье, вложения, модели и другие файлы |
+| `data/grafana/`, `data/prometheus/`, `data/opensearch/` | Настройки и данные мониторинга |
+| Том `otel-queue` | Очереди экспорта телеметрии |
+| `logs/` | Локальные JSONL-логи приложения |
+
+Для восстановления игры нужны PostgreSQL и MinIO. Регулярно делайте согласованные резервные копии обоих хранилищ (с приостановкой записей либо другим проверенным механизмом согласования), храните отдельно от ВМ и проверяйте восстановление в изолированном окружении. Для логического дампа PostgreSQL можно использовать:
+
+```sh
+mkdir -p backups
+docker compose exec -T database sh -c 'pg_dump -Fc -U "$POSTGRES_USER" "$POSTGRES_DB"' > backups/sw-db.dump
+```
+
+Эта команда не копирует MinIO и не является полной резервной копией. Для MinIO используйте доступ к объектам через совместимый клиент или проверенную процедуру резервирования тома. Храните также конфигурацию и секреты защищённым способом. Не копируйте произвольно работающий каталог PostgreSQL и не удаляйте volumes при обновлении.
+
+При переходе со старого имени проекта `sw-api` остановите старый стек до запуска нового `sw-bot`, особенно если они используют одну `data/postgres`. Проверьте существующий том MinIO и укажите его через `MINIO_DATA_VOLUME` (в старой конфигурации часто `sw-api_minio-data`). Для переноса очереди телеметрии используйте `OTEL_QUEUE_VOLUME`, если это необходимо.
+
+## Обновление
+
+### Автоматическое развёртывание
+
+CI в `.github/workflows/ci.yaml` запускается для каждого push и pull request. После успешного CI для push в `main` workflow `.github/workflows/deploy.yaml` выполняет сборку образа, резервное копирование БД, миграции и перезапуск API и бота на выделенном self-hosted runner. Runner должен быть зарегистрирован в репозитории с метками `self-hosted`, `linux`, `x64`, `sw-bot-production`; используйте отдельную учётную запись с доступом к Docker, чтением `deploy/.env` и записью в `/opt/shinobi-way/backups`. Доступ к Docker фактически даёт административные права на хосте, поэтому runner предназначен только для этого доверенного репозитория.
+
+Для регистрации откройте GitHub → Settings → Actions → Runners → New self-hosted runner, выберите Linux x64 и выполните показанные GitHub команды загрузки и `config.sh` на сервере. При конфигурации добавьте метку `sw-bot-production`, затем установите и запустите службу через `svc.sh` от выделенной учётной записи. Проверьте в GitHub, что runner имеет статус Online, и заранее проверьте доступ этой учётной записи к Docker, рабочей Compose-конфигурации и каталогу резервных копий. Токен регистрации берите непосредственно из GitHub: он одноразовый и ограничен по времени.
+
+### Ручное обновление
+
+1. Сделайте резервные копии и зафиксируйте текущую версию приложения и ревизию Alembic.
+2. Обновите checkout до нужной версии. Сравните новые `.env.example` и конфигурацию с рабочими файлами.
+3. Выполните `make validate`, соберите образ и запустите стек через `make up`. Убедитесь, что migrator выполнил новые миграции. При необходимости остановите API и бот до миграции, чтобы исключить запись старым кодом в новую схему.
+4. Проверьте API, бота, авторизацию Mini App, доступ к старым файлам и журналы ошибок.
+
+Для отдельного применения миграций после сборки и запуска БД:
+
+```sh
+docker compose run --rm migrator
+```
+
+Откат образа не всегда совместим с уже изменённой схемой. Планируйте откат кода и БД совместно; не выполняйте `downgrade base` на рабочей установке. `make down` останавливает стек, сохраняя данные. Не добавляйте `-v`.
+
+## Мониторинг и логи
+
+| Компонент | Назначение |
+| --- | --- |
+| Prometheus | Метрики API, бота, Linux, PostgreSQL, MinIO и телеметрии; лимит хранения 30 дней или 8 ГБ |
+| Grafana | Provisioned dashboards для перечисленных компонентов |
+| OpenTelemetry Collector | Приём OTLP, передача логов и трасс, ограниченные очереди экспорта |
+| OpenSearch | Индексы логов и трасс |
+| Jaeger | Поиск и просмотр трасс |
+
+Адреса на хосте по умолчанию: Grafana `127.0.0.1:3000`, Prometheus `127.0.0.1:9090`, Jaeger `127.0.0.1:16686`. Метрики Linux в Docker Desktop относятся к Linux-окружению Docker Engine, а не непосредственно к Windows.
+
+```sh
+docker compose logs --tail=100 api bot otel
+docker compose logs -f --tail=100 bot
+docker compose exec opensearch curl -fsS 'http://localhost:9200/_cat/indices/otel-logs-sw-*?v'
+```
+
+Docker хранит до пяти сегментов по 20 МБ для настроенного локального logging driver. Приложение дополнительно пишет `logs/api.jsonl` и `logs/bot.jsonl`. Для Linux настройте ротацию из `configs/logrotate/shinobi-way.conf`, предварительно заменив пути, если checkout расположен не в `/opt/shinobi-way`:
+
+```sh
 sudo install -m 0644 configs/logrotate/shinobi-way.conf /etc/logrotate.d/shinobi-way
 sudo logrotate --debug /etc/logrotate.d/shinobi-way
 ```
 
-The host logrotate timer evaluates the daily rule and the 20 MB threshold when it runs. It keeps 14 rotated files. Application writers reopen renamed files automatically, so the rotation rule can create new files with UID/GID 1500.
+Конфигурация предусматривает ежедневную проверку и порог 20 МБ, 14 ротаций, UID/GID 1500. Убедитесь, что системный таймер logrotate включён. Для новых управляемых индексов OpenSearch предусмотрено хранение логов 30 дней и трасс 14 дней; старые индексы автоматически не переводятся на новые политики. При переполнении диска проверьте размер индексов, retention и количество shards до перезапуска приёма данных.
 
-Collector ingests application logs and traces over OTLP. It forwards logs to the `otel-logs-sw-*` indices in OpenSearch and traces to Jaeger. Search traces by service in Grafana Explore or Jaeger. To check that log indices are receiving documents:
+## Публикация атласа
 
-```shell
-docker compose exec opensearch curl -fsS 'http://localhost:9200/_cat/indices/otel-logs-sw-*?v'
+Команды выполняются из корня репозитория в установленном окружении:
+
+```sh
+poetry run sw-world-map-publish path/to/editor-export.json
+poetry run sw-world-map-publish path/to/editor-export.json --check
 ```
 
-OpenSearch index policies remove newly managed log and trace indices after 30 and 14 days respectively. Existing indices are left under their current policy. If the single-node cluster has exhausted shards before deployment, check its existing replicas and retention before restarting ingestion. The Collector stores bounded export queues in the `otel-queue` volume to handle temporary backend outages. Its own metrics and its OTLP metrics endpoint are scraped separately.
+Исходник — JSON экспорта редактора версии 3. Проверьте изменения `src/sw_bot/modules/world_map/data/release.json` и связанных файлов в `data/villages/`, затем соберите и опубликуйте API с согласованным набором файлов. Не помещайте исходный экспорт в публичные web-ресурсы.
 
-Local configuration, migrations and tests are covered in the [development guide](../docs/development.md).
-
-## Telegram world atlas
-
-The atlas is enabled by default. To disable it, set `WORLD_MAP_ENABLED=0` for the API and bot. Set `DOSSIER_EDITOR_URL` for the bot to the HTTPS dossier editor URL on the same host that serves `/app/map`. Give the API and bot the same `TELEGRAM_BOT_TOKEN` so the API can verify signed sessions for village plans. For the local Compose stack, the `editor` profile serves the Mini App through port `58080`. Route the public HTTPS host to that port in the test environment and use a separate Telegram test bot.
-
-Verify that the public `/app/map` page and the `/map` command in a private chat open the atlas without registration or SHINOBIPASS. With SHINOBIPASS and an active character, also verify entry to the character's own village. To disable the 3D toggle, set `WORLD_MAP_3D_ENABLED=0` on the API and recreate that service. The textured atlas remains available.
-
-Generate a release from an approved export using the project environment from the repo root.
-
-```shell
-poetry run python -m sw_bot.interfaces.cli.world_map "path/to/editor-export.json"
-poetry run python -m sw_bot.interfaces.cli.world_map "path/to/editor-export.json" --check
-```
-
-Review `src/sw_bot/modules/world_map/data/release.json` and its referenced files under `data/villages/`. Publish them together in the API image. Keep the editor export out of the web assets. The atlas uses the existing database schema.
+После публикации проверьте `/app/map`, `/map` в личном чате и план своей деревни с действующим доступом. `WORLD_MAP_ENABLED=0` отключает атлас в API и боте; `WORLD_MAP_3D_ENABLED=0` отключает 3D-переключатель API, сохраняя обычную карту. После изменения флагов пересоздайте затронутые контейнеры.

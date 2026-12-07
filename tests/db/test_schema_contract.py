@@ -142,6 +142,8 @@ class SchemaContractTest(unittest.TestCase):
                 "inventory.item_modifications.properties",
                 # A validated stat-code map; current character values remain separate typed rows.
                 "inventory.item_templates.equipped_stat_modifiers",
+                # Validated IDs of additional owners for a unique catalog item.
+                "inventory.item_templates.additional_user_ids",
                 "workflow.workflow_drafts.payload",
                 "workflow.dossier_imports.snapshot",
                 "workflow.approved_dossiers.snapshot",
@@ -241,12 +243,12 @@ class SchemaContractTest(unittest.TestCase):
 class DossierFixtureTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        path = Path(__file__).parents[1] / "fixtures" / "dossiers" / "kubi_beniko.json"
+        path = Path(__file__).parents[1] / "fixtures" / "dossiers" / "synthetic_pair.json"
         cls.fixture = json.loads(path.read_text(encoding="utf-8"))
 
     def test_dossiers_are_integration_data_not_production_seed(self) -> None:
         self.assertFalse(self.fixture["production_seed"])
-        self.assertEqual({"Куби Номи", "Шираюки Бенико"}, {item["name"] for item in self.fixture["characters"]})
+        self.assertEqual({"Акио Тачибана", "Мэй Сорано"}, {item["name"] for item in self.fixture["characters"]})
 
     def test_fixture_exercises_profile_statistics_and_nested_inventory(self) -> None:
         for character in self.fixture["characters"]:
@@ -256,10 +258,10 @@ class DossierFixtureTest(unittest.TestCase):
             self.assertTrue(character["inventory_examples"])
         self.assertTrue(any("parent" in item for item in self.fixture["characters"][0]["inventory_examples"]))
 
-    def test_beniko_catalog_conflicts_are_explicit(self) -> None:
+    def test_catalog_conflicts_are_explicit(self) -> None:
         conflicts = self.fixture["source_conflicts"]
         self.assertEqual(2, len(conflicts))
-        self.assertTrue(all(item["character"] == "Шираюки Бенико" for item in conflicts))
+        self.assertTrue(all(item["character"] == "Мэй Сорано" for item in conflicts))
 
 
 if __name__ == "__main__":

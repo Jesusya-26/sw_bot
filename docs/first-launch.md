@@ -1,160 +1,104 @@
-# Первый запуск Telegram-бота через Docker Compose
+# Локальный запуск ШBot через Docker Compose
 
-Инструкция ведёт от настройки Docker Desktop до первого входа в бот на Windows. Она использует конфигурацию развёртывания, поэтому файл окружения включает настройки мониторинга, даже если на первом запуске вы поднимаете только бота и его зависимости. Python и Poetry на хосте не требуются.
+Для разработки и проверки используйте `deploy/docker-compose.local.yaml`, а не серверный Compose. Локальный стек не запускает Grafana, OpenSearch и другие компоненты мониторинга. Python на хосте не нужен.
 
-Все команды выполняются из корня репозитория. Токен бота и пароли сохраняются локально в `deploy/.env`; передавать их в Telegram или включать в Git не нужно.
+Ниже команды PowerShell из корня репозитория. На Linux/macOS вместо переменной `$compose` можно каждый раз указывать `--env-file deploy/.env.local -f deploy/docker-compose.local.yaml`.
 
-## 1. Проверить Docker
+## 1. Настройки
 
-Запустите Docker Desktop, выберите Linux containers и откройте PowerShell в корне репозитория.
+Установите Docker с Compose v2 (на Windows — Docker Desktop с Linux containers). Проверьте, что запущен Docker Engine:
 
 ```powershell
 docker version
 docker compose version
 ```
 
-В ответе `docker version` должны быть доступны и Client, и Server. Если сервер недоступен или появляется ошибка `dockerDesktopLinuxEngine`, дождитесь запуска Docker Desktop и повторите проверку.
-
-## 2. Подготовить настройки
-
-Создайте файл настроек, если его ещё нет:
+Создайте локальный файл окружения:
 
 ```powershell
-if (-not (Test-Path -LiteralPath deploy/.env)) {
-    Copy-Item -LiteralPath deploy/.env.example -Destination deploy/.env
+if (-not (Test-Path deploy/.env.local)) {
+    Copy-Item deploy/.env.local.example deploy/.env.local
 }
-notepad deploy/.env
+notepad deploy/.env.local
 ```
 
-Заполните настройки из таблицы:
-
-| Переменная | Значение |
+| Переменная | Что указать |
 | --- | --- |
-| `TELEGRAM_BOT_TOKEN` | Токен вашего бота, полученный у [BotFather](https://t.me/BotFather) |
-| `MINIO_ROOT_USER` | Учётная запись оператора MinIO, например `shinobi-root` |
-| `MINIO_ROOT_PASSWORD` | Отдельный пароль оператора MinIO |
-| `MINIO_ACCESS_KEY` | Учётная запись приложения, например `shinobi-app` |
-| `MINIO_SECRET_KEY` | Отдельный пароль приложения для MinIO |
-| `POSTGRES_PASSWORD` | Пароль PostgreSQL, общий для БД, приложения и миграций |
-| `POSTGRES_EXPORTER_PASSWORD` | Отдельный пароль роли мониторинга PostgreSQL |
-| `GRAFANA_ADMIN_PASSWORD` | Пароль администратора при первом запуске Grafana |
+| `DB_PASSWORD` | Пароль локального PostgreSQL |
+| `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD` | Учётная запись оператора MinIO |
+| `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY` | Отдельная учётная запись приложения |
+| `TELEGRAM_BOT_TOKEN` | Токен тестового бота от [BotFather](https://t.me/BotFather) |
+| `DOSSIER_EDITOR_URL` | HTTPS-адрес `/app/dossier`, если нужен вход в Mini App из Telegram |
+| `WORLD_MAP_ENABLED`, `WORLD_MAP_3D_ENABLED` | Флаги карты и её 3D-режима; по умолчанию `1` |
 
-Для паролей удобно использовать разные случайные строки из латинских букв и цифр длиной не менее 24 символов. Сохраните файл и закройте редактор.
-
-Пользователь БД по умолчанию — `postgres`, имя базы — `sw_db`. Для уже инициализированной базы укажите действующие параметры. Редактирование `.env` меняет параметры подключения, а пароль существующей роли меняется в PostgreSQL.
-
-Определите аргументы Compose и проверьте конфигурацию:
+Не используйте токен работающего production-бота. Два polling-процесса с одинаковым токеном конфликтуют. Файл окружения с секретами не коммитьте.
 
 ```powershell
-$swComposeArgs = @("--env-file", "deploy/.env", "-f", "deploy/docker-compose.yaml")
-docker compose @swComposeArgs config --quiet
+$compose = @('--env-file', 'deploy/.env.local', '-f', 'deploy/docker-compose.local.yaml')
+docker compose @compose config --quiet
 ```
 
-Успешная проверка завершается без сообщений об ошибках. Она не подключается к Telegram и не запускает контейнеры. В новой сессии PowerShell повторите определение `$swComposeArgs`.
+В новой сессии PowerShell заново задайте `$compose`.
 
-Переменные окружения PowerShell имеют приоритет над `.env`. Если значения неожиданно отличаются от файла, проверьте, не были ли они заданы ранее. Для диагностики используйте `config --quiet`: обычный `config` может вывести секреты. [Документация Compose о переменных окружения](https://github.com/docker/compose/blob/main/docs/reference/compose.md).
-
-## 3. Запустить PostgreSQL, MinIO и миграции
+## 2. База, хранилище и миграции
 
 ```powershell
-docker compose @swComposeArgs build api minio minio-init
-docker compose @swComposeArgs up --no-build -d database minio minio-init migrator
-docker compose @swComposeArgs ps -a
-docker compose @swComposeArgs logs --tail=100 migrator minio-init
+docker compose @compose --profile bot build bot minio minio-init
+docker compose @compose --profile tools up -d database minio minio-init migrator
+docker compose @compose ps -a
+docker compose @compose logs --tail=100 minio-init migrator
 ```
 
-При первой сборке Docker скачивает базовые образы и зависимости. MinIO и его клиент собираются из закреплённых исходников; для этого требуется доступ к внешним репозиториям. Успешная проверка YAML не гарантирует, что сборка образов и запуск сервисов уже прошли.
+При первом запуске MinIO собирается из исходников, поэтому сборке нужен доступ в интернет. `database` и `minio` должны работать и быть healthy; `minio-init` и `migrator` — завершиться с кодом 0. `minio-init` подготавливает закрытый бакет `shinobi-dossiers` и учётную запись приложения. Миграции создают схему и предусмотренные ими начальные данные, но не импортируют досье игроков.
 
-Перед следующим шагом проверьте состояния:
+## 3. Первый суперадминистратор
 
-| Сервис | Ожидаемое состояние |
+После успешных миграций выполните команду, подставив числовой Telegram ID нужного аккаунта (не username):
+
+```powershell
+docker compose @compose --profile bot run --rm --no-deps bot sw-bot bootstrap-superadmin --telegram-id 123456789
+```
+
+Команда работает с локальной БД и использует `CONFIG_PATH` из Compose. Повторный запуск для того же пользователя не создаёт дубликат аккаунта. Роль сама по себе не снимает блокировку.
+
+## 4. Бот и Mini App
+
+```powershell
+docker compose @compose --profile bot up -d bot
+docker compose @compose logs --tail=100 bot
+```
+
+Откройте личный чат с ботом и отправьте `/start`. У суперадминистратора доступно администрирование даже без собственного персонажа. Команды `/ping` и `/ping_db` проверяют работу бота и подключение к БД.
+
+Если нужен веб-интерфейс:
+
+```powershell
+docker compose @compose --profile bot --profile editor up -d bot editor
+```
+
+| Сервис | Адрес с хоста |
 | --- | --- |
-| `database` | Работает, `healthy` |
-| `minio` | Работает, `healthy` |
-| `database-init` | Завершён с кодом `0` |
-| `minio-init` | Завершён с кодом `0` |
-| `migrator` | Завершён с кодом `0` |
+| PostgreSQL | `127.0.0.1:55447`, база `sw_db`, пользователь `postgres` |
+| MinIO API | `127.0.0.1:19000` |
+| MinIO Console | `http://127.0.0.1:19001` |
+| HTTP API | `http://127.0.0.1:58080` |
 
-`minio-init` создаёт закрытый bucket `shinobi-dossiers` и доступ приложения.
-`migrator` применяет миграции и начальные данные. Это не загрузка существующих
-игровых досье из чатов: такие материалы игрок отправляет боту после запуска.
+Проверка API: `http://127.0.0.1:58080/health_check/ping` и `/health_check/ping_db`. Атлас можно открыть по `/app/map`, если он включён.
 
-Если какой-либо из этих шагов завершился с ошибкой, прочитайте его журнал и устраните причину до назначения администратора и запуска бота. После исправления повторите команду `up`.
+Для входа в защищённый кабинет обычного HTTP-адреса недостаточно: нужен публичный HTTPS reverse proxy или туннель к порту 58080, настроенный URL `/app/dossier` и запуск из Telegram. API и бот должны использовать один токен. После правки `.env.local` пересоздайте затронутые контейнеры.
 
-## 4. Назначить первого суперадминистратора
+## 5. Проверка сценария
 
-Нужен числовой Telegram ID вашего аккаунта, а не `@username`. Вместо `123456789` подставьте свой ID:
+С другого Telegram-аккаунта отправьте анкету и пост о происхождении. Одобрите заявку, загрузите небольшое текстовое досье, проверьте распознанные данные и отправьте его на рассмотрение. После одобрения проверьте карточку персонажа, отправку поста и изменение досье. Для кабинета игрока потребуется SHINOBIPASS или соответствующая административная роль.
 
-```powershell
-docker compose @swComposeArgs run --rm --no-deps bot sw-bot bootstrap-superadmin --config_path /app/config.bot.yaml --telegram-id 123456789
-```
-
-Команда запускает одноразовый контейнер, создаёт или обновляет аккаунт в уже подготовленной БД и выдаёт роль. Ожидаемый ответ:
-
-```text
-Superadministrator account: 1; Telegram ID: 123456789
-```
-
-Номер аккаунта может отличаться. Повтор команды для того же Telegram ID не создаёт второй аккаунт. Команда не снимает существующую блокировку аккаунта и не запускает опрос Telegram. Параметры `--rm` и `--no-deps` удаляют одноразовый контейнер после выполнения и не запускают зависимости заново; PostgreSQL уже должен работать. [Документация docker compose run](https://github.com/docker/compose/blob/main/docs/reference/compose_run.md).
-
-## 5. Запустить бота
+## Остановка и диагностика
 
 ```powershell
-docker compose @swComposeArgs up --no-build -d bot
-docker compose @swComposeArgs ps -a
-docker compose @swComposeArgs logs --tail=100 bot
+docker compose @compose ps -a
+docker compose @compose logs -f --tail=100 bot editor
+docker compose @compose --profile bot --profile editor --profile tools down
 ```
 
-Команда использует собранный образ приложения и запускает зависимости бота. Для запуска вместе с мониторингом используйте [инструкцию по развёртыванию](../deploy/README.md).
+Обычный `down` сохраняет именованные тома `postgres-data` и `minio-data` проекта `sw-local`. Не используйте `down -v`, если хотите сохранить данные. Если меняли пароль уже инициализированного PostgreSQL, одного изменения переменной недостаточно — нужно изменить пароль роли в самой БД.
 
-Для наблюдения за журналом:
-
-```powershell
-docker compose @swComposeArgs logs -f --tail=100 bot
-```
-
-`Ctrl+C` прекращает просмотр журнала; контейнер бота продолжает работать. В одном окружении должен работать один процесс polling для этого токена. При конфликте с другим экземпляром остановите прежний процесс. При ошибке авторизации проверьте токен в `.env` и повторите запуск с обновлённым окружением:
-
-```powershell
-docker compose @swComposeArgs up -d --force-recreate bot
-```
-
-## 6. Проверить в Telegram
-
-1. Откройте личный чат с вашим ботом и отправьте `/start`.
-2. У назначенного суперадминистратора должна появиться кнопка «Администрирование», даже если собственного персонажа ещё нет.
-3. Отправьте `/ping`: ожидается `pong`.
-4. Отправьте `/ping_db`: ожидается `database connection is alive`. Вариант `/ping_db readonly` проверяет соединение для чтения.
-5. Если доступен отдельный аккаунт игрока, проверьте, что после `/start` он видит обычное меню, а `/ping` отвечает `Команда доступна только суперадминистратору.`
-6. С аккаунта игрока отправьте анкету и ссылку на пост о происхождении. После одобрения анкеты загрузите небольшое досье, проверьте распознанные поля и отправьте его на рассмотрение.
-7. С аккаунта администратора откройте очередь, сопоставьте справочники, проверьте предпросмотр и одобрите досье.
-8. У игрока откройте «Мой персонаж», разделы, оригинал и кошелёк. Сверьте их с исходником.
-9. После этого проверьте отправку одного игрового поста и его рассмотрение с ручным начислением.
-
-Подробные действия и примеры ответов находятся в [руководстве игрока и администратора](bot-guide.md). Не используйте вымышленные тестовые досье для окончательной рабочей базы. Для отдельной проверки заранее выберите тестовое окружение либо проверяйте реальное досье с участниками.
-
-## 7. Остановить и снова запустить
-
-Остановить только бота:
-
-```powershell
-docker compose @swComposeArgs stop bot
-```
-
-Снова запустить:
-
-```powershell
-docker compose @swComposeArgs up -d bot
-```
-
-Остановить и удалить контейнеры текущего Compose-проекта, сохранив данные:
-
-```powershell
-docker compose @swComposeArgs down
-```
-
-PostgreSQL хранится в `deploy/data/postgres`, оригиналы MinIO — в томе `sw-bot_minio-data` при стандартном имени проекта. Существующий том при обновлении задаётся через `MINIO_DATA_VOLUME`. Обычный `down` сохраняет данные. Для восстановления игрового состояния нужны и БД, и оригиналы MinIO.
-
-После запуска игроки загружают собственные материалы через Telegram-бота.
-Справочные данные, созданные миграциями, уже входят в подготовленную базу;
-отдельный импорт каталогов для первого запуска не требуется.
+Профиль `tools` содержит также сервис `catalog`, но его текущая команда `sw-catalog-import` не зарегистрирована в `pyproject.toml`. До исправления Compose используйте только явно выбранные сервисы, а не запуск всего профиля `tools`.

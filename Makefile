@@ -8,7 +8,7 @@ BOT_CONFIG ?= config.bot.yaml
 	install-from-build prepare-migration apply-migrations
 
 lint:
-	poetry run pylint --persistent=n $(CODE)
+	poetry run pylint --persistent=n --fail-under=9.9 --fail-on=F,E $(CODE)
 
 format:
 	poetry run isort $(CHECK_PATHS)
@@ -18,7 +18,7 @@ check:
 	poetry check --lock
 	poetry run isort --check-only $(CHECK_PATHS)
 	poetry run black --check $(CHECK_PATHS)
-	poetry run pylint --persistent=n $(CODE)
+	poetry run pylint --persistent=n --fail-under=9.9 --fail-on=F,E $(CODE)
 	poetry run python -m unittest discover -s tests -t . -v
 
 test:

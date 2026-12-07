@@ -1,0 +1,63 @@
+name: Deploy production
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: [self-hosted, linux, x64, sw-bot-production]
+    environment: production
+    concurrency:
+      group: sw-bot-production
+      cancel-in-progress: false
+    steps:
+      - name: Check out verified main commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Ensure this is still the main commit
+        env:
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$VERIFIED_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$VERIFIED_SHA"
+      - name: Build application image
+        env:
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: docker build --file deploy/Dockerfile --tag "shinobi-way/app:$VERIFIED_SHA" .
+      - name: Back up database, migrate, and restart application
+        env:
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          cd /opt/shinobi-way/deploy
+          mkdir -p /opt/shinobi-way/backups
+          docker compose exec -T database sh -c \
+            'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' \
+            > "/opt/shinobi-way/backups/sw_db-$VERIFIED_SHA.dump"
+          test -s "/opt/shinobi-way/backups/sw_db-$VERIFIED_SHA.dump"
+          docker compose stop api bot
+          SW_APP_IMAGE="shinobi-way/app:$VERIFIED_SHA" docker compose run --rm migrator
+          docker tag "shinobi-way/app:$VERIFIED_SHA" shinobi-way/app:local
+          docker compose up -d --no-build --no-deps --force-recreate api bot
+          for attempt in $(seq 1 30); do
+            if [ "$(docker inspect -f '{{.State.Health.Status}}' sw-bot-api-1)" = healthy ]; then
+              break
+            fi
+            sleep 2
+          done
+          test "$(docker inspect -f '{{.State.Health.Status}}' sw-bot-api-1)" = healthy
+          test "$(docker inspect -f '{{.State.Running}}' sw-bot-bot-1)" = true

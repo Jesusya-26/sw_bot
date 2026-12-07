@@ -1,0 +1,12 @@
+{
+  "source_text": "ДОСЬЕ НИНДЗЯ\nИМЯ: Акио Тачибана\nВозраст: 17 лет\nРост: 164 см Вес: 54 кг\nРанг: Генин\nПринадлежность: Коноха\nКошелёк: 127 рё\nТАЛАНТЫ\n• Чакра: 42\nСтатистика боёв: 2 победы — 1 поражение\nДОСЬЕ НИНДЗЯ\nИМЯ: Мэй Сорано\nВозраст: 19 лет\nРост: 172 см Вес: 63 кг\nРанг: Чунин\nПринадлежность: Коноха\nКошелёк: 890 рё\nТАЛАНТЫ\n• Чакра: 51\nСтатистика боёв: 4 победы — 2 поражения\n",
+  "production_seed": false,
+  "characters": [
+    {"name": "Акио Тачибана", "age": 17, "height_cm": "164", "weight_kg": "54", "rank_code": "genin", "village_code": "konoha", "wallet_ryo": 127, "chakra": "42", "wins": 2, "battle_statistics": {"wins": 2, "losses": 1, "draws": 0}, "reputation": "24", "stats": {"chakra": ["42", "0", "0"]}, "mission_statistics": {"D": [3, 0]}, "social_techniques": ["Провокация"], "inventory_examples": [{"name": "Рюкзак", "location": "carried"}, {"name": "Кунай", "parent": "Рюкзак"}]},
+    {"name": "Мэй Сорано", "age": 19, "height_cm": "172", "weight_kg": "63", "rank_code": "chunin", "village_code": "konoha", "wallet_ryo": 890, "chakra": "51", "wins": 4, "battle_statistics": {"wins": 4, "losses": 2, "draws": 0}, "reputation": "31", "stats": {"chakra": ["51", "0", "0"]}, "mission_statistics": {"D": [5, 1]}, "social_techniques": ["Лесть"], "inventory_examples": [{"name": "Меч", "location": "carried"}]}
+  ],
+  "source_conflicts": [
+    {"character": "Мэй Сорано", "field": "social_technique.Лесть", "resolution": "Requires catalog review"},
+    {"character": "Мэй Сорано", "field": "inventory.Меч", "resolution": "Requires catalog review"}
+  ]
+}

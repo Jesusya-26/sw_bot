@@ -36,7 +36,7 @@ def _word_score(query, token):
     if query == token:
         return 100
     if query.isdecimal() or token.isdecimal():
-        return 0
+        return 86 if len(query) >= 2 and query.isdecimal() and token.isdecimal() and token.startswith(query) else 0
     if len(query) >= 3 and token.startswith(query):
         return 86
     if _stem(query) == _stem(token):

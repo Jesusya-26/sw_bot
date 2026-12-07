@@ -79,7 +79,7 @@ class DocumentExtractionTests(unittest.TestCase):
                 extract_text(self.docx_table([3], text="x" * 20), "bad.docx")
 
     def test_txt_decodes_unicode_and_rejects_binary_or_invalid_encoding(self):
-        self.assertEqual(extract_text("ИМЯ: Куби".encode("utf-8-sig"), "Анкета.TXT"), "ИМЯ: Куби")
+        self.assertEqual(extract_text("ИМЯ: Акио".encode("utf-8-sig"), "Анкета.TXT"), "ИМЯ: Акио")
         for data, name in [(b"\x00binary", "x.txt"), (b"\xff\x00bad", "x.txt"), (b"data", "x.exe"), (b" ", "x.txt")]:
             with self.subTest(name=name), self.assertRaises(DocumentExtractionError):
                 extract_text(data, name)
@@ -92,15 +92,15 @@ class DocumentExtractionTests(unittest.TestCase):
         from docx import Document
 
         document = Document()
-        document.add_paragraph("ИМЯ: Куби\nРост: 170 см")
+        document.add_paragraph("ИМЯ: Акио\nРост: 164 см")
         table = document.add_table(rows=1, cols=2)
         table.cell(0, 0).text = "Кошелёк"
-        table.cell(0, 1).text = "4398"
+        table.cell(0, 1).text = "671"
         document.add_paragraph("Последний раздел")
         buffer = BytesIO()
         document.save(buffer)
         self.assertEqual(
-            extract_text(buffer.getvalue(), "x.docx"), "ИМЯ: Куби\nРост: 170 см\nКошелёк\t4398\nПоследний раздел"
+            extract_text(buffer.getvalue(), "x.docx"), "ИМЯ: Акио\nРост: 164 см\nКошелёк\t671\nПоследний раздел"
         )
 
     def pdf_with_text(self, commands):

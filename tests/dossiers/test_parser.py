@@ -57,45 +57,45 @@ class DossierParserTests(unittest.TestCase):
     def test_parses_multiple_candidates_without_inventing_omitted_values(self):
         result = parse_dossier(
             """ДОСЬЕ НИНДЗЯ
-ИМЯ: Куби Номи
-Рост: 170 см Вес: 58 кг
+ИМЯ: Акио Тачибана
+Рост: 164 см Вес: 54 кг
 Ранг: Чунин
-Возраст: 14 лет
+Возраст: 17 лет
 Принадлежность: КОНОХАГАКУРЕ
-Кошелёк: 0 рё
+Кошелёк: 127 рё
 Стихия: Футон, Райтон
 Класс: Мастер Фуиндзюцу, Мастер Фуиндзюцу
 ТАЛАНТЫ
-• Чакра: 60
-• Ловкость: 60 (-5) [временно: +2]
+• Чакра: 42
+• Ловкость: 47 (-5) [временно: +2]
 НАВЫКИ
 Контроль чакры:
 • Ин: 3 (+1)
-Репутация: 60 (8 ступень)
-Статистика боёв: 5 побед — 0 поражений
+Репутация: 35 (8 ступень)
+Статистика боёв: 2 победы — 0 поражений
 Статистика миссий:
-• D: выполнено 4 | провалено 0
+• D: выполнено 3 | провалено 0
 УНИКАЛЬНЫЕ ТАЛАНТЫ И ТРАВМЫ
-• Пустота в сердце — описание
+• Северное эхо — описание
 Непонятный раздел: никогда не терять
 ДОСЬЕ НИНДЗЯ
-ИМЯ: Шираюки Бенико
+ИМЯ: Мэй Сорано
 Ранг: Чунин
 Принадлежность: Коноха
 """
         )
         self.assertEqual(len(result.candidates), 2)
         first = result.candidates[0]
-        self.assertEqual(first.profile["name"], "Куби Номи")
+        self.assertEqual(first.profile["name"], "Акио Тачибана")
         self.assertEqual(first.profile["village"], "konoha")
         self.assertEqual(first.classes, ("Мастер Фуиндзюцу", "Мастер Фуиндзюцу"))
         stats = {row["code"]: row for row in first.stats}
         self.assertEqual(stats["agility"]["bonus"], "-5")
         self.assertEqual(stats["agility"]["temporary"], "2")
         self.assertIsNone(stats["chakra"]["temporary"])
-        self.assertEqual(first.battle_statistics, {"wins": 5, "losses": 0, "draws": None})
-        self.assertEqual(first.mission_statistics[0]["successes"], 4)
-        self.assertEqual(first.features[0]["name"], "Пустота в сердце")
+        self.assertEqual(first.battle_statistics, {"wins": 2, "losses": 0, "draws": None})
+        self.assertEqual(first.mission_statistics[0]["successes"], 3)
+        self.assertEqual(first.features[0]["name"], "Северное эхо")
         self.assertIn("Непонятный раздел: никогда не терять", "\n".join(first.unrecognized_blocks))
         self.assertIsNone(result.candidates[1].wallet_ryo)
 
@@ -109,12 +109,12 @@ class DossierParserTests(unittest.TestCase):
 • Большой свиток ×1 (50)
 В большом свитке (500/500):
 • Техника «Присутствие Пустоты [S]» ×1 (500)
-Автор: Куби
+Автор: Акио
 Надето:
 • Катана с запечатанной техникой «Лазерный луч [B]» ×1 (10)
 КО: 4
 Владелец техники: Тэцу
-Автор запечатывания: Куби
+Автор запечатывания: Акио
 СПОСОБНОСТИ И КЛАСС
 Боевые техники:
 • Замещение [Е] — описание
@@ -132,10 +132,10 @@ class DossierParserTests(unittest.TestCase):
         self.assertTrue(scroll["is_container"])
         self.assertEqual(scroll["capacity"], "500")
         self.assertEqual(scroll["sealed_technique"]["technique"]["name"], "Присутствие Пустоты")
-        self.assertEqual(scroll["sealed_technique"]["sealed_by"], "Куби")
+        self.assertEqual(scroll["sealed_technique"]["sealed_by"], "Акио")
         self.assertEqual(katana["modifications"][0]["modification_type"], "seal")
         self.assertEqual(katana["modifications"][0]["name"], "Лазерный луч [B]")
-        self.assertEqual(katana["modifications"][0]["author"], "Куби")
+        self.assertEqual(katana["modifications"][0]["author"], "Акио")
         self.assertIn("КО: 4", katana["description"])
         known, learning, social = snapshot.techniques
         self.assertEqual(known["rank"], "E")

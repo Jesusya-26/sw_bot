@@ -46,7 +46,7 @@ class RawDossierMatrixTests(unittest.IsolatedAsyncioTestCase):
         )
 
     def seed_reference_profiles(self, conn):
-        path = Path(__file__).parents[1] / "fixtures" / "dossiers" / "kubi_beniko.json"
+        path = Path(__file__).parents[1] / "fixtures" / "dossiers" / "synthetic_pair.json"
         profiles = json.loads(path.read_text(encoding="utf-8"))["characters"]
         stat_ids = dict(conn.execute(sa.select(db.StatType.code, db.StatType.stat_type_id)).all())
         for character_id, source in enumerate(profiles, 45):
