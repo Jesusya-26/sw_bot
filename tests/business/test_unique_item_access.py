@@ -84,6 +84,29 @@ class UniqueItemAccessTests(unittest.IsolatedAsyncioTestCase):
             (await self.services.catalogs.get_entry(telegram_id=104, kind="item", entry_id=1))["name"], "Секрет"
         )
 
+    async def test_additional_owner_and_their_reviewer_can_see_and_resolve_unique_item(self):
+        with self.manager.engine.begin() as connection:
+            connection.execute(
+                sa.update(db.ItemTemplate)
+                .where(db.ItemTemplate.item_template_id == 1)
+                .values(additional_user_ids=["2"])
+            )
+        for telegram_id in (102, 104):
+            self.assertEqual(
+                (await self.services.catalogs.get_entry(telegram_id=telegram_id, kind="item", entry_id=1))["name"],
+                "Секрет",
+            )
+        async with self.manager.transaction() as connection:
+            resolved = await resolve(
+                connection,
+                "item",
+                "Секрет",
+                "inventory.0.name",
+                {"inventory.0.name": {"existing_id": 1}},
+                subject_user_id=2,
+            )
+            self.assertEqual(1, resolved)
+
     async def test_private_explicit_id_cannot_be_resolved_without_owner_context(self):
         async with self.manager.transaction() as connection:
             with self.assertRaises(ApplicationValidationError):

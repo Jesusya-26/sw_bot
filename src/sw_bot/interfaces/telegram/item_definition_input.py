@@ -38,6 +38,7 @@ ENUM_LABELS = {
         "свиток": "scroll",
         "медицина": "medicine",
         "фуиндзюцу": "fuinjutsu",
+        "материалы": "materials",
         "другое": "other",
     },
     "catalog_kind": {"уникальный": "unique", "спецзаказ": "special_order"},

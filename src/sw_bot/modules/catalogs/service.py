@@ -882,11 +882,21 @@ async def _allowed_items(connection, actor, rows, subject_user_id):
     """Require an explicit trusted owner even for internal calls without an actor."""
     if subject_user_id is not None:
         rows = [
-            row for row in rows if row.get("catalog_kind") != "unique" or row.get("owner_user_id") == subject_user_id
+            row
+            for row in rows
+            if row.get("catalog_kind") != "unique"
+            or row.get("owner_user_id") == subject_user_id
+            or str(subject_user_id) in (row.get("additional_user_ids") or [])
         ]
     if actor is not None:
         return await visible_items(connection, actor, rows, subject_user_id=subject_user_id)
-    return [row for row in rows if row.get("catalog_kind") != "unique" or row.get("owner_user_id") == subject_user_id]
+    return [
+        row
+        for row in rows
+        if row.get("catalog_kind") != "unique"
+        or row.get("owner_user_id") == subject_user_id
+        or str(subject_user_id) in (row.get("additional_user_ids") or [])
+    ]
 
 
 async def _visible_authors(connection, actor: Actor, rows):

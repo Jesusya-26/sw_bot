@@ -91,6 +91,7 @@ item_category_enum = enum(
     "container",
     "scroll",
     "fuinjutsu",
+    "materials",
     "other",
 )
 inventory_location_enum = enum(SCHEMA_INVENTORY, "inventory_location_enum", "carried", "equipped", "storage")

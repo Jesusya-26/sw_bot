@@ -13,6 +13,7 @@ VALUE_LABELS = {
     "container": copy_text("display_values.text_07"),
     "scroll": copy_text("display_values.text_08"),
     "fuinjutsu": copy_text("display_values.text_09"),
+    "materials": "Материалы",
     "explosive_tag": copy_text("display_values.text_10"),
     "physical": copy_text("display_values.text_11"),
     "sealing": copy_text("display_values.text_12"),
@@ -79,7 +80,8 @@ FIELD_VALUE_LABELS = {
     "sealing_size_class": {
         "small": copy_text("display_values.text_35"),
         "regular": copy_text("display_values.text_36"),
-        "large": copy_text("display_values.text_37"),
+        "large": copy_text("display_values.text_73"),
+        "huge": copy_text("display_values.text_37"),
     },
     "carrier_size_class": {
         "small": copy_text("display_values.text_35"),

@@ -191,6 +191,7 @@ async def deletion_preview(connection, kind, entry_id):
     return report
 
 
+# pylint: disable-next=too-many-arguments,too-many-locals
 async def remove_entry(connection, actor, kind, entry_id, expected_revision, *, impact_revision=None):
     """Delete a record after explicit confirmation of any dossier and historical dependencies."""
     model = catalog_model(kind)
@@ -240,11 +241,25 @@ async def remove_entry(connection, actor, kind, entry_id, expected_revision, *, 
     )
 
 
+# pylint: disable-next=too-many-locals,too-many-branches
 async def validate_references(connection, kind, values, entry_id=None):
     """Check foreign targets before execution so a bad ID gets a useful response."""
     models = {"fields": catalog_model(kind), **(PROFILES if kind == "item" else {})}
     if kind == "item":
         await validate_equipped_stat_references(connection, values["fields"].get("equipped_stat_modifiers"))
+        extra_ids = values["fields"].get("additional_user_ids") or []
+        if extra_ids:
+            known = set(
+                (
+                    await connection.execute(
+                        sa.select(db.TelegramUser.user_id).where(
+                            db.TelegramUser.user_id.in_([int(value) for value in extra_ids])
+                        )
+                    )
+                ).scalars()
+            )
+            if known != set(map(int, extra_ids)):
+                raise ApplicationValidationError("Выберите существующих игроков для уникального предмета.")
     if kind == "element" and entry_id is not None:
         known = [stage["code"] for stage in values["fields"]["stages"]]
         referenced = (
@@ -271,7 +286,10 @@ async def validate_references(connection, kind, values, entry_id=None):
                 if (
                     parent
                     and parent["catalog_kind"] == "unique"
-                    and values["fields"].get("owner_user_id") != parent["owner_user_id"]
+                    and (
+                        values["fields"].get("owner_user_id") != parent["owner_user_id"]
+                        or values["fields"].get("additional_user_ids") != parent["additional_user_ids"]
+                    )
                 ):
                     raise ApplicationValidationError(copy_text("item_proposal.private_denied"))
     for prefix, model in models.items():

@@ -298,7 +298,7 @@ function showDetail(detail, focus = true) {
 function selectEntry(row, focus = false) {
   Object.assign(state, {entry: row, conflict: false, reviewed: null, confirmAccess: false, preset: "", edits: new Map(), profiles: new Map()});
   state.referenceLabels = new Map(Object.entries(row?.reference_labels ?? {}).map(([path, label]) => [
-    path, new Map([[getValue(path), label]]),
+    path, label && typeof label === "object" ? new Map(Object.entries(label)) : new Map([[getValue(path), label]]),
   ]));
   const title = $("entry-title");
   title.textContent = row?.name ?? (row ? "Новая запись" : "Выберите запись");
@@ -373,6 +373,7 @@ function updateProfileFields() {
     target.hidden = fieldValue(control) !== value;
   };
   showFor("container_profile.paper_grade", "container_profile.storage_kind", "sealing");
+  showFor("fields.additional_user_ids", "fields.catalog_kind", "unique");
   showFor("puppet_component_profile.agility", "puppet_component_profile.component_kind", "mobility");
   if (state.kind === "element" && !fieldValue("fields.hidden_mechanics")) {
     showFor("fields.hidden_mechanics", "fields.kind", "kekkei_genkai");
@@ -395,6 +396,7 @@ function updateActivation() {
 
 function fieldEditor(spec) {
   const value = fieldValue(spec.path);
+  if (spec.type === "owner_users") return ownerUsersEditor(spec);
   if (spec.type === "equipment_stats") return statEditor(spec, value);
   if (spec.type === "stage_text") return stageEditor(spec, value ?? []);
   if (spec.type === "reference" && spec.reference_kind !== "chakra_control" && !spec.choices.length) {
@@ -413,13 +415,19 @@ function fieldEditor(spec) {
     const select = element("select");
     const selectedLabel = spec.type === "reference" ? displayValue(spec, value) : undefined;
     const componentKind = spec.path === "puppet_component_profile.component_kind";
-    const placeholder = componentKind ? "Выберите вид" : spec.nullable ? "Не указано" : "По умолчанию";
+    const placeholder = componentKind ? "Выберите вид"
+      : spec.path === "fields.catalog_kind" ? "Выберите доступ"
+      : spec.nullable ? "Не указано" : "По умолчанию";
     appendOptions(select, options, value, placeholder, selectedLabel);
     if (componentKind) select.options[0].disabled = true;
     select.addEventListener("change", () => {
       const choice = options.find((option) => String(option.value) === select.value);
       const value = choice ? (["reference", "integer"].includes(spec.type) ? String(choice.value) : choice.value) : spec.nullable ? null : undefined;
       setField(spec, value);
+      if (spec.path === "fields.catalog_kind") {
+        if (value !== "unique") setField(state.specs.find((field) => field.path === "fields.additional_user_ids"), []);
+        updateProfileFields();
+      }
       if (spec.path === "fields.rank") updateActivation();
       if (spec.path === "fields.kind" || spec.path.endsWith(".storage_kind") || spec.path.endsWith(".component_kind")) {
         updateProfileFields();
@@ -475,6 +483,69 @@ function appendOptions(select, options, value, placeholder, selectedLabel) {
     select.append(new Option(selectedLabel ?? current, current));
   }
   select.value = current;
+}
+
+function ownerUsersEditor(spec) {
+  const block = element("div", undefined, "field catalog-aligned catalog-wide");
+  block.setAttribute("role", "group");
+  block.setAttribute("aria-label", spec.label);
+  const caption = element("span", spec.label);
+  const content = element("div", undefined, "catalog-field-control");
+  const selected = element("div", undefined, "catalog-reference-results");
+  const query = element("input");
+  query.type = "search";
+  query.maxLength = 256;
+  query.placeholder = "Имя персонажа";
+  query.setAttribute("aria-label", `Поиск · ${spec.label}`);
+  const results = element("div", undefined, "catalog-reference-results");
+  const message = element("div");
+  message.setAttribute("role", "status");
+  const render = () => {
+    selected.replaceChildren();
+    const ids = fieldValue(spec.path) ?? [];
+    for (const id of ids) {
+      const label = state.referenceLabels.get(spec.path)?.get(id) ?? `Игрок ${id}`;
+      selected.append(button(`Убрать: ${label}`, () => {
+        setField(spec, ids.filter((entry) => entry !== id));
+        render();
+      }));
+    }
+  };
+  const find = button("Найти", async () => {
+    if (find.disabled || !query.value.trim()) return;
+    find.disabled = true;
+    message.textContent = "Ищем…";
+    results.replaceChildren();
+    try {
+      const params = new URLSearchParams({query: query.value});
+      const data = await json(`/${state.kind}/references/${spec.path}?${params}`);
+      message.textContent = data.entries.length ? "" : "Нет совпадений.";
+      for (const entry of data.entries) {
+        results.append(button(entry.name, () => {
+          const ids = fieldValue(spec.path) ?? [];
+          if (!ids.includes(entry.entry_id)) setField(spec, [...ids, entry.entry_id]);
+          if (!state.referenceLabels.has(spec.path)) state.referenceLabels.set(spec.path, new Map());
+          state.referenceLabels.get(spec.path).set(entry.entry_id, entry.name);
+          render();
+          results.replaceChildren();
+        }));
+      }
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      find.disabled = false;
+    }
+  });
+  query.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      find.click();
+    }
+  });
+  content.append(selected, query, find, message, results);
+  block.append(caption, content);
+  render();
+  return block;
 }
 
 function referenceEditor(spec, value) {
@@ -650,6 +721,11 @@ function displayValue(spec, value) {
   if (!spec) return typeof value === "number" ? formatNumber(value) : String(value);
   if (spec.type === "stage_text") {
     return value.map((stage) => [stage.name, stage.description].filter(Boolean).join("\n")).join("\n\n") || "Стадий нет";
+  }
+  if (spec.type === "owner_users") {
+    return value.length
+      ? value.map((id) => state.referenceLabels.get(spec.path)?.get(id) ?? `Игрок ${id}`).join(", ")
+      : "Нет";
   }
   if (typeof value === "boolean") return value ? "Да" : "Нет";
   if (spec.type === "equipment_stats") {

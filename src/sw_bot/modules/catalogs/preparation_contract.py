@@ -111,7 +111,7 @@ ENUMS = {
     "technique_specialization": {"attack", "defense", "medical", "sensory"},
     "component_kind": {"body", "mobility", "mobility_upgrade", "mechanism", "chakra_core", "extra_limb", "other"},
     "mount_scope": {"any", "body", "limb"},
-    "sealing_size_class": {"small", "regular", "large"},
+    "sealing_size_class": {"small", "regular", "large", "huge"},
 }
 
 
@@ -136,6 +136,7 @@ def field_value_is_valid(kind: str, field: str, value) -> bool:
                 "container",
                 "scroll",
                 "fuinjutsu",
+                "materials",
                 "other",
             }
         )

@@ -71,6 +71,7 @@ FIELD_HELP = {
 LABELS = {
     "catalog_kind": copy_text("item_proposal.catalog_kind"),
     "owner_user_id": copy_text("item_proposal.owner_label"),
+    "additional_user_ids": "Другие владельцы уникального предмета",
     "is_wearable": copy_text("equipment.catalog.is_wearable"),
     "equipment_group": copy_text("equipment.catalog.group"),
     "name": copy_text("presentation.render_request.text_07"),
@@ -173,6 +174,7 @@ CHOICE_LABELS = {
     "container": copy_text("admin_contract.CHOICE_LABELS.text_11"),
     "scroll": copy_text("admin_contract.CHOICE_LABELS.text_12"),
     "fuinjutsu": copy_text("display_values.text_09"),
+    "materials": "Материалы",
     "other": copy_text("presentation.text_42"),
     "tactical": copy_text("admin_contract.CHOICE_LABELS.text_15"),
     "flexible": copy_text("admin_contract.CHOICE_LABELS.text_16"),
@@ -187,6 +189,7 @@ CHOICE_LABELS = {
     "large": copy_text("display_values.text_37"),
     "small": copy_text("display_values.text_35"),
     "regular": copy_text("display_values.text_36"),
+    "huge": copy_text("display_values.text_37"),
     "medical": copy_text("admin_contract.CHOICE_LABELS.text_28"),
     "sensory": copy_text("admin_contract.CHOICE_LABELS.text_29"),
     "body": copy_text("display_values.text_26"),
@@ -261,6 +264,7 @@ def normalize_editor_storage(values, before):
 
 REFERENCE_FIELDS = {
     "owner_user_id": "item_owner",
+    "additional_user_ids": "item_owner",
     "author_character_id": "author",
     "owner_character_id": "author",
     "clan_id": "clan",
@@ -279,6 +283,12 @@ EDITOR_CHOICES = {
     "technique_subtype": SUBTYPE_LABELS,
 }
 CHOICE_LABELS_BY_FIELD = {
+    "sealing_size_class": {
+        "small": copy_text("display_values.text_35"),
+        "regular": copy_text("display_values.text_36"),
+        "large": copy_text("display_values.text_73"),
+        "huge": copy_text("display_values.text_37"),
+    },
     "equipment_group": GROUP_LABELS,
     "attack_speed": ATTACK_SPEED_LABELS,
     "modifier_kind": {"poison": "Яд", "explosive_tag": "Взрывная печать"},
@@ -377,8 +387,11 @@ def _editor_choices(prefix, column, include_internal):
     return sorted(choices or ())
 
 
+# pylint: disable-next=too-many-return-statements
 def _editor_value_type(column, choices, reference_kind, include_internal):
     """Resolve special controls before falling back to the SQL column type."""
+    if column.name == "additional_user_ids":
+        return "owner_users"
     if reference_kind:
         return "reference"
     if column.name == "equipped_stat_modifiers":
@@ -580,6 +593,14 @@ def _json_value(column, value, path):
     """Preserve structured source metadata without accepting lossy or invalid JSON."""
     if not isinstance(value, list) or len(value) > 500:
         raise ApplicationValidationError(copy_text("catalogs.admin_contract._json_value.text_01", path=path))
+    if column.name == "additional_user_ids" and (
+        any(
+            not isinstance(item, str) or not re.fullmatch(r"[1-9][0-9]{0,18}", item) or int(item) >= 2**63
+            for item in value
+        )
+        or len(set(value)) != len(value)
+    ):
+        raise ApplicationValidationError("Выберите владельцев из списка без повторений.")
     try:
         encoded = json.dumps(value, allow_nan=False, ensure_ascii=False).encode("utf-8")
         if json.loads(encoded) != value:
@@ -639,6 +660,7 @@ def _cross_validate(kind, values):
     _validate_item(values)
 
 
+# pylint: disable-next=too-many-branches
 def _validate_item(values):
     """Keep storage capabilities consistent with the template and one another."""
     fields = values["fields"]
@@ -646,6 +668,10 @@ def _validate_item(values):
         raise ApplicationValidationError(copy_text("item_proposal.kind_required"))
     if (fields["catalog_kind"] == "unique") != (fields["owner_user_id"] is not None):
         raise ApplicationValidationError(copy_text("item_proposal.owner_required"))
+    if fields["catalog_kind"] != "unique" and fields["additional_user_ids"]:
+        raise ApplicationValidationError("Дополнительные владельцы доступны только уникальному предмету.")
+    if fields["owner_user_id"] is not None and str(fields["owner_user_id"]) in fields["additional_user_ids"]:
+        raise ApplicationValidationError("Основной владелец уже выбран.")
     if (fields["modifier_template_id"] is None) != (fields["modifier_kind"] is None):
         raise ApplicationValidationError(copy_text("catalogs.admin_contract._validate_item.text_01"))
     if fields["modifier_template_id"] is not None and fields["base_template_id"] is None:

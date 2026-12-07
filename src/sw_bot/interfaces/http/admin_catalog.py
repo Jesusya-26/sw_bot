@@ -49,7 +49,14 @@ class CatalogDeletion(BaseModel):
     impact_revision: Fingerprint | None = None
 
 
-FieldValue = TextValue | bool | dict[str, int] | Annotated[list[StageDraft], Field(max_length=500)] | None
+FieldValue = (
+    TextValue
+    | bool
+    | dict[str, int]
+    | Annotated[list[StageDraft], Field(max_length=500)]
+    | Annotated[list[str], Field(max_length=500)]
+    | None
+)
 PAGE_SIZE = 12
 MAX_PATCH_BYTES = 512_000
 ITEM_EDITOR_HIDDEN = {
@@ -244,6 +251,7 @@ def _patch_values(kind, patch, specs, previous):
     return result
 
 
+# pylint: disable-next=too-many-return-statements,too-many-branches
 def _convert_field(spec, value, previous):
     """Convert a form value to the contract expected by catalog administration."""
     if spec is None:
@@ -258,6 +266,7 @@ def _convert_field(spec, value, previous):
         "decimal",
         "equipment_stats",
         "stage_text",
+        "owner_users",
     }:
         raise HTTPException(422, "Измени это поле в основном меню управления.")
     if value is None:
@@ -265,6 +274,12 @@ def _convert_field(spec, value, previous):
     if field_type == "stage_text" and isinstance(value, list):
         known = {stage["code"]: stage for stage in previous or []}
         return [{**known.get(stage.code, {}), **stage.model_dump()} for stage in value]
+    if field_type == "owner_users":
+        if not isinstance(value, list) or any(
+            not isinstance(user_id, str) or not re.fullmatch(r"[1-9][0-9]{0,18}", user_id) for user_id in value
+        ):
+            raise HTTPException(422, "Выберите владельцев из списка.")
+        return value
     expected_type = {"boolean": bool, "equipment_stats": dict}.get(field_type, str)
     if not isinstance(value, expected_type):
         raise HTTPException(422, f"Проверь значение поля «{spec['label']}».")
@@ -496,7 +511,11 @@ async def catalog_delete(
 async def _reference_labels(catalogs, telegram_id, specs, values):
     """Display existing references through the same visibility checks as the lookup."""
     labels = await reference_labels(catalogs, telegram_id, specs, values)
-    return {path: next(iter(names.values())) for path, names in labels.items()}
+    types = {spec["path"]: spec["type"] for spec in specs}
+    return {
+        path: names if types.get(path) == "owner_users" else next(iter(names.values()))
+        for path, names in labels.items()
+    }
 
 
 def _review_access(specs, labels, fields):

@@ -40,7 +40,11 @@ async def _visible(connection, user_id, kind):
     if kind == "item":
         return sa.and_(
             db.ItemTemplate.is_active.is_(True),
-            sa.or_(db.ItemTemplate.catalog_kind != "unique", db.ItemTemplate.owner_user_id == user_id),
+            sa.or_(
+                db.ItemTemplate.catalog_kind != "unique",
+                db.ItemTemplate.owner_user_id == user_id,
+                sa.cast(db.ItemTemplate.additional_user_ids, sa.Text).contains(f'"{user_id}"'),
+            ),
         )
     model, _, _ = KINDS[kind]
     return model.is_active.is_(True) if hasattr(model, "is_active") else sa.true()

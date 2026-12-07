@@ -549,7 +549,7 @@ async def message_catalog_value(message, services, telegram_id, state, text):
             if not number.is_finite():
                 raise ValueError
             value = str(number)
-        elif spec["type"] == "json":
+        elif spec["type"] in {"json", "owner_users"}:
             value = json.loads(text, parse_constant=lambda _: (_ for _ in ()).throw(ValueError()))
         elif spec["type"] == "equipment_stats":
             value = parse_equipped_stat_modifiers(text, spec.get("stat_choices", []))

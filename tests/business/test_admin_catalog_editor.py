@@ -75,6 +75,29 @@ class MiniAppCatalogEditorTests(CatalogAdministrationFixture, unittest.IsolatedA
         self.assertEqual("2", saved["values"]["puppet_component_profile"]["units_per_installation"])
         self.assertEqual(3, saved["values"]["puppet_component_profile"]["slot_cost"])
 
+    async def test_unique_item_editor_accepts_multiple_selected_users(self):
+        item = await self.service.save_entry(
+            telegram_id=101,
+            kind="item",
+            values={
+                "fields": {
+                    "name": "Парная реликвия",
+                    "catalog_kind": "unique",
+                    "owner_user_id": 1,
+                    "description": "Одна модель для двух персонажей.",
+                    "weight": "1",
+                }
+            },
+        )
+        schema = await catalog_fields(self.request(), Response(), 101, "item")
+        spec = next(field for field in schema["fields"] if field["path"] == "fields.additional_user_ids")
+        self.assertEqual("owner_users", spec["type"])
+        body = {"entry_id": str(item["entry_id"]), "expected_revision": item["revision"]}
+        preview = await self.preview("item", {**body, "values": {"fields": {"additional_user_ids": ["2"]}}})
+        await self.save("item", preview["reviewed"])
+        saved = await self.service.get_entry(telegram_id=101, kind="item", entry_id=item["entry_id"])
+        self.assertEqual(["2"], saved["values"]["fields"]["additional_user_ids"])
+
     async def test_origin_catalog_fields_include_existing_types_and_roles(self):
         schema = await catalog_fields(self.request(), Response(), 101, "clan")
         spec = next(field for field in schema["fields"] if field["path"] == "fields.affiliation_kind")

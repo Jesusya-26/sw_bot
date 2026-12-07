@@ -15,7 +15,12 @@ async def reference_labels(catalogs, telegram_id, specs, *records):
         path = spec["path"]
         group, field = path.split(".", 1)
         choices = {str(choice["value"]): choice["label"] for choice in spec["choices"]}
-        selected = {(record.get(group) or {}).get(field) for record in records if record is not None}
+        selected = set()
+        for record in records:
+            if record is None:
+                continue
+            value = (record.get(group) or {}).get(field)
+            selected.update(value if isinstance(value, list) else [value])
         for key in map(str, selected - {None, ""}):
             if key in choices:
                 label = choices[key]

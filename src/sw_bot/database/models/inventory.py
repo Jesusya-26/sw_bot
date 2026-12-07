@@ -35,6 +35,11 @@ class ItemTemplate(DeclarativeBase):
         sa.CheckConstraint(
             "(catalog_kind = 'unique') = (owner_user_id IS NOT NULL)", name="item_templates_private_owner_valid"
         ),
+        sa.CheckConstraint(
+            "jsonb_typeof(additional_user_ids) = 'array' AND "
+            "(catalog_kind = 'unique' OR additional_user_ids = '[]'::jsonb)",
+            name="item_templates_additional_users_valid",
+        ).ddl_if(dialect="postgresql"),
         sa.CheckConstraint("weight >= 0", name="item_templates_weight_nonnegative"),
         sa.CheckConstraint(
             "equipment_group IN ('helmet','armor','backpack','eyewear','respirator','outfit','weights')",
@@ -63,7 +68,7 @@ class ItemTemplate(DeclarativeBase):
             name="item_templates_modifier_valid",
         ),
         sa.CheckConstraint(
-            "sealing_size_class IN ('small', 'regular', 'large')", name="item_templates_sealing_size_valid"
+            "sealing_size_class IN ('small', 'regular', 'large', 'huge')", name="item_templates_sealing_size_valid"
         ),
         sa.CheckConstraint(
             "(is_container AND (capacity IS NULL OR capacity > 0)) OR (NOT is_container AND capacity IS NULL)",
@@ -79,6 +84,7 @@ class ItemTemplate(DeclarativeBase):
     owner_user_id = sa.Column(
         sa.BigInteger(), sa.ForeignKey("auth.telegram_users.user_id", ondelete="RESTRICT"), nullable=True
     )
+    additional_user_ids = sa.Column(JSONB(none_as_null=True), nullable=False, server_default=sa.text("'[]'::jsonb"))
     category = sa.Column(item_category_enum, nullable=True)
     weight = sa.Column(DECIMAL_VALUE, nullable=True)
     price_ryo = sa.Column(sa.BigInteger(), nullable=True)
