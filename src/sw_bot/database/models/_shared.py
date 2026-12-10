@@ -60,7 +60,13 @@ COMBAT_TECHNIQUE_CLASSIFICATION_CHECK = (
     "(technique_type = 'support' AND technique_subtype IN "
     "('cloning', 'mode', 'concealment', 'maneuver', 'summon', 'genjutsu', 'terrain')) OR "
     "(technique_type = 'special' AND technique_subtype IN "
-    "('puppetry', 'sensory', 'medical', 'sealing'))))"
+    "('puppetry', 'sensory', 'medical', 'sealing')) OR "
+    "(technique_type = 'attack' AND technique_subtype IN "
+    "('attack_strike', 'attack_spear', 'attack_tempering', 'attack_projectile', "
+    "'attack_multiple_projectiles', 'attack_stream', 'attack_gust', 'attack_field', "
+    "'attack_throwing', 'attack_hound', 'attack_lasso')) OR "
+    "(technique_type = 'defense' AND technique_subtype IN "
+    "('defense_tempering', 'defense_wall', 'defense_dome', 'defense_half_dome'))))"
 )
 social_technique_category_enum = enum(
     SCHEMA_CORE, "social_technique_category_enum", "attack", "defense", "tactical", "flexible"

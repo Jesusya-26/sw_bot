@@ -527,6 +527,21 @@ technique_taxonomy.SUBTYPE_LABELS.text_07: Изменение ландшафта
 technique_taxonomy.SUBTYPE_LABELS.text_08: Техники кукловода
 technique_taxonomy.SUBTYPE_LABELS.text_09: Сенсорика
 technique_taxonomy.SUBTYPE_LABELS.text_10: Лечение
+technique_taxonomy.SUBTYPE_LABELS.text_11: Удар
+technique_taxonomy.SUBTYPE_LABELS.text_12: Копьё
+technique_taxonomy.SUBTYPE_LABELS.text_13: Закалка
+technique_taxonomy.SUBTYPE_LABELS.text_14: Снаряд
+technique_taxonomy.SUBTYPE_LABELS.text_15: Множество снарядов
+technique_taxonomy.SUBTYPE_LABELS.text_16: Поток
+technique_taxonomy.SUBTYPE_LABELS.text_17: Порыв
+technique_taxonomy.SUBTYPE_LABELS.text_18: Поле
+technique_taxonomy.SUBTYPE_LABELS.text_19: Метательная
+technique_taxonomy.SUBTYPE_LABELS.text_20: Пёс
+technique_taxonomy.SUBTYPE_LABELS.text_21: Лассо
+technique_taxonomy.SUBTYPE_LABELS.text_22: Закалка
+technique_taxonomy.SUBTYPE_LABELS.text_23: Стена
+technique_taxonomy.SUBTYPE_LABELS.text_24: Купол
+technique_taxonomy.SUBTYPE_LABELS.text_25: Полукупол
 editing.LABELS.text_01: Название в справочнике
 editing.LABELS.text_02: Вес одного экземпляра
 editing.LABELS.text_03: Способ размещения

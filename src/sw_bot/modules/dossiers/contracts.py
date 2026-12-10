@@ -282,7 +282,7 @@ def _object(value: Any, fields: tuple[str, ...], path: str, *, item: bool = Fals
             if name == "technique_type":
                 entry = normalize_type(entry)
             elif name == "technique_subtype":
-                entry = normalize_subtype(entry)
+                entry = normalize_subtype(entry, result.get("technique_type"))
             elif name == "attack_speed":
                 entry = normalize_attack_speed(entry)
             if name in ENUMS:

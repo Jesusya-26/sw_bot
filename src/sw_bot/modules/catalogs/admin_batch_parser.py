@@ -192,14 +192,14 @@ def _normalize_combat_fields(fields):
     subtype = normalize_subtype(value)
     if isinstance(subtype, str) and subtype in SUBTYPE_TYPES:
         explicit = fields.get("technique_subtype")
-        if explicit is not None and normalize_subtype(explicit) != subtype:
+        if explicit is not None and normalize_subtype(explicit, SUBTYPE_TYPES[subtype]) != subtype:
             raise ApplicationValidationError(copy_text("catalogs.admin_batch_parser._values.text_10"))
         fields["technique_subtype"] = subtype
         fields["technique_type"] = SUBTYPE_TYPES[subtype]
     elif value is not None:
         fields["technique_type"] = normalize_type(value)
     if fields.get("technique_subtype") is not None:
-        fields["technique_subtype"] = normalize_subtype(fields["technique_subtype"])
+        fields["technique_subtype"] = normalize_subtype(fields["technique_subtype"], fields.get("technique_type"))
         fields.setdefault("technique_type", SUBTYPE_TYPES.get(fields["technique_subtype"]))
 
 

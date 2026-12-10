@@ -21,6 +21,21 @@ SUBTYPE_LABELS = {
     "medical": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_10"),
     "craft": copy_text("presentation.text_46"),
     "sealing": copy_text("display_values.text_12"),
+    "attack_strike": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_11"),
+    "attack_spear": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_12"),
+    "attack_tempering": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_13"),
+    "attack_projectile": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_14"),
+    "attack_multiple_projectiles": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_15"),
+    "attack_stream": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_16"),
+    "attack_gust": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_17"),
+    "attack_field": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_18"),
+    "attack_throwing": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_19"),
+    "attack_hound": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_20"),
+    "attack_lasso": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_21"),
+    "defense_tempering": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_22"),
+    "defense_wall": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_23"),
+    "defense_dome": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_24"),
+    "defense_half_dome": copy_text("technique_taxonomy.SUBTYPE_LABELS.text_25"),
 }
 SUBTYPE_TYPES = {
     "cloning": "support",
@@ -35,6 +50,8 @@ SUBTYPE_TYPES = {
     "medical": "special",
     "craft": "special",
     "sealing": "special",
+    **{code: "attack" for code in SUBTYPE_LABELS if code.startswith("attack_")},
+    **{code: "defense" for code in SUBTYPE_LABELS if code.startswith("defense_")},
 }
 SOURCE_URLS = (
     "https://telegra.ph/Klassifikaciya-tehnik-Vspomogatelnye-tehniki-08-28",
@@ -57,11 +74,11 @@ def normalize_type(value):
     return aliases.get(key, key)
 
 
-def normalize_subtype(value):
+def normalize_subtype(value, technique_type=None):
     """Normalize source headings and their common singular forms."""
     if not isinstance(value, str):
         return value
-    aliases = {_key(label): code for code, label in SUBTYPE_LABELS.items()}
+    aliases = {_key(label): code for code, label in SUBTYPE_LABELS.items() if label != "Закалка"}
     aliases.update(
         {
             "режим": "mode",
@@ -73,6 +90,8 @@ def normalize_subtype(value):
         }
     )
     key = _key(value)
+    if key == "закалка" and technique_type in ("attack", "defense"):
+        return f"{technique_type}_tempering"
     return aliases.get(key, key)
 
 

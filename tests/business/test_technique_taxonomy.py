@@ -136,6 +136,36 @@ class TechniqueTaxonomyTests(unittest.TestCase):
                         )
                     )
 
+    def test_attack_and_defense_subtypes_are_scoped_to_their_parent(self):
+        attack = (
+            "attack_strike",
+            "attack_spear",
+            "attack_tempering",
+            "attack_projectile",
+            "attack_multiple_projectiles",
+            "attack_stream",
+            "attack_gust",
+            "attack_field",
+            "attack_throwing",
+            "attack_hound",
+            "attack_lasso",
+        )
+        defense = ("defense_tempering", "defense_wall", "defense_dome", "defense_half_dome")
+        for parent, subtypes in (("attack", attack), ("defense", defense)):
+            snapshot = DossierSnapshot.from_dict(
+                {"techniques": [{"kind": "combat", "name": "Техника", "technique_type": parent}]}
+            )
+            offered = set(dict(choices_for(snapshot, "techniques.0.technique_subtype")).values())
+            self.assertTrue(set(subtypes) <= offered)
+            for subtype in subtypes:
+                with self.subTest(parent=parent, subtype=subtype):
+                    validate_classification(parent, subtype)
+                    with self.assertRaises(ValueError):
+                        validate_classification("defense" if parent == "attack" else "attack", subtype)
+        self.assertEqual(normalize_subtype("Закалка", "attack"), "attack_tempering")
+        self.assertEqual(normalize_subtype("Закалка", "defense"), "defense_tempering")
+        self.assertEqual(normalize_subtype("Закалка"), "закалка")
+
 
 if __name__ == "__main__":
     unittest.main()
