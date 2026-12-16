@@ -44,6 +44,90 @@ class ShinobipassTests(unittest.IsolatedAsyncioTestCase):
             operation_key=key,
         )
 
+    async def test_sway_timer_gate_releases_and_outbox(self):
+        from sw_bot.modules.notifications.service import NotificationService
+        from sw_bot.modules.shinobipass import publications
+
+        service = self.service.content
+        worker = NotificationService(self.manager)
+
+        async def allowed(uid):
+            return await service.feature_available(telegram_id=100 + uid, feature_key="sway")
+
+        self.assertTrue(await allowed(3))
+        self.assertFalse(await allowed(2))
+        when = datetime.now(timezone.utc) + timedelta(days=1)
+        fields = dict(
+            telegram_id=103,
+            title="SWAY",
+            body="Привет",
+            kind="early_access",
+            feature_key="sway",
+            operation_key="sway-pass",
+            publish_at=when.isoformat(),
+            audience="pass",
+        )
+        post = await service.publish(**fields)
+        cid = post["content_id"]
+        await service.publish(**fields)
+        self.assertFalse(await allowed(2))
+        self.assertEqual(await service.list(telegram_id=102), [])
+        with self.assertRaises(ApplicationValidationError):
+            await service.get(telegram_id=102, content_id=cid)
+        with self.assertRaises(ApplicationValidationError):
+            await service.release(telegram_id=103, content_id=cid)
+        self.assertFalse(await worker.claim_batch())
+        await self.grant()
+        with self.manager.engine.begin() as conn:
+            conn.execute(sa.update(db.ShinobipassContent).values(publish_at=when - timedelta(days=2)))
+            conn.execute(sa.update(db.TelegramUser).where(db.TelegramUser.user_id == 5).values(is_blocked=True))
+        self.assertTrue(await allowed(1))
+        self.assertTrue(await allowed(2))
+        self.assertFalse(await allowed(4))
+        jobs = [job for job in await worker.claim_batch() if job.event_type == publications.EVENT]
+        self.assertEqual({job.telegram_id for job in jobs}, {101, 102, 103})
+        delivered = []
+
+        async def sender(job):
+            delivered.append(job.payload["body"])
+
+        with self.manager.engine.begin() as conn:
+            conn.execute(sa.delete(db.ShinobipassMembership))
+        for job in jobs:
+            await worker.deliver(job, sender)
+        self.assertEqual(delivered, ["Привет", "Привет"])
+        self.assertFalse(await allowed(1))
+        await service.release(telegram_id=103, content_id=cid)
+        self.assertTrue(await allowed(4))
+        self.assertEqual([j.telegram_id for j in await worker.claim_batch()], [104])
+        await service.remove(telegram_id=103, content_id=cid)
+        self.assertFalse(await allowed(2))
+        self.assertTrue(await allowed(3))
+        await service.publish(**{**fields, "operation_key": "admin-sway", "publish_at": None, "audience": "admins"})
+        self.assertEqual(await service.list(telegram_id=104), [])
+        self.assertEqual({j.telegram_id for j in await worker.claim_batch()}, {102, 103})
+
+    async def test_cancelled_timer_and_public_post(self):
+        from sw_bot.modules.notifications.service import NotificationService
+
+        worker = NotificationService(self.manager)
+        service = self.service.content
+        fields = dict(
+            telegram_id=103, title="🌿", body="Привет", kind="exclusive", audience="all", operation_key="notice"
+        )
+        with self.assertRaises(ApplicationValidationError):
+            await service.publish(**fields, publish_at="2000-01-01T10:00:00+03:00")
+        with self.assertRaises(ApplicationValidationError):
+            await service.publish(**fields, entities=[dict(type="bold", offset=1, length=1)])
+        post = await service.publish(**fields, publish_at="2099-01-01T10:00:00+03:00")
+        await service.remove(telegram_id=103, content_id=post["content_id"])
+        with self.manager.engine.begin() as conn:
+            conn.execute(sa.update(db.ShinobipassContent).values(publish_at=None))
+        self.assertFalse(await worker.claim_batch())
+        await service.publish(**{**fields, "operation_key": "public"})
+        self.assertEqual(len(await worker.claim_batch()), 5)
+        self.assertFalse((await service.list(telegram_id=101))[0]["locked"])
+
     async def test_free_account_and_current_administrators(self):
         self.assertFalse((await self.service.status(telegram_id=101)).active)
         for telegram_id in (102, 103):

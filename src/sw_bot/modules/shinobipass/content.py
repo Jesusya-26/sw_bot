@@ -7,13 +7,9 @@ import sqlalchemy as sa
 from sw_bot.application.errors import ApplicationValidationError, ConflictError
 from sw_bot.database import models as db
 from sw_bot.messages import text as copy_text
+from sw_bot.modules.shinobipass import publications as pubs
 from sw_bot.modules.shinobipass.access import aware, membership_status, utcnow
 from sw_bot.shared.errors.common import AccessDeniedError, EntityNotFoundById
-
-
-def _released(row):
-    """Only an explicitly released early-access entry becomes public."""
-    return row["kind"] == "early_access" and row["released_at"] is not None and aware(row["released_at"]) <= utcnow()
 
 
 def _validate_publication(title, body, kind, operation_key, feature_key):
@@ -44,8 +40,20 @@ class PassContentService:
     async def list(self, *, telegram_id: int, offset: int = 0, limit: int = 10):
         """Return bounded teasers without copying protected body text into free responses."""
         async with self._operations.by_telegram_id(telegram_id) as operation:
-            active = (await membership_status(operation.connection, operation.actor.user_id)).active
+            actor = operation.actor
+            active = (await membership_status(operation.connection, actor.user_id)).active
+            visible = [db.ShinobipassContent.removed_at.is_(None)]
+            if not actor.is_superadmin:
+                visible.append(pubs.due(utcnow()))
+                if not actor.admin_village_ids:
+                    visible.append(
+                        sa.or_(
+                            db.ShinobipassContent.audience != "admins", db.ShinobipassContent.released_at.is_not(None)
+                        )
+                    )
             columns = [
+                db.ShinobipassContent.audience,
+                db.ShinobipassContent.publish_at,
                 db.ShinobipassContent.content_id,
                 db.ShinobipassContent.title,
                 db.ShinobipassContent.kind,
@@ -56,7 +64,7 @@ class PassContentService:
                 (
                     await operation.connection.execute(
                         sa.select(*columns)
-                        .where(db.ShinobipassContent.removed_at.is_(None))
+                        .where(*visible)
                         .order_by(db.ShinobipassContent.content_id.desc())
                         .offset(max(0, offset))
                         .limit(min(11, max(1, limit)))
@@ -65,7 +73,9 @@ class PassContentService:
                 .mappings()
                 .all()
             )
-            return [{**dict(row), "locked": not (active or _released(row))} for row in rows]
+            return [
+                {**dict(row), "locked": not (active or row["released_at"] or row["audience"] == "all")} for row in rows
+            ]
 
     @staticmethod
     async def _load(connection, content_id, *, lock=False):
@@ -82,29 +92,45 @@ class PassContentService:
         """Recheck access even when a user reuses a direct callback from an earlier term."""
         async with self._operations.by_telegram_id(telegram_id) as operation:
             row = await self._load(operation.connection, content_id)
-            if not (_released(row) or (await membership_status(operation.connection, operation.actor.user_id)).active):
+            if not await pubs.can_read(operation, row):
                 raise ApplicationValidationError(copy_text("shinobipass.required"))
             return dict(row)
 
     async def publish(
-        self, *, telegram_id: int, title: str, body: str, kind: str, operation_key: str, feature_key: str | None = None
+        self,
+        *,
+        telegram_id: int,
+        title: str,
+        body: str,
+        kind: str,
+        operation_key: str,
+        feature_key: str | None = None,
+        audience="pass",
+        publish_at=None,
+        entities=None,
     ):
         """Publish literal text once after an authenticated superadmin confirmation."""
         # pylint: disable=too-many-arguments
         _validate_publication(title, body, kind, operation_key, feature_key)
+        if audience not in pubs.AUDIENCES:
+            raise ApplicationValidationError("Выберите аудиторию.")
+        when = pubs.schedule(publish_at)
+        entities = [] if entities is None else entities
+        pubs.validate_entities(title + "\n" + body, entities)
         async with self._operations.by_telegram_id(telegram_id, lock_user=True) as operation:
-            conn, actor = operation.connection, operation.actor
-            self._require_admin(actor)
+            self._require_admin(operation.actor)
             values = {
-                "title": title.strip(),
-                "body": body.strip(),
+                "title": title,
+                "audience": audience,
+                "entities": entities,
+                "body": body,
                 "kind": kind,
                 "feature_key": feature_key,
-                "actor_user_id": actor.user_id,
+                "actor_user_id": operation.actor.user_id,
             }
             previous = (
                 (
-                    await conn.execute(
+                    await operation.connection.execute(
                         sa.select(db.ShinobipassContent.__table__).where(
                             db.ShinobipassContent.operation_key == operation_key
                         )
@@ -114,15 +140,19 @@ class PassContentService:
                 .one_or_none()
             )
             if previous is not None:
-                if any(previous[key] != value for key, value in values.items()):
+                if aware(previous["publish_at"]) != when or any(
+                    previous[key] != value for key, value in values.items()
+                ):
                     raise ConflictError(copy_text("shinobipass.retry_conflict"))
                 return dict(previous)
+            if when and when <= utcnow():
+                raise ApplicationValidationError("Время публикации уже прошло. Укажите будущее время.")
             if (
                 feature_key is not None
                 and (
-                    await conn.execute(
+                    await operation.connection.execute(
                         sa.select(db.ShinobipassContent.content_id).where(
-                            db.ShinobipassContent.feature_key == feature_key
+                            db.ShinobipassContent.feature_key == feature_key, db.ShinobipassContent.removed_at.is_(None)
                         )
                     )
                 ).first()
@@ -130,15 +160,22 @@ class PassContentService:
                 raise ApplicationValidationError(copy_text("shinobipass.feature_exists"))
             row = (
                 (
-                    await conn.execute(
+                    await operation.connection.execute(
                         sa.insert(db.ShinobipassContent)
-                        .values(**values, operation_key=operation_key)
+                        .values(
+                            **values,
+                            operation_key=operation_key,
+                            publish_at=when,
+                            released_at=utcnow() if audience == "all" and kind == "early_access" and not when else None,
+                        )
                         .returning(*db.ShinobipassContent.__table__.c)
                     )
                 )
                 .mappings()
                 .one()
             )
+            if when is None:
+                await pubs.queue(operation.connection, row)
             return dict(row)
 
     @staticmethod
@@ -154,12 +191,15 @@ class PassContentService:
             row = await self._load(operation.connection, content_id, lock=True)
             if row["kind"] != "early_access":
                 raise ApplicationValidationError(copy_text("shinobipass.not_early_content"))
+            if row["publish_at"] and aware(row["publish_at"]) > utcnow():
+                raise ApplicationValidationError("Сначала дождитесь публикации.")
             if row["released_at"] is None:
                 await operation.connection.execute(
                     sa.update(db.ShinobipassContent)
                     .where(db.ShinobipassContent.content_id == content_id)
                     .values(released_at=utcnow())
                 )
+                await pubs.queue(operation.connection, {**row, "released_at": utcnow()})
 
     async def remove(self, *, telegram_id: int, content_id: int):
         """Retire a publication and its early feature without deleting its history."""
@@ -174,18 +214,4 @@ class PassContentService:
     async def feature_available(self, *, telegram_id: int, feature_key: str):
         """Gate registered future features; their ordinary resource permissions still apply."""
         async with self._operations.by_telegram_id(telegram_id) as operation:
-            row = (
-                (
-                    await operation.connection.execute(
-                        sa.select(db.ShinobipassContent.__table__).where(
-                            db.ShinobipassContent.feature_key == feature_key, db.ShinobipassContent.removed_at.is_(None)
-                        )
-                    )
-                )
-                .mappings()
-                .one_or_none()
-            )
-            return bool(
-                row
-                and (_released(row) or (await membership_status(operation.connection, operation.actor.user_id)).active)
-            )
+            return await pubs.feature_enabled(operation, feature_key)

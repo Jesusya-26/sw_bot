@@ -113,3 +113,11 @@
   .admin-pass-pager { justify-content: flex-start; }
   .admin-pass-field :is(input, select, textarea) { font-size: 1rem; }
 }
+
+.admin-pass-sample { min-width: 0; padding: 12px; border-left: 3px solid var(--admin-border); }
+.admin-pass-sample small { color: var(--admin-muted); }
+.admin-pass-body { overflow-wrap: anywhere; }
+.admin-pass-body a { color: inherit; text-decoration: underline; }
+.admin-pass-body mark { color: inherit; background: var(--admin-raised); border: 1px dashed var(--admin-muted); }
+.admin-pass-body code { white-space: pre-wrap; }
+.admin-pass-toolbar > .admin-pass-field { flex-basis: 100%; }

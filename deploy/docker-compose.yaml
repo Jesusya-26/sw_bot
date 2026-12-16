@@ -117,6 +117,7 @@ services:
     environment:
       <<: *app-env
       CONFIG_PATH: /app/config.yaml
+      SWAY_BOT_SECRET: ${SWAY_BOT_SECRET:-}
       WORLD_MAP_3D_ENABLED: ${WORLD_MAP_3D_ENABLED:-1}
     volumes:
       - ./configs/api.yaml:/app/config.yaml:ro
@@ -136,6 +137,8 @@ services:
     environment:
       <<: *app-env
       CONFIG_PATH: /app/config.bot.yaml
+      SWAY_BOT_SECRET: ${SWAY_BOT_SECRET:-}
+      SWAY_INTERNAL_URL: ${SWAY_INTERNAL_URL:-}
       DOSSIER_EDITOR_URL: ${DOSSIER_EDITOR_URL:-}
     volumes:
       - ./configs/bot.yaml:/app/config.bot.yaml:ro

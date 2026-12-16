@@ -10,10 +10,12 @@ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 from sw_bot.interfaces.telegram.handlers.shinobipass_common import configured_model_url, date_label
 from sw_bot.interfaces.telegram.observability.metrics import WorkerMetrics
 from sw_bot.interfaces.telegram.presentation import split_text
+from sw_bot.interfaces.telegram.publication_text import parts
 from sw_bot.interfaces.telegram.style import card, formatted_parts
 from sw_bot.messages import text as copy_text
 from sw_bot.modules.notifications import events
 from sw_bot.modules.notifications.service import PermanentDeliveryError, RetryableDeliveryError
+from sw_bot.modules.shinobipass.publications import EVENT
 from sw_bot.observability.utils import exception_fields
 
 
@@ -134,6 +136,10 @@ def make_sender(bot):
             text = split_text(text, limit - 1)[0].rstrip() + "…"
         text += hint
         try:
+            if event_type == EVENT:
+                for text, entities in parts(job.payload):
+                    await bot.send_message(job.telegram_id, text=text, entities=entities, parse_mode=None)
+                return
             await bot.send_message(job.telegram_id, **formatted_parts(text)[0], reply_markup=markup)
         except TelegramRetryAfter as exc:
             raise RetryableDeliveryError(exc.retry_after) from exc

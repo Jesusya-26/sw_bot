@@ -65,6 +65,17 @@ class SchemaContractTest(unittest.TestCase):
         }
         self.assertTrue(expected.issubset(self.metadata.tables))
 
+    def test_publication_schedule_and_audience_are_separate_from_formatting(self):
+        content = self.metadata.tables["auth.shinobipass_content"]
+        self.assertIsInstance(content.c.entities.type, postgresql.JSONB)
+        self.assertFalse(content.c.entities.nullable)
+        self.assertFalse(content.c.audience.nullable)
+        self.assertTrue(content.c.publish_at.type.timezone)
+        self.assertTrue(content.c.queued_at.type.timezone)
+        live = next(index for index in content.indexes if index.name == "shinobipass_live_feature")
+        self.assertTrue(live.unique)
+        self.assertEqual("removed_at IS NULL", str(live.dialect_options["postgresql"]["where"]))
+
     def test_one_active_character_index_is_partial_and_unique(self) -> None:
         character = self.metadata.tables["shinobi.characters"]
         index = next(item for item in character.indexes if item.name == "characters_one_active_per_user_idx")
@@ -139,6 +150,8 @@ class SchemaContractTest(unittest.TestCase):
         ]
         self.assertEqual(
             {
+                # Telegram message entities retain UTF-16 offsets and formatting metadata.
+                "auth.shinobipass_content.entities",
                 "inventory.item_modifications.properties",
                 # A validated stat-code map; current character values remain separate typed rows.
                 "inventory.item_templates.equipped_stat_modifiers",

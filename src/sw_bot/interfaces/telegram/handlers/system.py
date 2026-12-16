@@ -1,6 +1,6 @@
 """System Telegram bot handlers."""
 
-from aiogram import Router
+from aiogram import F, Router
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import Message
 
@@ -11,12 +11,16 @@ from sw_bot.interfaces.telegram.text import send_text
 from sw_bot.messages import text as copy_text
 from sw_bot.modules.system import service as system_logic
 
+from . import sway
 from .application import show_start
 from .world_map import show_world_map
 
 
 async def start(message: Message, services, command: CommandObject) -> None:
     """Open the atlas from its deep link or continue the normal bot onboarding."""
+    if message.chat.type == "private" and (command.args or "").startswith("sway_"):
+        await sway.show_request(message, command.args or "", services)
+        return
     if command.args == "map" and message.chat.type == "private":
         await show_world_map(message)
         return
@@ -86,6 +90,7 @@ def create_router() -> Router:
     """Each dispatcher owns fresh routers; aiogram routers cannot be shared."""
     router = Router(name="system")
     router.message.register(start, CommandStart())
+    router.callback_query.register(sway.confirm, F.data.startswith("sway_"))
     router.message.register(ping, Command("ping"))
     router.message.register(ping_db, Command("ping_db"))
     return router

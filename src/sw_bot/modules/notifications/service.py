@@ -1,7 +1,7 @@
 """Leased, at-least-once notification delivery outside game transactions."""
 
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -18,6 +18,7 @@ from sw_bot.database.models import (
     VillageAdmin,
 )
 from sw_bot.modules.notifications import events
+from sw_bot.modules.shinobipass import publications
 from sw_bot.modules.shinobipass.access import membership_status, utcnow
 
 
@@ -71,6 +72,7 @@ class NotificationService:
         lease = now + timedelta(minutes=2)
         jobs = []
         async with self._manager.transaction() as connection:
+            await publications.queue_due(connection)
             rows = (
                 (
                     await connection.execute(
@@ -151,6 +153,13 @@ class NotificationService:
 
     async def deliver(self, job: Delivery, sender) -> bool:
         """Send outside the transaction and persist the transport outcome against the claim."""
+        if job.event_type == publications.EVENT:
+            async with self._manager.transaction() as connection:
+                payload = await publications.delivery_content(connection, job)
+            if payload is None:
+                await self.schedule_retry(job, PermanentDeliveryError("Publication unavailable"), permanent=True)
+                return False
+            job = replace(job, payload=payload)
         if job.event_type == "questionnaire_submitted" and not await self._can_deliver_questionnaire(job):
             await self.schedule_retry(
                 job, PermanentDeliveryError("Questionnaire review access expired"), permanent=True

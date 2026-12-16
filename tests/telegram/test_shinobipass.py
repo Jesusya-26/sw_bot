@@ -99,6 +99,39 @@ class ShinobipassFlowTests(IsolatedAsyncioTestCase):
         await self.route(["post", str(post["content_id"])], telegram_id=101)
         self.assertIn("Описание раннего доступа", self.message.answer.call_args.args[0])
 
+    async def test_publication_format_and_schedule(self):
+        from aiogram.types import MessageEntity
+
+        from sw_bot.interfaces.telegram.notifications import make_sender
+        from sw_bot.interfaces.telegram.publication_text import parts, units
+
+        await self.route(["new", "early_access", "admins", "later"])
+        prefix = "20.12.2099 12:45\nsway\n"
+        body = "🌀 Вход\n  Открыть"
+        self.message.entities = [
+            MessageEntity(
+                type="text_link", url="https://sway.jesusya.org", offset=units(prefix + "🌀 Вход\n  "), length=7
+            )
+        ]
+        await self.input(prefix + body)
+        await self.confirm()
+        entry = (await self.services.shinobipass.content.list(telegram_id=103))[0]
+        self.assertEqual(entry["publish_at"].hour, 9)
+        self.assertEqual(entry["audience"], "admins")
+        payload = await self.services.shinobipass.content.get(telegram_id=103, content_id=entry["content_id"])
+        bot = SimpleNamespace(send_message=AsyncMock())
+        await make_sender(bot)(
+            SimpleNamespace(telegram_id=102, event_type="pass_publication", payload=payload, request_id=None)
+        )
+        kwargs = bot.send_message.call_args.kwargs
+        self.assertEqual(kwargs["text"], body)
+        self.assertEqual(kwargs["entities"][0].extract_from(body), "Открыть")
+        self.assertEqual(kwargs["entities"][0].url, "https://sway.jesusya.org")
+        long = "🌿" * 9000
+        chunks = list(parts(dict(title="A", body=long, entities=[dict(type="bold", offset=2, length=units(long))])))
+        self.assertEqual("".join(c[0] for c in chunks), "A\n" + long)
+        self.assertEqual(sum(c[1][0].length for c in chunks), units(long))
+
     async def test_appearance_editor_persists_literal_fields(self):
         with self.assertRaises(ApplicationValidationError):
             await self.route(["appearance", "11"], telegram_id=101)

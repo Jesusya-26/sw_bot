@@ -70,6 +70,27 @@ class AdminPassContentTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(expected, start["status"], data)
         return json.loads(data) if data else None
 
+    async def test_scheduled_form_with_styles(self):
+        fields = dict(
+            title="A",
+            body="🌿 привет",
+            audience="admins",
+            kind="exclusive",
+            operation_key="b" * 32,
+            publish_at="2099-01-01T12:15+03:00",
+            entities=[dict(type="bold", offset=5, length=6)],
+        )
+        result = await self.request(method="POST", body=fields)
+        self.assertEqual(result["entities"][0]["offset"], 5)
+        self.assertEqual(result["audience"], "admins")
+        self.assertTrue(result["publish_at"])
+        await self.request(method="POST", body={**fields, "audience": "wrong"}, expected=422)
+        await self.request(
+            method="POST",
+            body={**fields, "entities": [dict(type="text_link", url="javascript:1", offset=2, length=2)]},
+            expected=422,
+        )
+
     async def test_publish_preview_data_release_and_withdraw(self):
         fields = {
             "title": "Новое оформление досье",

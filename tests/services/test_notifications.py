@@ -9,6 +9,8 @@ from tests.services.test_read_access import ReadAccessFixture
 
 
 class NotificationTests(ReadAccessFixture):
+    extra_tables = ("auth.shinobipass_content",)
+
     async def test_server_requested_retry_delay_is_respected(self):
         module = importlib.import_module("sw_bot.modules.notifications.service")
         job = (await self.service.claim_batch())[0]

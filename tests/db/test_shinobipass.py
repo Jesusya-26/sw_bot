@@ -70,15 +70,51 @@ class ShinobipassPostgresTests(unittest.IsolatedAsyncioTestCase):
         await self.admin.execute(f'DROP DATABASE IF EXISTS "{self.name}"')
         await self.admin.close()
 
+    async def test_two_workers_claim_a_scheduled_publication_once(self):
+        from sw_bot.modules.notifications.service import NotificationService
+
+        reader = self.service.content
+        worker = NotificationService(migration_fixture.PostgresManager(self.engine))
+        fields = dict(
+            telegram_id=73002,
+            title="SWAY",
+            body="Hello",
+            feature_key="sway",
+            kind="early_access",
+            audience="all",
+            operation_key="once",
+            publish_at=(datetime.now(timezone.utc) + timedelta(days=1)).isoformat(),
+        )
+        await reader.publish(**fields)
+        await reader.publish(**fields)
+        self.assertFalse(await reader.feature_available(telegram_id=73001, feature_key="sway"))
+        async with self.engine.begin() as conn:
+            await conn.execute(
+                sa.update(db.ShinobipassContent).values(publish_at=datetime.now(timezone.utc) - timedelta(minutes=1))
+            )
+        seen = []
+
+        async def send(job):
+            seen.append((job.telegram_id, job.payload["body"]))
+
+        await asyncio.gather(worker.run_once(send), worker.run_once(send))
+        self.assertEqual(sorted(seen), [(73001, "Hello"), (73002, "Hello"), (73003, "Hello")])
+        self.assertTrue(await reader.feature_available(telegram_id=73001, feature_key="sway"))
+        self.assertEqual(await worker.run_once(send), 0)
+
     async def test_upgrade_downgrade_retains_game_records(self):
         revision = importlib.import_module(REVISION)
         editor = importlib.import_module(EDITOR_REVISION)
         standard = importlib.import_module(DEFAULT_APPEARANCE_REVISION)
+        publications = importlib.import_module(
+            "sw_bot.database.migrations.versions.2026-12-16_3ab7c481d901_publication_schedule"
+        )
         async with self.engine.begin() as conn:
 
             def verify_and_downgrade(sync):
                 context = MigrationContext.configure(sync)
                 with Operations.context(context):
+                    publications.downgrade()
                     standard.downgrade()
                     editor.downgrade()
                     revision.downgrade()
@@ -93,6 +129,7 @@ class ShinobipassPostgresTests(unittest.IsolatedAsyncioTestCase):
                     revision.upgrade()
                     editor.upgrade()
                     standard.upgrade()
+                    publications.upgrade()
                 for model in (
                     db.ShinobipassMembership,
                     db.ShinobipassAction,

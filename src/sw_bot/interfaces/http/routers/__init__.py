@@ -1,6 +1,6 @@
 """Explicit HTTP router registration."""
 
-from . import system
+from . import sway, system
 from .routers import routers_list
 
 list_of_routers = routers_list

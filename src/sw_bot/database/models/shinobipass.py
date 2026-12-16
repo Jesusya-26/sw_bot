@@ -65,7 +65,10 @@ class ShinobipassContent(DeclarativeBase):
     __tablename__ = "shinobipass_content"
     __table_args__ = (
         sa.UniqueConstraint("operation_key", name="shinobipass_content_operation_key"),
-        sa.UniqueConstraint("feature_key", name="shinobipass_content_feature_key"),
+        sa.Index(
+            "shinobipass_live_feature", "feature_key", unique=True, postgresql_where=sa.text("removed_at IS NULL")
+        ),
+        sa.CheckConstraint("audience IN ('admins','pass','all')", name="shinobipass_audience"),
         sa.CheckConstraint("kind IN ('exclusive', 'early_access')", name="shinobipass_content_kind"),
         sa.CheckConstraint("feature_key IS NULL OR kind = 'early_access'", name="shinobipass_content_feature_kind"),
         {"schema": "auth"},
@@ -75,6 +78,10 @@ class ShinobipassContent(DeclarativeBase):
     title = sa.Column(sa.String(160), nullable=False)
     body = sa.Column(sa.Text(), nullable=False)
     kind = sa.Column(sa.String(16), nullable=False)
+    audience = sa.Column(sa.String(8), nullable=False, server_default="pass")
+    entities = sa.Column(JSONB, nullable=False, server_default=sa.text("'[]'"))
+    publish_at = sa.Column(TIMESTAMP_TZ, nullable=True)
+    queued_at = sa.Column(TIMESTAMP_TZ, nullable=True)
     feature_key = sa.Column(sa.String(96), nullable=True)
     operation_key = sa.Column(sa.String(128), nullable=False)
     released_at = sa.Column(TIMESTAMP_TZ, nullable=True)
