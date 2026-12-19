@@ -40,7 +40,7 @@ async def profile_fields(message, services, telegram_id, state):
         else ["rank_id", "clan_id", "status"]
     )
     actor = await services.identity.get_actor(telegram_id=telegram_id)
-    if payload["mode"] == "status" and actor.is_superadmin:
+    if actor.is_superadmin:
         fields.append("village_id")
     values = [(LABELS[field], field) for field in fields] + [
         (copy_text("form_batch_changes._input.text_02"), "confirm")

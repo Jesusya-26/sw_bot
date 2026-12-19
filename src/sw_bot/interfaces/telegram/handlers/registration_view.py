@@ -24,6 +24,8 @@ async def registration_description(services, telegram_id, data):
             if clan.get("affiliation_kind") == "role"
             else copy_text("registration.registration_description.text_03", name=clan["name"])
         )
+        if clan.get("village_id") not in (None, data["village_id"]):
+            lines.append(copy_text("registration.foreign_origin"))
     else:
         bonus = data.get("clanless_bonus_kind")
         lines.append(copy_text("registration.registration_description.text_04"))

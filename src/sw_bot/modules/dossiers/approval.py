@@ -37,7 +37,7 @@ from sw_bot.modules.dossiers.inventory_preflight import validate_inventory_prefl
 from sw_bot.modules.registration.access import (
     bind_registration_links,
     registration_for_request,
-    require_clan_for_village,
+    require_existing_clan,
     require_registration_references,
     require_role_slot,
 )
@@ -60,7 +60,7 @@ async def _check_import_origin(connection, registration, village, clan_id, corre
     if village != registration.village_id or clan_id is None or clan_id == registration.clan_id:
         require_registration_references(registration, village_id=village, clan_id=clan_id)
         return
-    await require_clan_for_village(connection, clan_id, village)
+    await require_existing_clan(connection, clan_id)
     if correction != _clan_correction(registration, clan_id):
         raise ApplicationValidationError(copy_text("registration.dossier_confirm_clan_required"))
 
@@ -77,7 +77,7 @@ async def import_clan_correction(connection, actor, row, payload):
     clan_id = await resolve(connection, "clan", profile["clan"], "profile.clan", resolutions)
     if village != registration.village_id or clan_id is None or clan_id == registration.clan_id:
         raise ApplicationValidationError(copy_text("registration.dossier_confirm_clan_unavailable"))
-    await require_clan_for_village(connection, clan_id, village)
+    await require_existing_clan(connection, clan_id)
     return _clan_correction(registration, clan_id)
 
 

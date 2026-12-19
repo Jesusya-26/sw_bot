@@ -123,7 +123,7 @@ class RegistrationService:
             await registration_village(connection, village_id)
             if clan_id is not None:
                 clan = await one(connection, db.Clan, db.Clan.clan_id == clan_id)
-                if clan is None or clan["village_id"] not in {None, village_id}:
+                if clan is None:
                     raise ApplicationValidationError(
                         copy_text("registration.access.validate_registration_decision.text_06")
                     )

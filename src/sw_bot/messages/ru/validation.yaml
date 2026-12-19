@@ -412,7 +412,7 @@ registration.access.normalize_registration.text_01: Выберите клан и
 registration.access.require_import_registration.text_01: Сначала получите одобрение анкеты и происхождения персонажа.
   После этого можно загрузить досье.
 registration.access.require_import_registration.text_02: Одобренная деревня больше не доступна для регистрации.
-registration.access.require_import_registration.text_03: Одобренный клан больше не доступен в выбранной деревне.
+registration.access.require_import_registration.text_03: Одобренное происхождение больше не найдено в справочнике.
 registration.access.registration_for_request.text_01: Не найдены данные первоначального досье. Обратитесь к администратору.
 registration.access.bind_registration_links.text_01: Ссылки досье не совпадают с одобренными анкетой и происхождением.
   Сначала подайте исправленные ссылки.
@@ -429,7 +429,7 @@ registration.access.validate_registration_decision.text_02: Проверка а�
   Они проверяются вместе с досье.
 registration.access.validate_registration_decision.text_03: Эта заявка заменена более новой заявкой на регистрацию.
 registration.access.validate_registration_decision.text_05: Выбранная деревня недоступна для регистрации. Уточните у администрации, какие деревни принимают новых персонажей.
-registration.access.validate_registration_decision.text_06: Клан недоступен в выбранной деревне. Проверьте принадлежность клана и данные о происхождении.
+registration.access.validate_registration_decision.text_06: Происхождение не найдено в справочнике.
 registration.service.require_registration_available.text_02: 'Досье уже ожидает рассмотрения: заявка №{pending}.'
 registration.service.registration_village.text_01: Выберите действующую деревню.
 registration.service.RegistrationService.submit.text_01: Некорректный ключ отправки заявки.

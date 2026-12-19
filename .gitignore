@@ -55,3 +55,4 @@ htmlcov/
 /.codex-presentation-v2/
 /.impeccable/
 /presentation-*.tar.gz
+/documentation-export/

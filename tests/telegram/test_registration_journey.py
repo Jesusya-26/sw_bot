@@ -80,6 +80,22 @@ class RegistrationJourneyTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(any("Старый герой" in button.text for button in self.buttons()))
         self.assertEqual(await self.services.requests.list_my_requests(telegram_id=104), [])
 
+    async def test_foreign_origin_warns_both_sides_and_allows_approval(self):
+        with self.manager.engine.begin() as connection:
+            connection.execute(sa.insert(db.Clan).values(clan_id=91, village_id=8, name="Узумаки"))
+        await self.choose_origin("Узумаки")
+        warning = "Выбор должен подтвердить администратор"
+        self.assertIn(warning, self.message.answer.call_args.args[0])
+        await self.enter("https://t.me/c/12345/200")
+        self.assertIn(warning, self.message.answer.call_args.args[0])
+        await self.click("Отправить на проверку")
+        request = (await self.services.requests.list_my_requests(telegram_id=104))[0]
+        await form_review.review_card(self.message, self.services, 102, request.request_id)
+        self.assertIn(warning, self.message.answer.call_args.args[0])
+        await self.services.moderation.approve_request(telegram_id=102, request_id=request.request_id)
+        await handle_import_callback(self.message, self.services, 104, "istart", [])
+        self.assertEqual("import_collect", (await self.services.conversations.get(telegram_id=104)).step)
+
     async def test_registration_selects_a_role_without_a_clanless_bonus(self):
         with self.manager.engine.begin() as connection:
             connection.execute(

@@ -85,6 +85,8 @@ async def _input(message, services, telegram_id, data, previous, field):
         back = "begin"
     elif field == "posts":
         text = copy_text("registration._input.text_03")
+        if data.get("clan_id") is not None and data.get("foreign_origin"):
+            text = copy_text("registration.foreign_origin") + "\n\n" + text
         values = (
             [(copy_text("registration._input.text_04"), "confirm")]
             if len(data.get("origin_post_urls", ())) == 1
@@ -122,11 +124,7 @@ async def _catalog(message, services, telegram_id, data, previous, kind, *, offs
     rows = (
         [row for row in rows if row.get("status", "active") == "active"]
         if kind == "village"
-        else [
-            row
-            for row in rows
-            if row.get("affiliation_kind") != "none" and row.get("village_id") in (None, data["village_id"])
-        ]
+        else [row for row in rows if row.get("affiliation_kind") != "none"]
     )
     if offset < 0 or offset and offset >= len(rows):
         raise ConflictError(copy_text("registration._catalog.text_01"))
@@ -269,6 +267,7 @@ async def choose_registration(message, services, telegram_id, state, value):
             data.update(clan_id=None, clanless_bonus_kind=None, origin_post_urls=[])
             await _origin(message, services, telegram_id, data, state)
         else:
+            data["foreign_origin"] = entry.get("village_id") not in (None, data["village_id"])
             data.update(origin_mode="clan", clanless_bonus_kind=None, origin_post_urls=[])
             await _input(message, services, telegram_id, data, state, "posts")
     elif isinstance(value, dict) and "origin" in value:

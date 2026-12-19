@@ -120,7 +120,7 @@ async def require_import_registration(
         raise ApplicationValidationError(copy_text("registration.access.require_import_registration.text_02"))
     if state.clan_id is not None:
         clan = await one(connection, db.Clan, db.Clan.clan_id == state.clan_id)
-        if clan is None or clan["village_id"] not in {None, state.village_id}:
+        if clan is None:
             raise ApplicationValidationError(copy_text("registration.access.require_import_registration.text_03"))
     return state
 
@@ -163,6 +163,12 @@ def require_registration_references(registration: RegistrationState, *, village_
     """Initial dossier scope and clan must match the administrator-approved origin."""
     if village_id != registration.village_id or clan_id != registration.clan_id:
         raise ApplicationValidationError(copy_text("registration.access.require_registration_references.text_01"))
+
+
+async def require_existing_clan(connection, clan_id):
+    """Allow any catalog origin in a dossier, regardless of village."""
+    if clan_id is not None and await one(connection, db.Clan, db.Clan.clan_id == clan_id) is None:
+        raise ApplicationValidationError(copy_text("registration.access.validate_registration_decision.text_06"))
 
 
 async def require_clan_for_village(connection, clan_id, village_id):
@@ -230,7 +236,7 @@ async def validate_registration_decision(connection, row, payload):
         issues.append(copy_text("registration.access.validate_registration_decision.text_05"))
     if normalized["clan_id"] is not None:
         clan = await one(connection, db.Clan, db.Clan.clan_id == normalized["clan_id"])
-        if clan is None or clan["village_id"] not in {None, normalized["village_id"]}:
+        if clan is None:
             issues.append(copy_text("registration.access.validate_registration_decision.text_06"))
         try:
             await require_role_slot(connection, normalized["clan_id"])
